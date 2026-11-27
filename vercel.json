@@ -1,6 +1,7 @@
 {
   "redirects": [
-    { "source": "/news/bit.ly/:path*", "destination": "https://bit.ly/:path*", "permanent": true }
+    { "source": "/news/bit.ly/:path*", "destination": "https://bit.ly/:path*", "permanent": true },
+    { "source": "/news/the-ultimate-guide-to-halal-food-in-taiwan-navigating-with-confidence-in-2026", "destination": "/news/taiwan-halal-food-the-ultimate-guide-to-muslim-friendly-living-in-2026", "permanent": true }
   ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://svmlwnzmheiishkdwafk.supabase.co/functions/v1/sitemap" },
