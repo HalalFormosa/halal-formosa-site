@@ -13,9 +13,9 @@ export type ArticleSeo = {
 
 export const ARTICLE_SEO: Record<string, ArticleSeo> = {
   "taiwan-halal-food-the-ultimate-guide-to-muslim-friendly-living-in-2026": {
-    title: "Halal Food in Taiwan 2026: The Complete Muslim Guide",
+    title: "Taiwan Halal Food: Find, Check & Eat (2026 Guide)",
     description:
-      "How to find halal food in Taiwan in 2026: reading labels, convenience store snacks, certified restaurants and a halal map. Written for Muslim visitors.",
+      "Find Taiwan halal food fast: certified restaurants by city, labels to check, 7-Eleven tips, useful Chinese phrases and prayer rooms. Plan your meals now.",
   },
   "halal-food-in-taipei-the-ultimate-2026-muslim-friendly-dining-guide": {
     title: "Halal Food in Taipei 2026: Where to Eat and What to Know",
@@ -56,7 +56,7 @@ export const NOINDEX_SLUGS = new Set<string>([
 export const TOP_ARTICLES: { slug: string; title: string }[] = [
   {
     slug: "taiwan-halal-food-the-ultimate-guide-to-muslim-friendly-living-in-2026",
-    title: "Halal Food in Taiwan 2026: The Complete Muslim Guide",
+    title: "Taiwan Halal Food: Find, Check & Eat (2026 Guide)",
   },
   {
     slug: "halal-food-in-taipei-the-ultimate-2026-muslim-friendly-dining-guide",
