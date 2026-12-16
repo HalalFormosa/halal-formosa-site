@@ -413,11 +413,11 @@
     "title": "Privacy Policy",
     "intro": "This Privacy Policy (\"Policy\") explains how YiQi Global Consulting (藝啟文創行銷有限公司) (\"we\", \"our\", or \"us\") handles personal and non-personal information collected through the Halal Formosa mobile application (\"Service\"), which it publishes and operates in Taiwan. By using the Service, you agree to the collection, storage, and use of information in accordance with this Policy.",
     "effectiveDate": "Effective Date: August 2025",
-    "lastUpdated": "Last Updated: October 2026",
+    "lastUpdated": "Last Updated: December 2026",
     "sections": [
       {
         "title": "Article 1 - Definition of Personal Information",
-        "text": "\"Personal information\" refers to identifiable data such as the email address, display name, and profile image provided by your chosen sign-in method (Google, Apple, or LINE) collected during authentication. Other application usage information may be stored in anonymized or aggregated form."
+        "text": "\"Personal information\" refers to identifiable data such as the email address, display name, and profile image provided by your chosen sign-in method (Google, Apple, or LINE) collected during authentication. Other application usage information may be stored in anonymized or aggregated form. Community and event information you choose to give us, such as RSVPs, follows, check-ins and whether you share your name, is linked to your account."
       },
       {
         "title": "Article 2 - Methods of Collecting Personal Information",
@@ -429,7 +429,10 @@
           "Map usage collects approximate device location to display nearby halal-friendly locations.",
           "Ingredient scanning: photos you scan and the text extracted from them are processed using Google Cloud's OCR (text recognition) and Translation services to analyze and translate ingredient information.",
           "If you enable notifications, we use OneSignal to deliver push notifications to your device. This involves sharing a device push token with OneSignal.",
-          "Business claim verification: business owners claiming or registering a listing may upload business registration documents and storefront photos. These are stored privately and accessible only to the uploader and Halal Formosa administrators for verification purposes."
+          "Business claim verification: business owners claiming or registering a listing may upload business registration documents and storefront photos. These are stored privately and accessible only to the uploader and Halal Formosa administrators for verification purposes.",
+          "When you tap \"I'm going\" or \"Interested\" on an event, we store that choice, your reminder settings and whether you agreed to show your name. When you follow a community, we store that you follow it; others see only the number of followers.",
+          "When you check in to an event by scanning the organizer's code, by your personal pass or by location, we store the time, the method, your gender if it is in your profile, and whether you agreed to share your name with the organizer. For location check-in we only confirm that you are within about 300 metres of the venue; we do not store or show your location.",
+          "Community applications and event reports: when you apply to manage a community, you may upload proof documents, which are stored privately and accessible only to you and Halal Formosa administrators. When you report an event, we store the report with your account."
         ]
       },
       {
@@ -440,7 +443,9 @@
           "To monitor system performance and improve the Service",
           "To detect, prevent, and address abuse, misuse, or security issues",
           "To store user preferences such as language and basic application settings",
-          "To conduct academic research using anonymized or aggregated data and to publish the findings (see Article 3A)"
+          "To conduct academic research using anonymized or aggregated data and to publish the findings (see Article 3A)",
+          "To show event counts, send event reminders and cancellation notices, and give attendance rewards (XP)",
+          "To give organizers an attendance list of people who agreed to share their name, and totals about their events (such as how many checked in, and breakdowns by gender and, on some plans, nationality or age range). A group of fewer than 5 people is shown as \"fewer than 5\", and people who opted out of research use are left out of the breakdowns"
         ]
       },
       {
@@ -476,7 +481,9 @@
           "Account deletion requests are processed within 30 days.",
           "User-submitted reports are anonymized after 30 days and may be retained indefinitely.",
           "Anonymized or aggregated datasets and research outputs derived from Service data may be retained indefinitely for research and scholarly purposes. Opt-out and deletion requests are applied to data not yet anonymized or included in published results; results already published cannot be withdrawn, but they contain no identifiable personal information.",
-          "Historical donation records from the now-discontinued voluntary support feature may remain anonymized and retained for accounting and transparency purposes."
+          "Historical donation records from the now-discontinued voluntary support feature may remain anonymized and retained for accounting and transparency purposes.",
+          "Names shared for an event stop being visible to organizers and other attendees 30 days after the event. Totals are kept.",
+          "Attendance records tied to your account follow the account rules above and are deleted when your account is deleted."
         ]
       },
       {
@@ -486,7 +493,10 @@
           "User authentication is provided through Google, Apple, and LINE services.",
           "We use Discord as an internal team notification tool for operational monitoring; account email and display name may be included in these internal notifications. This tool is used solely for internal operations and is not used for marketing.",
           "Push notifications are delivered through OneSignal, which receives your device's push token.",
-          "Payments for Halal Formosa Pro subscriptions are processed by the respective app store platform, and Halal Formosa does not store or process payment card information."
+          "Payments for Halal Formosa Pro subscriptions are processed by the respective app store platform, and Halal Formosa does not store or process payment card information.",
+          "Only if you choose to share your name, it is shown for that event: an RSVP is visible to the community's managers and to other people who are going, and a check-in is visible to the community's managers. Your display name and photo appear only if your profile is public; otherwise you appear as a private attendee. Counts are shown to everyone.",
+          "For events marked \"Sisters only\", names are visible only to the community's verified female contact.",
+          "Organizers do not receive your email address, phone number, date of birth, nationality or the other communities you attend as individual details, and the app offers them no way to export the attendance list."
         ]
       },
       {
@@ -496,7 +506,8 @@
           "Login information associated with Google accounts must be managed directly through Google account settings.",
           "Account deletion requests are processed within 30 days.",
           "User-submitted reports remain stored in anonymized form after account deletion.",
-          "Users may opt out of the use of their data for academic research in the app under Settings (Privacy), or by contacting support[@]halalformosa.com."
+          "Users may opt out of the use of their data for academic research in the app under Settings (Privacy), or by contacting support[@]halalformosa.com.",
+          "You can cancel an RSVP, turn off name sharing on an RSVP, or unfollow a community at any time in the app. To remove a name shared at check-in, contact support[@]halalformosa.com."
         ]
       },
       {
@@ -517,6 +528,10 @@
       {
         "title": "Article 12 - International and Religious Considerations",
         "text": "Disputes are first approached through Shariah principles of fairness. If unresolved, matters are governed by Taiwan law under the jurisdiction of the Taipei District Court."
+      },
+      {
+        "title": "Article 12A - Religious Information",
+        "text": "Taking part in an event can show that you practise Islam. We treat RSVPs, check-ins and follows as sensitive information. We do not sell it or use it to target advertising, and the app gives our administrators no access to attendee name lists. You can use the Service without ever following a community or responding to an event."
       },
       {
         "title": "Article 13 - Changes to this Policy",
