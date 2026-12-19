@@ -80,5 +80,19 @@ export const TOP_ARTICLES: { slug: string; title: string }[] = [
   },
 ];
 
-export const getArticleSeo = (slug: string): ArticleSeo | undefined =>
+// True when the head already carries this article's own tags, as written by
+// api/article.js. The app must not replace them with placeholders while it is
+// still loading the article: a crawler that renders the page at that moment
+// would see the same generic page for every article.
+export const hasArticleMeta = (url: string): boolean => {
+  const script = document.getElementById("article-jsonld");
+  if (!script?.textContent) return false;
+  try {
+    return JSON.parse(script.textContent).url === url;
+  } catch {
+    return false;
+  }
+};
+
+export const getArticleSeo =(slug: string): ArticleSeo | undefined =>
   ARTICLE_SEO[slug];

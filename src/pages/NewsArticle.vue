@@ -140,7 +140,7 @@ import { ref, onMounted, onBeforeUnmount, computed, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { supabase } from "@/lib/supabase";
 import { t, locale } from "@/i18n";
-import { getArticleSeo, NOINDEX_SLUGS } from "@/lib/articleSeo";
+import { getArticleSeo, hasArticleMeta, NOINDEX_SLUGS } from "@/lib/articleSeo";
 
 const SITE_URL = "https://halalformosa.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -313,6 +313,9 @@ const trimTo = (text: string, max: number) => {
 };
 
 const applyNotFoundMeta = () => {
+  // The server found the article, so this is a failed request, not a missing
+  // page. Do not mark a real article noindex because of it.
+  if (hasArticleMeta(`${SITE_URL}/news/${route.params.id}`)) return;
   document.title = "Article not found - Halal Formosa";
   setMeta("name", "robots", "noindex,follow");
 };

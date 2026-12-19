@@ -6,7 +6,7 @@ import {
 } from "vue-router";
 
 import { getMessage, locale, t } from "@/i18n";
-import { getArticleSeo } from "@/lib/articleSeo";
+import { getArticleSeo, hasArticleMeta } from "@/lib/articleSeo";
 import Layout from "@/layouts/Layout.vue";
 import Home from "@/pages/Home.vue";
 import PrivacyPolicy from "@/pages/PrivacyPolicy.vue";
@@ -251,6 +251,10 @@ const applyDocumentMeta = (to: RouteLocationNormalizedLoaded) => {
   const title = articleSeo?.title ?? t(titleKey);
   const description = articleSeo?.description ?? t(descriptionKey);
   const canonicalUrl = buildPageUrl(to.path);
+
+  // The server already wrote this article's tags into the page; keep them.
+  if (to.name === "NewsArticle" && hasArticleMeta(canonicalUrl)) return;
+
   const ogLocale = locale.value === "zh-tw" ? "zh_TW" : "en_US";
 
   document.title = title;
@@ -285,7 +289,10 @@ router.afterEach((to) => {
 watch(
   locale,
   () => {
-    applyDocumentMeta(router.currentRoute.value);
+    // Before the first navigation the current route is a blank "/", which would
+    // stamp the homepage title and canonical on every page. afterEach covers it.
+    const route = router.currentRoute.value;
+    if (route.matched.length) applyDocumentMeta(route);
   },
   { immediate: true }
 );
