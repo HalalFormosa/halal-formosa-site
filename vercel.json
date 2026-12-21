@@ -3,6 +3,17 @@
     { "source": "/news/bit.ly/:path*", "destination": "https://bit.ly/:path*", "permanent": true },
     { "source": "/news/the-ultimate-guide-to-halal-food-in-taiwan-navigating-with-confidence-in-2026", "destination": "/news/taiwan-halal-food-the-ultimate-guide-to-muslim-friendly-living-in-2026", "permanent": true }
   ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=()" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://svmlwnzmheiishkdwafk.supabase.co/functions/v1/sitemap" },
     { "source": "/news/:slug", "destination": "/api/article?slug=:slug" },
