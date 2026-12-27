@@ -1,5 +1,4 @@
 @import "tailwindcss";
-@import "tw-animate-css";
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* Both files come from scripts/chinese-headline-font.py. The unicode-range keeps
@@ -42,20 +41,6 @@
   --color-friendly: #3498db;
   --color-syubhah: #f1c40f;
   --color-haram: #e74c3c;
-
-  /* Neutrals. Pages not redesigned yet use the slate names, so they are
-     remapped to the warm scale here instead of being edited one by one. */
-  --color-slate-50: #fdf3f3;
-  --color-slate-100: #f7e9e8;
-  --color-slate-200: #ecdad9;
-  --color-slate-300: #d9c3c1;
-  --color-slate-400: #8c7b78;
-  --color-slate-500: #74645f;
-  --color-slate-600: #5f5350;
-  --color-slate-700: #463b38;
-  --color-slate-800: #2e2522;
-  --color-slate-900: #1b1512;
-  --color-slate-950: #120d0b;
 }
 
 :root {
@@ -77,18 +62,6 @@
   --text: #fff3f1;
   --muted: #dcc3c4;
   --line: #7a5257;
-
-  --color-slate-50: #fff8f7;
-  --color-slate-100: #fff3f1;
-  --color-slate-200: #f1e3e3;
-  --color-slate-300: #e3cfd0;
-  --color-slate-400: #cdb3b5;
-  --color-slate-500: #b39598;
-  --color-slate-600: #8a6368;
-  --color-slate-700: #5e3a40;
-  --color-slate-800: #46282d;
-  --color-slate-900: #2b1518;
-  --color-slate-950: #241114;
 }
 
 /* ------------------------------------------------------------------ */
@@ -219,57 +192,6 @@ body {
   .hf-button:hover {
     background: #f39a4a;
   }
-}
-
-/* ------------------------------------------------------------------ */
-/* Dark mode for pages that still use fixed light utilities             */
-/* ------------------------------------------------------------------ */
-
-.bg-white,
-.bg-slate-50,
-.bg-slate-900,
-.border-slate-200,
-.border-slate-300,
-.border-slate-800 {
-  transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.dark .bg-white {
-  background-color: var(--card);
-}
-
-.dark .bg-slate-50 {
-  background-color: var(--page);
-}
-
-.dark .from-slate-50 {
-  --tw-gradient-from: var(--page);
-  --tw-gradient-stops: var(--tw-gradient-from) var(--tw-gradient-from-position, 0%),
-    var(--tw-gradient-to, var(--page)) var(--tw-gradient-to-position, 100%);
-}
-
-.dark .to-white {
-  --tw-gradient-to: var(--page);
-}
-
-.dark .border-slate-200,
-.dark .border-slate-300,
-.dark .border-slate-800 {
-  border-color: var(--color-slate-700);
-}
-
-.dark .text-slate-900 {
-  color: var(--text);
-}
-
-.dark .text-slate-700 {
-  color: var(--color-slate-300);
-}
-
-.dark .text-slate-600,
-.dark .text-slate-500,
-.dark .text-slate-400 {
-  color: var(--color-slate-400);
 }
 
 /* The theme switch animates a clip-path in src/theme/index.ts instead. */

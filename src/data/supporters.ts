@@ -14,6 +14,9 @@ import tgm from "@/assets/supporters/tgm.webp";
 
 export type Supporter = { name: string; logo: string; url: string };
 
+// Switched off before the 2026 redesign. Their logos are still in public/supporters:
+// - Islamic Commercial Development, Ltd (icd-taiwan.webp), https://www.icdhalal.com/
+// - Mahkota Taiwan and Nihao Indo (nihao-indo.jpg), https://www.youtube.com/@nihaoindonesia8855
 export const SUPPORTERS: Supporter[] = [
   { name: "Al-Hadi Taiwan Islamic Education & Culture Center", logo: alHadi, url: "https://alhaditaiwan.org/" },
   { name: "Amanah Group", logo: amanahGroup, url: "https://www.instagram.com/amanah.tw/" },

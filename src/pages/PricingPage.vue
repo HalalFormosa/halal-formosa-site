@@ -2,6 +2,7 @@
 import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import AppBand from "@/components/AppBand.vue";
+import JoinUs from "@/components/JoinUs.vue";
 import PlanTable from "@/components/PlanTable.vue";
 import { BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
@@ -91,6 +92,8 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
         <RouterLink to="/contact" class="hf-button">{{ t("pricing.business.plans.custom.cta") }}</RouterLink>
       </section>
     </template>
+
+    <JoinUs />
   </div>
 </template>
 

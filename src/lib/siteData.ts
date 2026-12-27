@@ -1,6 +1,7 @@
 import { supabase } from "@/lib/supabase";
 import type { PlaceName } from "@/lib/guides";
 import type { PlaceRow } from "@/lib/placeMap";
+import { pickReels, type Reel, type ReelRow } from "@/lib/reels";
 import type { VerdictTotals } from "@/lib/verdicts";
 
 const PAGE_SIZE = 1000; // Supabase returns at most this many rows per request.
@@ -110,4 +111,16 @@ export const fetchGuides = async (slugs: string[]): Promise<GuideLink[]> => {
 
   const extra = (newest.data as GuideLink[]).filter((n) => !guides.some((g) => g.slug === n.slug));
   return [...guides, ...extra].slice(0, slugs.length);
+};
+
+/** The newest Instagram reels, copied into the database by the app. */
+export const fetchReels = async (count: number): Promise<Reel[]> => {
+  const { data, error } = await supabase
+    .from("instagram_posts")
+    .select("caption, permalink, thumbnail_url, video_url")
+    .eq("media_type", "VIDEO")
+    .order("timestamp", { ascending: false })
+    .limit(count * 3);
+  if (error) throw error;
+  return pickReels(data as ReelRow[], count);
 };

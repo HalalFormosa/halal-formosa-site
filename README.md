@@ -39,7 +39,7 @@ The website is built with:
 
 ### Install dependencies
 ```bash
-npm install
+pnpm install
 ```
 
 ### Run development server
@@ -63,12 +63,14 @@ npm run preview
 
 ```
 src/
- ├─ components/     # Reusable sections (Header, Footer, Hero, Pricing, etc.)
+ ├─ components/     # Reusable sections (Header, Footer, homepage sections, etc.)
  ├─ pages/          # Static pages (Home, About, Contact, Privacy, Terms)
  ├─ router/         # Vue Router setup
- ├─ assets/         # Optional images / icons
+ ├─ data/           # Plans and prices, supporters, chosen guides
+ ├─ locales/        # English and Traditional Chinese wording
+ ├─ assets/         # Images and fonts
 public/
- ├─ logo.png        # Website favicon & hero icon
+ ├─ logo.png        # Logo used by search engines
 ```
 
 ---

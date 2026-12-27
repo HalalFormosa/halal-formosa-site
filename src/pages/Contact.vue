@@ -116,7 +116,7 @@ textarea {
 }
 
 .dark :is(input, textarea) {
-  border-color: var(--color-slate-500);
+  border-color: #b39598;
 }
 
 textarea {

@@ -3,72 +3,28 @@
     "brand": "Halal Formosa",
     "download": "下載",
     "back": "返回",
-    "iosComingSoon": "iOS 即將推出",
     "instagram": "Instagram",
     "tiktok": "TikTok",
     "youtube": "YouTube"
   },
   "header": {
     "nav": {
-      "features": "功能特色",
       "pricing": "方案價格",
-      "testimonials": "使用者評價",
       "about": "關於我們",
       "faq": "常見問題",
       "contact": "聯絡我們",
-      "news": "最新消息",
       "scan": "掃描",
       "places": "地點",
       "guides": "指南"
     },
-    "languageLabel": "語言",
     "themeLight": "淺色",
     "themeDark": "深色",
-    "languages": {
-      "en": "English",
-      "zh-tw": "繁體中文"
-    },
     "navLabel": "主選單",
     "getApp": "下載 App",
     "openMenu": "開啟選單",
     "closeMenu": "關閉選單"
   },
-  "hero": {
-    "titleHighlight": "清真生活更簡單",
-    "titleSuffix": "在台灣",
-    "description": "探索清真友善美食、掃描成分、查看清真地圖，讓你在台灣安心旅行。",
-    "mockupAlt": "Halal Formosa 應用程式示意圖"
-  },
-  "features": {
-    "badge": "功能特色",
-    "title": "核心功能",
-    "subtitle": "讓每位穆斯林在台灣的生活更輕鬆、更安心",
-    "items": [
-      {
-        "title": "成分分析",
-        "description": "即時掃描並辨識可疑、需留意或清真友善的成分。"
-      },
-      {
-        "title": "商品搜尋",
-        "description": "探索全台數千種穆斯林友善商品。"
-      },
-      {
-        "title": "清真地圖",
-        "description": "在台灣各地尋找清真餐廳、商店與清真寺。"
-      },
-      {
-        "title": "社群共創",
-        "description": "由真實使用者每日貢獻清真資訊，共同打造可靠內容。"
-      }
-    ]
-  },
-  "supportedBy": {
-    "badge": "合作夥伴",
-    "title": "支持單位",
-    "subtitle": "感謝各個組織與社群支持我們的使命，與我們一同推動清真友善環境。"
-  },
   "pricing": {
-    "badge": "方案價格",
     "title": "價格方案",
     "subtitle": "選擇最適合你的方案",
     "audience": {
@@ -138,7 +94,6 @@
         "custom": {
           "title": "客製方案",
           "subtitle": "適合大型企業與連鎖商家",
-          "price": "客製化",
           "features": [
             "包含金牌方案所有功能",
             "專屬客戶經理",
@@ -149,46 +104,7 @@
       }
     }
   },
-  "testimonials": {
-    "badge": "使用者評價",
-    "title": "深受使用者喜愛",
-    "subtitle": "來自在台穆斯林的真實使用經驗，Halal Formosa 已成為他們每日依賴的工具。",
-    "paginationAriaLabel": "前往評價頁面",
-    "items": [
-      {
-        "name": "Fitricia",
-        "role": "在台印尼居民",
-        "message": "感謝真主，在台灣找清真產品變得容易許多，只要掃描就能查看。有時候我們以為產品安全，掃描後才發現有疑慮成分。謝謝 Halal Formosa！"
-      },
-      {
-        "name": "Rarasanti Rania",
-        "role": "在台博士生",
-        "message": "非常感謝 Halal Formosa 為在台穆斯林帶來實用且必要的解決方案。清真成分檢查非常方便，我也很喜歡介面設計，尤其是商品搜尋功能。"
-      },
-      {
-        "name": "Ogi Dani Sakarov",
-        "role": "在台博士生暨 IMA Taiwan 主任",
-        "message": "Halal Formosa 是在台穆斯林非常實用的工具。清真掃描可靠、清真餐廳資訊完整，禮拜地點也標示清楚。"
-      },
-      {
-        "name": "dr. Herlin Ajeng Nurrahma, M.Biomed",
-        "role": "台北博士候選人",
-        "message": "我非常喜歡這個 App。對於在台少數族群的穆斯林來說，Halal Formosa 非常有幫助，讓購物與外食時選擇清真食物更安心。"
-      }
-    ]
-  },
-  "googlePlayReviews": {
-    "badge": "應用評價",
-    "title": "Google Play 使用者評價",
-    "subtitle": "來自 Android 使用者的真實評論，他們透過 Halal Formosa 進行清真探索、成分檢查與穆斯林友善旅遊。"
-  },
-  "social": {
-    "title": "追蹤我們的社群平台",
-    "subtitle": "在各大社群平台與 Halal Formosa 保持連結"
-  },
   "finalCta": {
-    "title": "今天就開始你的清真旅程",
-    "subtitle": "加入成千上萬的穆斯林旅人，在台灣安心探索",
     "appStoreAlt": "App Store",
     "googlePlayAlt": "在 Google Play 下載",
     "webAlt": "開啟網頁版"
@@ -707,7 +623,6 @@
     "title": "台灣清真美食指南與最新消息",
     "subtitle": "到哪裡吃清真、怎麼確認食物能不能吃，以及台灣穆斯林社群的最新動態。剛到台灣的話，可以先從下面的指南開始。",
     "featuredTitle": "從這裡開始：最多人閱讀的指南",
-    "readMore": "閱讀更多",
     "backToArticles": "返回所有文章",
     "errorLoading": "無法載入文章，請稍後再試。",
     "noArticles": "目前尚無文章，請稍後再來查看！",
@@ -729,20 +644,6 @@
     "appTitle": "看看附近有什麼清真美食",
     "appText": "App 裡的地圖有營業時間、路線和祈禱室資訊。",
     "by": "作者：{name}"
-  },
-  "socialFeed": {
-    "badge": "社群影片"
-  },
-  "recentNews": {
-    "badge": "最新消息",
-    "title": "Halal Formosa 最新動態",
-    "subtitle": "掌握我們最新的消息、指南與社群故事。",
-    "viewAll": "查看所有文章"
-  },
-  "stats": {
-    "products": "已分析商品",
-    "locations": "已驗證地點",
-    "clickDetails": "點擊查看詳情"
   },
   "analytics": {
     "title": "商品統計",
@@ -837,7 +738,11 @@
       "leadBy": "Fitricia，在台印尼居民",
       "secondQuote": "「清真掃描可靠、清真餐廳資訊完整，禮拜地點也標示清楚。」",
       "secondBy": "Ogi Dani Sakarov，在台博士生暨 IMA Taiwan 主任",
-      "supporters": "{count} 個組織的支持"
+      "supporters": "{count} 個組織的支持",
+      "playTitle": "Google Play 評分 {stars} 顆星",
+      "playNote": "共 {count} 則評分，{date}查詢。以下為使用者原文。",
+      "playLink": "在 Google Play 閱讀評論",
+      "stars": "5 顆星中的 {stars} 顆星"
     },
     "pricing": {
       "title": "免費就能用，常掃描再升級專業版。",
@@ -859,6 +764,15 @@
       "sub": "同一個 App 還有條碼查詢、禮拜時間、朝拜方向與社群活動。",
       "homeAlt": "App 首頁，顯示禮拜時間與兩個掃描按鈕",
       "placeAlt": "App 中的清真寺頁面，包含設施、路線與近期活動"
+    },
+    "reels": {
+      "title": "最新短影音",
+      "play": "播放影片：",
+      "open": "在 Instagram 開啟：",
+      "close": "關閉",
+      "watch": "在 Instagram 觀看",
+      "error": "這部影片無法在這裡播放。",
+      "follow": "追蹤我們"
     }
   },
   "pricingPage": {
@@ -928,6 +842,48 @@
       "funnel": "轉換漏斗與同業比較",
       "search": "熱門搜尋關鍵字",
       "reports": "每週郵件 + CSV 報表"
+    }
+  },
+  "join": {
+    "title": "社群、活動、在家料理，都能免費加入。",
+    "free": "免費",
+    "plans": {
+      "community": {
+        "title": "社群與組織",
+        "text": "適合清真寺、學生社團與讀書會。",
+        "features": [
+          "可供追蹤的社群頁面",
+          "每月 2 次新活動通知給追蹤者",
+          "最多 2 位管理員",
+          "報名與報到人數統計"
+        ],
+        "note": "每個社群都會先經過審核，通常在 24 小時內完成。規劃中：適合大型組織的 Community Plus。",
+        "cta": "申請社群"
+      },
+      "event": {
+        "title": "活動主辦人",
+        "text": "適合由社群舉辦的聚會、課程與開齋活動。",
+        "features": [
+          "活動與報名人數不限",
+          "現場以 QR Code 報到",
+          "活動前自動提醒",
+          "顯示在 App 地圖上"
+        ],
+        "note": "活動須由已通過審核的社群頁面發佈，請先申請社群。",
+        "cta": "申請發佈活動"
+      },
+      "seller": {
+        "title": "家庭賣家",
+        "text": "適合在家料理或製作商品，並在我們的市集販售的人。",
+        "features": [
+          "不需要統一編號",
+          "買家直接付款給你",
+          "接受預購並與買家聊天",
+          "在 Reels 展示商品"
+        ],
+        "note": "2027 年 3 月 31 日前，每月上限為 4 次預購、50 件商品與 NT$5,000 銷售額；之後為 2 次預購、20 件商品與 NT$5,000。規劃中：額度更高的賣家方案。",
+        "cta": "申請成為賣家"
+      }
     }
   }
 }

@@ -3,72 +3,28 @@
     "brand": "Halal Formosa",
     "download": "Download",
     "back": "Back",
-    "iosComingSoon": "iOS Coming Soon",
     "instagram": "Instagram",
     "tiktok": "TikTok",
     "youtube": "YouTube"
   },
   "header": {
     "nav": {
-      "features": "Features",
       "pricing": "Pricing",
-      "testimonials": "Testimonials",
       "about": "About",
       "faq": "FAQ",
       "contact": "Contact",
-      "news": "News",
       "scan": "Scan",
       "places": "Places",
       "guides": "Guides"
     },
-    "languageLabel": "Language",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "languages": {
-      "en": "English",
-      "zh-tw": "繁體中文"
-    },
     "navLabel": "Main",
     "getApp": "Get the app",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },
-  "hero": {
-    "titleHighlight": "Halal is Easy",
-    "titleSuffix": "in Taiwan",
-    "description": "Discover halal-friendly food, scan ingredients, explore halal maps, and travel with confidence in Taiwan.",
-    "mockupAlt": "Halal Formosa App Mockup"
-  },
-  "features": {
-    "badge": "Features",
-    "title": "Core Features",
-    "subtitle": "Designed to make every Muslim's experience in Taiwan easier and stress-free",
-    "items": [
-      {
-        "title": "Ingredient Analysis",
-        "description": "Scan and detect questionable, suspicious, or halal-friendly ingredients instantly."
-      },
-      {
-        "title": "Product Search",
-        "description": "Discover thousands of Muslim-friendly products across Taiwan."
-      },
-      {
-        "title": "Halal Maps",
-        "description": "Explore halal restaurants, shops, and mosques anywhere in Taiwan."
-      },
-      {
-        "title": "Community Driven",
-        "description": "Powered by real users contributing halal insights every day."
-      }
-    ]
-  },
-  "supportedBy": {
-    "badge": "Partners",
-    "title": "Supported By",
-    "subtitle": "We are grateful for the support of organizations and communities who share our mission."
-  },
   "pricing": {
-    "badge": "Pricing",
     "title": "Pricing",
     "subtitle": "Choose the perfect plan for your needs",
     "audience": {
@@ -138,7 +94,6 @@
         "custom": {
           "title": "Custom",
           "subtitle": "For large businesses & franchises",
-          "price": "Custom",
           "features": [
             "Everything in Gold",
             "Dedicated Account Manager",
@@ -149,46 +104,7 @@
       }
     }
   },
-  "testimonials": {
-    "badge": "Testimonials",
-    "title": "Loved by Our Users",
-    "subtitle": "Real experiences from Muslims in Taiwan who rely on Halal Formosa every day.",
-    "paginationAriaLabel": "Go to testimonial page",
-    "items": [
-      {
-        "name": "Fitricia",
-        "role": "Indonesian Resident in Taiwan",
-        "message": "Alhamdulillah, it's now so much easier to find halal products in Taiwan, just scan and check. Sometimes we think a product is safe, but after scanning, it turns out to contain doubtful ingredients. Thank you, Halal Formosa!"
-      },
-      {
-        "name": "Rarasanti Rania",
-        "role": "PhD Student in Taiwan",
-        "message": "Alhamdulillah, thank you Halal Formosa for bringing a refreshing and much-needed solution for Muslims in Taiwan. The halal ingredient checker makes everything so convenient, and I really love the user interface, especially the product search."
-      },
-      {
-        "name": "Ogi Dani Sakarov",
-        "role": "PhD Student in Taiwan and Director of IMA Taiwan",
-        "message": "Halal Formosa is an excellent tool for Muslims in Taiwan. Its halal scan function is reliable, the halal restaurant listings are comprehensive, and prayer locations are clearly mapped."
-      },
-      {
-        "name": "dr. Herlin Ajeng Nurrahma, M.Biomed",
-        "role": "PhD Candidate in Taipei",
-        "message": "I really love this app. Halal Formosa is very helpful, especially for Muslims living as a minority in Taiwan. It makes choosing halal food easier and more reassuring when shopping or eating out."
-      }
-    ]
-  },
-  "googlePlayReviews": {
-    "badge": "Reviews",
-    "title": "What Our Users Say on Google Play",
-    "subtitle": "Real reviews from Android users who rely on Halal Formosa for halal discovery, ingredient checks, and Muslim-friendly travel in Taiwan."
-  },
-  "social": {
-    "title": "Follow Us on Social Media",
-    "subtitle": "Stay connected with Halal Formosa across our social platforms"
-  },
   "finalCta": {
-    "title": "Start Your Halal Journey Today",
-    "subtitle": "Join thousands of Muslim travelers discovering Taiwan with confidence",
     "appStoreAlt": "App Store",
     "googlePlayAlt": "Download on Google Play",
     "webAlt": "Open Web App"
@@ -707,7 +623,6 @@
     "title": "Halal Food Guides and News for Taiwan",
     "subtitle": "Where to eat halal in Taipei and across Taiwan, how to check what you are eating, and what is happening in the Muslim community here. New to Taiwan? Begin with the guides below.",
     "featuredTitle": "Start here: our most-read guides",
-    "readMore": "Read more",
     "backToArticles": "Back to all articles",
     "errorLoading": "Unable to load articles. Please try again later.",
     "noArticles": "No articles available yet. Check back soon!",
@@ -729,20 +644,6 @@
     "appTitle": "See what is halal near you",
     "appText": "The map in the app has opening hours, directions and prayer rooms.",
     "by": "By {name}"
-  },
-  "socialFeed": {
-    "badge": "Community Reels"
-  },
-  "recentNews": {
-    "badge": "Latest News",
-    "title": "Latest from Halal Formosa",
-    "subtitle": "Stay updated with our latest news, guides, and community stories.",
-    "viewAll": "View all articles"
-  },
-  "stats": {
-    "products": "Analyzed Products",
-    "locations": "Verified Locations",
-    "clickDetails": "Click for details"
   },
   "analytics": {
     "title": "Product totals",
@@ -837,7 +738,11 @@
       "leadBy": "Fitricia, Indonesian resident in Taiwan",
       "secondQuote": "“Its halal scan function is reliable, the halal restaurant listings are comprehensive, and prayer locations are clearly mapped.”",
       "secondBy": "Ogi Dani Sakarov, PhD student and Director of IMA Taiwan",
-      "supporters": "Supported by {count} organisations"
+      "supporters": "Supported by {count} organisations",
+      "playTitle": "{stars} stars on Google Play",
+      "playNote": "From {count} ratings, checked in {date}. These are the reviewers’ own words.",
+      "playLink": "Read reviews on Google Play",
+      "stars": "{stars} out of 5 stars"
     },
     "pricing": {
       "title": "Free to use. Pro when you scan a lot.",
@@ -859,6 +764,15 @@
       "sub": "The same app also has barcode checks, prayer times, qibla direction and community events.",
       "homeAlt": "The app's home screen with prayer times and two scan buttons",
       "placeAlt": "A mosque's page in the app, with facilities, directions and upcoming events"
+    },
+    "reels": {
+      "title": "Latest from our reels",
+      "play": "Play video:",
+      "open": "Open on Instagram:",
+      "close": "Close",
+      "watch": "Watch on Instagram",
+      "error": "This video can’t be played here.",
+      "follow": "Follow us"
     }
   },
   "pricingPage": {
@@ -928,6 +842,48 @@
       "funnel": "Funnel & Benchmarking",
       "search": "Top Search Terms",
       "reports": "Weekly Email + CSV Reports"
+    }
+  },
+  "join": {
+    "title": "Run a community, an event or a home kitchen? Join free.",
+    "free": "Free",
+    "plans": {
+      "community": {
+        "title": "Communities and organisations",
+        "text": "For mosques, student associations and study circles.",
+        "features": [
+          "A page people can follow",
+          "2 new-event alerts a month to followers",
+          "Up to 2 managers",
+          "Totals for sign-ups and check-ins"
+        ],
+        "note": "We check every community first, usually within 24 hours. Planned: Community Plus, for larger organisations.",
+        "cta": "Apply as a community"
+      },
+      "event": {
+        "title": "Event organisers",
+        "text": "For gatherings, classes and iftars run by a community.",
+        "features": [
+          "No limit on events or sign-ups",
+          "Check-in at the door with a QR code",
+          "Reminders before the event",
+          "A place on the app’s map"
+        ],
+        "note": "Events are posted from an approved community page, so apply for that first.",
+        "cta": "Apply to post events"
+      },
+      "seller": {
+        "title": "Home sellers",
+        "text": "For people who cook or make things at home and sell in our marketplace.",
+        "features": [
+          "No business number needed",
+          "Buyers pay you directly",
+          "Take pre-orders and chat with buyers",
+          "Show your products in Reels"
+        ],
+        "note": "Monthly limits until 31 March 2027: 4 pre-orders, 50 items and NT$5,000 in sales. After that, 2 pre-orders, 20 items and NT$5,000. Planned: a seller plan with higher limits.",
+        "cta": "Apply to sell"
+      }
     }
   }
 }

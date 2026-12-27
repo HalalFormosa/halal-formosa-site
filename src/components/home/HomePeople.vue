@@ -1,6 +1,15 @@
 <script setup lang="ts">
+import { computed } from "vue";
+import { PLAY_RATING, PLAY_URL, REVIEWS } from "@/data/reviews";
 import { SUPPORTERS } from "@/data/supporters";
-import { t, tp } from "@/i18n";
+import { locale, t, tp } from "@/i18n";
+
+const checked = computed(() =>
+  new Date(`${PLAY_RATING.checked}-15`).toLocaleDateString(locale.value === "zh-tw" ? "zh-TW" : "en-GB", {
+    month: "long",
+    year: "numeric",
+  })
+);
 </script>
 
 <template>
@@ -15,6 +24,23 @@ import { t, tp } from "@/i18n";
       <figure>
         <blockquote>{{ t("home.people.secondQuote") }}</blockquote>
         <figcaption>{{ t("home.people.secondBy") }}</figcaption>
+      </figure>
+    </div>
+
+    <div class="play">
+      <div>
+        <h3>{{ tp("home.people.playTitle", { stars: PLAY_RATING.stars }) }}</h3>
+        <p>{{ tp("home.people.playNote", { count: PLAY_RATING.ratings, date: checked }) }}</p>
+      </div>
+      <a :href="PLAY_URL" target="_blank" rel="noopener" class="hf-link">{{ t("home.people.playLink") }}</a>
+    </div>
+    <div class="reviews">
+      <figure v-for="review in REVIEWS" :key="review.name">
+        <blockquote :lang="review.lang">{{ review.text }}</blockquote>
+        <figcaption>
+          {{ review.name }}
+          <span class="stars" role="img" :aria-label="tp('home.people.stars', { stars: review.stars })">{{ "★".repeat(review.stars) }}</span>
+        </figcaption>
       </figure>
     </div>
 
@@ -62,6 +88,41 @@ html[lang="zh-tw"] .lead blockquote {
 figcaption {
   margin-top: 14px;
   font-weight: 700;
+}
+
+.play {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4px 32px;
+}
+
+.reviews {
+  columns: 3 260px;
+  column-gap: clamp(24px, 3vw, 44px);
+  margin-top: 20px;
+}
+
+.reviews figure {
+  padding: 16px 0 24px;
+  border-top: 2px solid var(--line);
+  break-inside: avoid;
+}
+
+.reviews blockquote {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.reviews figcaption {
+  margin-top: 10px;
+}
+
+.stars {
+  margin-left: 8px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
 }
 
 h3 {

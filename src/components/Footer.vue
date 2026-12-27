@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useRouter } from "vue-router";
 import logo from "@/assets/logo.png";
+import { SOCIAL_LINKS } from "@/data/social";
 import { t } from "@/i18n";
 import { goToSection } from "@/lib/sections";
 
@@ -20,11 +21,6 @@ const companyLinks = [
   { to: "/contact", labelKey: "header.nav.contact" },
 ];
 
-const socialLinks = [
-  { href: "https://www.instagram.com/halalformosa/", labelKey: "common.instagram" },
-  { href: "https://www.tiktok.com/@halalformosa", labelKey: "common.tiktok" },
-  { href: "https://www.youtube.com/@HalalFormosa", labelKey: "common.youtube" },
-];
 </script>
 
 <template>
@@ -59,7 +55,7 @@ const socialLinks = [
       <div>
         <h2>{{ t("footer.connect") }}</h2>
         <ul>
-          <li v-for="link in socialLinks" :key="link.href">
+          <li v-for="link in SOCIAL_LINKS" :key="link.href">
             <a :href="link.href" target="_blank" rel="noopener noreferrer">{{ t(link.labelKey) }}</a>
           </li>
         </ul>
