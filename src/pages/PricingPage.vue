@@ -1,26 +1,26 @@
 <script setup lang="ts">
-import { computed, ref, watch } from "vue";
+import { computed } from "vue";
 import { useRoute } from "vue-router";
 import AppBand from "@/components/AppBand.vue";
-import JoinUs from "@/components/JoinUs.vue";
+import PlanDetails from "@/components/pricing/PlanDetails.vue";
 import PlanTable from "@/components/PlanTable.vue";
-import { BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES } from "@/data/plans";
+import TrialOffer from "@/components/pricing/TrialOffer.vue";
+import { AUDIENCES, BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES, type Audience } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
 
-type Audience = "customer" | "business";
-const AUDIENCES: Audience[] = ["customer", "business"];
+const isAudience = (value: unknown): value is Audience => AUDIENCES.includes(value as Audience);
 
+// Each choice has its own address, for example /pricing?for=business, so it can be linked to and shared.
 const route = useRoute();
-const audience = ref<Audience>("customer");
+const audience = computed<Audience>(() => (isAudience(route.query.for) ? route.query.for : "customer"));
+const planLink = (key: Audience) => ({ path: "/pricing", query: key === "customer" ? {} : { for: key } });
 
-// The homepage links straight to the business plans with /pricing?for=business.
-watch(
-  () => route.query.for,
-  (value) => { audience.value = value === "business" ? "business" : "customer"; },
-  { immediate: true }
-);
-
-const subtitle = computed(() => t(audience.value === "business" ? "pricing.business.subtitle" : "pricing.subtitle"));
+const subtitle = computed(() => {
+  if (audience.value === "customer") return t("pricing.subtitle");
+  if (audience.value === "business") return t("pricing.business.subtitle");
+  return t(`pricingPage.models.${audience.value}.text`);
+});
+const moneyItems = computed(() => getMessage<string[]>("pricingPage.money.items", []));
 
 const prices = computed(() => [
   { key: "free", price: "NT$0", period: "" },
@@ -47,53 +47,87 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
     <section class="hf-section hf-band">
       <h1 class="hf-h1">{{ t("pricing.title") }}</h1>
       <p class="hf-sub" aria-live="polite">{{ subtitle }}</p>
-      <div class="audience" role="group" :aria-label="t('pricingPage.plansLabel')">
-        <button v-for="option in AUDIENCES" :key="option" type="button" :aria-pressed="audience === option" @click="audience = option">
+      <nav class="audience" :aria-label="t('pricingPage.plansLabel')">
+        <RouterLink v-for="option in AUDIENCES" :key="option" :to="planLink(option)" replace :aria-current="audience === option ? 'true' : undefined">
           {{ t(`pricing.audience.${option}`) }}
-        </button>
-      </div>
+        </RouterLink>
+      </nav>
     </section>
 
-    <template v-if="audience === 'customer'">
-      <section class="hf-section">
-        <ul class="prices">
-          <li v-for="plan in prices" :key="plan.key" :class="{ year: plan.key === 'proAnnual' }">
-            <h2>{{ t(`pricing.plans.${plan.key}.title`) }}</h2>
-            <p class="price">{{ plan.price }}<span v-if="plan.period">/{{ plan.period }}</span></p>
-            <p>{{ t(`pricing.plans.${plan.key}.subtitle`) }}</p>
-            <template v-if="plan.key === 'proAnnual'">
-              <p class="save">{{ t("pricing.plans.proAnnual.saveText") }}</p>
-              <p class="badge">{{ t("pricing.plans.proAnnual.badge") }}</p>
-            </template>
-          </li>
-        </ul>
+    <div id="plan">
+      <template v-if="audience === 'customer'">
+        <section class="hf-section">
+          <ul class="prices">
+            <li v-for="plan in prices" :key="plan.key" :class="{ year: plan.key === 'proAnnual' }">
+              <h2>{{ t(`pricing.plans.${plan.key}.title`) }}</h2>
+              <p class="price">{{ plan.price }}<span v-if="plan.period">/{{ plan.period }}</span></p>
+              <p>{{ t(`pricing.plans.${plan.key}.subtitle`) }}</p>
+              <template v-if="plan.key === 'proAnnual'">
+                <p class="save">{{ t("pricing.plans.proAnnual.saveText") }}</p>
+                <p class="badge">{{ t("pricing.plans.proAnnual.badge") }}</p>
+              </template>
+            </li>
+          </ul>
 
-        <h2 class="hf-title compare">{{ t("pricingPage.compare") }}</h2>
-        <PlanTable :label="t('pricingPage.compare')" :plans="customerPlans" :rows="CUSTOMER_ROWS" labels="pricingPage.rows" :highlight="1" />
-      </section>
+          <h2 class="hf-title compare">{{ t("pricingPage.compare") }}</h2>
+          <PlanTable :label="t('pricingPage.compare')" :plans="customerPlans" :rows="CUSTOMER_ROWS" labels="pricingPage.rows" :highlight="1" />
+        </section>
 
-      <AppBand :title="t('home.download.title')" :text="t('home.download.sub')" />
-    </template>
+      </template>
 
-    <template v-else>
-      <section class="hf-section">
-        <h2 class="sr-only">{{ t("pricingPage.compare") }}</h2>
-        <PlanTable :label="t('pricingPage.compare')" :plans="businessPlans" :rows="BUSINESS_ROWS" labels="pricingPage.businessRows" :highlight="2" />
-      </section>
+      <template v-else-if="audience === 'business'">
+        <section class="hf-section">
+          <h2 class="sr-only">{{ t("pricingPage.compare") }}</h2>
+          <PlanTable :label="t('pricingPage.compare')" :plans="businessPlans" :rows="BUSINESS_ROWS" labels="pricingPage.businessRows" :highlight="2" />
+        </section>
 
-      <section class="hf-section custom">
-        <div>
-          <h2 class="hf-title">{{ t("pricing.business.plans.custom.title") }}</h2>
-          <p>{{ t("pricing.business.plans.custom.subtitle") }}</p>
-        </div>
-        <ul>
-          <li v-for="feature in customFeatures" :key="feature">{{ feature }}</li>
-        </ul>
-        <RouterLink to="/contact" class="hf-button">{{ t("pricing.business.plans.custom.cta") }}</RouterLink>
-      </section>
-    </template>
+        <section class="hf-section custom">
+          <div>
+            <h2 class="hf-title">{{ t("pricing.business.plans.custom.title") }}</h2>
+            <p>{{ t("pricing.business.plans.custom.subtitle") }}</p>
+          </div>
+          <ul>
+            <li v-for="feature in customFeatures" :key="feature">{{ feature }}</li>
+          </ul>
+          <RouterLink to="/contact" class="hf-button">{{ t("pricing.business.plans.custom.cta") }}</RouterLink>
+        </section>
+      </template>
 
-    <JoinUs />
+      <TrialOffer v-else :model="audience" />
+
+      <PlanDetails :model="audience" />
+    </div>
+
+    <section class="hf-section overview">
+      <h2 class="hf-title">{{ t("pricingPage.overview.title") }}</h2>
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col">{{ t("pricingPage.overview.who") }}</th>
+            <th role="columnheader" scope="col">{{ t("pricingPage.overview.now") }}</th>
+            <th role="columnheader" scope="col">{{ t("pricingPage.overview.later") }}</th>
+          </tr>
+        </thead>
+        <tbody role="rowgroup">
+          <tr v-for="option in AUDIENCES" :key="option" role="row">
+            <th role="rowheader" scope="row">
+              <RouterLink :to="{ ...planLink(option), hash: '#plan' }" class="hf-link">{{ t(`pricing.audience.${option}`) }}</RouterLink>
+            </th>
+            <td role="cell">{{ t(`pricingPage.overview.rows.${option}.now`) }}</td>
+            <td role="cell" :class="{ none: t(`pricingPage.overview.rows.${option}.later`) === '–' }"><span class="later">{{ t("pricingPage.overview.later") }}: </span>{{ t(`pricingPage.overview.rows.${option}.later`) }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="hf-section money">
+      <h2 class="hf-title">{{ t("pricingPage.money.title") }}</h2>
+      <ul>
+        <li v-for="item in moneyItems" :key="item">{{ item }}</li>
+      </ul>
+    </section>
+
+    <AppBand v-if="audience === 'customer'" :title="t('home.download.title')" :text="t('home.download.sub')" />
   </div>
 </template>
 
@@ -105,7 +139,9 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
   margin-top: 28px;
 }
 
-.audience button {
+.audience a {
+  display: flex;
+  align-items: center;
   min-height: 44px;
   padding: 8px 20px;
   border: 2px solid var(--line);
@@ -113,16 +149,65 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
   font-weight: 700;
 }
 
-.audience button[aria-pressed="true"] {
+.audience a[aria-current] {
   border-color: var(--color-ink);
   background: var(--color-ink);
   color: #fff;
 }
 
-.dark .audience button[aria-pressed="true"] {
+.dark .audience a[aria-current] {
   border-color: var(--text);
   background: var(--text);
   color: var(--color-ink);
+}
+
+#plan {
+  scroll-margin-top: var(--header-height);
+}
+
+.overview table {
+  width: 100%;
+  margin-top: 28px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.overview th,
+.overview td {
+  padding: 14px 24px 14px 0;
+  border-bottom: 2px solid var(--line);
+  vertical-align: baseline;
+}
+
+.overview thead th {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.overview tbody th {
+  font-size: 19px;
+}
+
+.later {
+  display: none;
+}
+
+.money {
+  padding-top: 0;
+}
+
+.money .hf-title {
+  max-width: none;
+}
+
+.money ul {
+  display: grid;
+  gap: 14px;
+  max-width: 70ch;
+  margin-top: 24px;
+  padding-left: 1.2em;
+  list-style: disc;
+  font-size: 18px;
 }
 
 .prices {
@@ -228,6 +313,35 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
 }
 
 @media (max-width: 700px) {
+  .overview thead {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .overview tbody tr {
+    display: grid;
+    padding: 14px 0;
+    border-bottom: 2px solid var(--line);
+  }
+
+  .overview tbody th,
+  .overview td {
+    padding: 2px 0;
+    border: 0;
+  }
+
+  .overview .none {
+    display: none;
+  }
+
+  .later {
+    display: inline;
+    color: var(--muted);
+  }
+
   .prices {
     grid-template-columns: minmax(0, 1fr);
   }

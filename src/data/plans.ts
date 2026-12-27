@@ -47,3 +47,17 @@ export const BUSINESS_ROWS: PlanRow[] = [
   { key: "search", cells: [false, false, true] },
   { key: "reports", cells: [false, false, true] },
 ];
+
+/** Everyone the plans are for, in the order shown on /pricing. The keys match pricingPage.models in the locale files. */
+export const AUDIENCES = ["customer", "business", "community", "event", "seller", "vendor"] as const;
+
+export type Audience = (typeof AUDIENCES)[number];
+
+const APP = "https://app.halalformosa.com";
+
+/** Free trial sign-ups in the web app. Their limits, in the locale files, come from the app's own database rules. */
+export const TRIAL_LINKS = {
+  community: `${APP}/communities/apply`,
+  event: `${APP}/communities/apply`,
+  seller: `${APP}/merchant/register`,
+} as const;

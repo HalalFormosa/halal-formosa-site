@@ -141,8 +141,10 @@ const router = createRouter({
     },
   ],
 
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;
+    // Choosing another plan on /pricing changes only the part below the buttons.
+    if (to.path === "/pricing" && from.path === "/pricing" && !to.hash) return false;
     if (to.hash) {
       // How far to stay below the header is set by scroll-margin-top in the styles.
       const target = document.getElementById(decodeURIComponent(to.hash.slice(1)));

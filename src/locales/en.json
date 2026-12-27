@@ -29,7 +29,11 @@
     "subtitle": "Choose the perfect plan for your needs",
     "audience": {
       "customer": "For Customers",
-      "business": "For Business Owners"
+      "business": "For Business Owners",
+      "community": "Communities",
+      "event": "Event organisers",
+      "seller": "Home sellers",
+      "vendor": "Larger vendors"
     },
     "periods": {
       "week": "week",
@@ -45,7 +49,7 @@
           "Halal Map Access",
           "Basic Ingredient Scanning",
           "5 Scans Daily",
-          "Collections (up to 5 items total)"
+          "Collections (up to 5 products and 5 places)"
         ]
       },
       "proWeekly": {
@@ -755,7 +759,7 @@
       "weekNote": "a week, for short trips",
       "monthNote": "a month, for regular visits",
       "yearNote": "a year, about 41% less than paying monthly",
-      "compare": "Compare the plans in detail",
+      "compare": "See every plan and how it works",
       "business": "Own a restaurant or shop? Business plans start at NT$490 a month.",
       "businessLink": "See business plans"
     },
@@ -777,7 +781,7 @@
   },
   "pricingPage": {
     "title": "Pricing - Halal Formosa",
-    "description": "Compare Halal Formosa plans: Free, Pro from NT$39 a week, and business plans from NT$490 a month.",
+    "description": "Every way to use or work with Halal Formosa: Free and Pro for shoppers, plans for restaurants and shops, and free trials for communities, event organisers and home sellers.",
     "plansLabel": "Who the plans are for",
     "compare": "What each plan includes",
     "included": "Included",
@@ -842,11 +846,288 @@
       "funnel": "Funnel & Benchmarking",
       "search": "Top Search Terms",
       "reports": "Weekly Email + CSV Reports"
-    }
+    },
+    "steps": "How it works",
+    "questions": "Good to know",
+    "limits": "What the trial includes",
+    "later": "What comes later",
+    "overview": {
+      "title": "Every plan side by side",
+      "who": "Who it is for",
+      "now": "Today",
+      "later": "Later",
+      "rows": {
+        "customer": {
+          "now": "Free, or Pro from NT$39 a week",
+          "later": "–"
+        },
+        "business": {
+          "now": "Free to claim your place, or plans from NT$490 a month",
+          "later": "–"
+        },
+        "community": {
+          "now": "Free trial",
+          "later": "Paid plans around mid-2027"
+        },
+        "event": {
+          "now": "Free trial, through a community page",
+          "later": "Paid plans around mid-2027"
+        },
+        "seller": {
+          "now": "Free trial with monthly limits",
+          "later": "Paid plans around mid-2027"
+        },
+        "vendor": {
+          "now": "Not open yet",
+          "later": "Plans and prices not set yet"
+        }
+      }
+    },
+    "money": {
+      "title": "How Halal Formosa is paid for",
+      "items": [
+        "Pro members pay a subscription, which also removes the ads.",
+        "The free version shows ads, to help pay for running the app.",
+        "Restaurants, shops and partners pay for plans and partnerships.",
+        "In the marketplace, buyers pay the seller directly. During the trial we take no commission and never hold the money.",
+        "No plan includes a halal certificate. Halal Formosa does not issue them."
+      ]
+    },
+    "models": {
+      "customer": {
+        "steps": [
+          "Download the free app.",
+          "Use the free version for as long as you like: the halal map, five ingredient scans a day and the verdict on every product.",
+          "If you scan a lot, upgrade to Pro inside the app. You pay through the App Store or Google Play."
+        ],
+        "questions": [
+          {
+            "q": "Do I need Pro to see a verdict?",
+            "a": "No. The verdict is the same for everyone. Pro explains the reasons in more detail and removes the daily scan limit."
+          },
+          {
+            "q": "Can I cancel?",
+            "a": "Yes, at any time, in your App Store or Google Play subscriptions. Pro keeps working until the end of the period you paid for."
+          },
+          {
+            "q": "Does it renew by itself?",
+            "a": "Yes, until you cancel it."
+          }
+        ]
+      },
+      "business": {
+        "steps": [
+          "Find your restaurant or shop in the app and claim it. A business registration or a photo of your storefront helps us confirm it is yours.",
+          "Our team checks your details. After that you manage your page, reply to reviews and see basic statistics.",
+          "Choose Bronze, Silver or Gold from your business dashboard in the mobile app when you want more photos, a menu, promotions or deeper insights."
+        ],
+        "questions": [
+          {
+            "q": "Can I claim my place without paying?",
+            "a": "Yes. A claimed place includes one photo and one branch. Paid plans add the rest."
+          },
+          {
+            "q": "Does one plan cover all my branches?",
+            "a": "Yes. Your plan applies to every business you manage, up to the number of branches it includes."
+          },
+          {
+            "q": "Does a paid plan make my place halal certified?",
+            "a": "No. Halal Formosa does not issue halal certificates, and no plan includes one."
+          }
+        ]
+      },
+      "community": {
+        "status": "Free trial",
+        "text": "For mosques, student associations, study circles and Muslim organisations in Taiwan that want a page people can follow.",
+        "cta": "Apply as a community",
+        "limits": [
+          {
+            "label": "Events",
+            "value": "No limit"
+          },
+          {
+            "label": "Sign-ups and check-ins",
+            "value": "No limit"
+          },
+          {
+            "label": "New-event alerts to followers",
+            "value": "2 a month"
+          },
+          {
+            "label": "Managers",
+            "value": "2"
+          },
+          {
+            "label": "Phones showing the door code",
+            "value": "2"
+          },
+          {
+            "label": "Event statistics",
+            "value": "Last 90 days"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027. Community Plus is planned for larger organisations that need more alerts, more managers and deeper statistics.",
+        "steps": [
+          "Apply in the web app with your name, city, an official page and something that shows who you are. Only our team sees the proof.",
+          "We check every community, usually within 24 hours.",
+          "Set up your page. People can follow it, see your posts and find your events."
+        ],
+        "questions": [
+          {
+            "q": "Our community is already in the app. What do we do?",
+            "a": "Open its page and ask to manage it. We confirm it with a code that you post on your official Instagram or Facebook page."
+          },
+          {
+            "q": "Can a study circle apply?",
+            "a": "Yes, under a mosque or community that is already verified."
+          },
+          {
+            "q": "Can we sell things too?",
+            "a": "Yes. A manager of a verified community can apply for a community store in the marketplace."
+          }
+        ]
+      },
+      "event": {
+        "status": "Free trial",
+        "text": "For gatherings, classes, iftars and weekly study circles. Events are posted from an approved community page.",
+        "cta": "Apply to post events",
+        "limits": [
+          {
+            "label": "Events",
+            "value": "No limit"
+          },
+          {
+            "label": "Sign-ups",
+            "value": "No limit"
+          },
+          {
+            "label": "Weekly events",
+            "value": "Included"
+          },
+          {
+            "label": "Check-in with a QR code",
+            "value": "Included, on up to 2 phones"
+          },
+          {
+            "label": "Entry fees",
+            "value": "Paid to you directly, outside the app"
+          },
+          {
+            "label": "Event statistics",
+            "value": "Last 90 days"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027, as part of the community plans.",
+        "steps": [
+          "Apply for a community page, or ask your community to add you as a manager.",
+          "Create the event with its time, place, audience and any fee. We check it before it goes live. After three events without problems, you can post without waiting.",
+          "People tap “I’m going”. Those who have your community’s alerts on get a reminder the day before and two hours before.",
+          "Scan people in at the door with a QR code and see how many came."
+        ],
+        "questions": [
+          {
+            "q": "Can a restaurant or shop post an event?",
+            "a": "No. Businesses can post promotions with a business plan, and a community can choose their place as the venue."
+          },
+          {
+            "q": "Who can see the names of the people who come?",
+            "a": "Only people who choose to share their name are listed. Names are deleted 30 days after the event and cannot be exported."
+          },
+          {
+            "q": "Can an event have a sponsor?",
+            "a": "Yes, if it is a halal business and you accept it. Sponsored places are always labelled."
+          },
+          {
+            "q": "What is not allowed?",
+            "a": "Alcohol at the event or its venue, and paid lucky draws."
+          }
+        ]
+      },
+      "seller": {
+        "status": "Free trial",
+        "text": "For people who cook or make things at home and want to sell them in the Halal Formosa marketplace. You do not need a business number.",
+        "cta": "Apply to sell",
+        "limits": [
+          {
+            "label": "Pre-orders a month",
+            "value": "4 until 31 March 2027, then 2"
+          },
+          {
+            "label": "Items sold a month",
+            "value": "50 until 31 March 2027, then 20"
+          },
+          {
+            "label": "Sales a month",
+            "value": "NT$5,000"
+          },
+          {
+            "label": "Pre-orders open at the same time",
+            "value": "1"
+          },
+          {
+            "label": "Commission",
+            "value": "None during the trial"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027, with higher limits for people who sell more.",
+        "steps": [
+          "Apply in the web app and choose “Home seller”. You confirm that you use only halal ingredients, work hygienically and follow Taiwan’s rules for selling food.",
+          "Our team contacts you within two days by phone, WhatsApp or LINE. Your store opens after that check.",
+          "Add your products, then choose how buyers pay and how they get their order.",
+          "Open a pre-order or sell from your store. You accept each order in the chat, and the buyer pays you."
+        ],
+        "questions": [
+          {
+            "q": "How do buyers pay?",
+            "a": "In cash or by bank transfer, straight to you. Halal Formosa does not hold the money."
+          },
+          {
+            "q": "How do buyers get their order?",
+            "a": "You choose: pickup, a meeting place, your own delivery, or post and courier."
+          },
+          {
+            "q": "What happens when I reach a limit?",
+            "a": "New orders in the app stop until the 1st of the next month. Orders you already have are not affected."
+          },
+          {
+            "q": "Do you certify my food as halal?",
+            "a": "No. You can upload halal proof, and buyers see that you submitted it. We do not certify it."
+          }
+        ]
+      },
+      "vendor": {
+        "status": "Later",
+        "text": "For registered businesses that want to sell at a larger scale in the marketplace. This is not open yet: the trial starts with home sellers and communities.",
+        "cta": "Tell us you are interested",
+        "limits": [
+          {
+            "label": "Open for applications",
+            "value": "Not yet"
+          },
+          {
+            "label": "Plans and prices",
+            "value": "Not set yet"
+          }
+        ],
+        "later": "Plans for larger vendors and registered businesses will follow later.",
+        "steps": [],
+        "questions": [
+          {
+            "q": "I have a restaurant or shop. Is there something for me now?",
+            "a": "Yes. The business plans are open today. They cover your page, menu, promotions and insights."
+          },
+          {
+            "q": "Can I tell you about my business now?",
+            "a": "Yes. Send us a message with what you sell and roughly how much."
+          }
+        ]
+      }
+    },
+    "limitsNow": "Where it stands"
   },
   "join": {
     "title": "Run a community, an event or a home kitchen? Join the trial.",
-    "trial": "This is a trial for now, free within the limits shown here. We plan to introduce paid plans around mid-2027. Larger vendors and registered businesses will follow later.",
+    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Larger vendors and registered businesses will follow later.",
     "free": "Free trial",
     "plans": {
       "community": {
@@ -858,7 +1139,6 @@
           "Up to 2 managers",
           "Totals for sign-ups and check-ins"
         ],
-        "note": "We check every community first, usually within 24 hours. Planned: Community Plus, for larger organisations.",
         "cta": "Apply as a community"
       },
       "event": {
@@ -870,7 +1150,6 @@
           "Reminders before the event",
           "A place on the app’s map"
         ],
-        "note": "Events are posted from an approved community page, so apply for that first.",
         "cta": "Apply to post events"
       },
       "seller": {
@@ -882,9 +1161,9 @@
           "Take pre-orders and chat with buyers",
           "Show your products in Reels"
         ],
-        "note": "Monthly limits until 31 March 2027: 4 pre-orders, 50 items and NT$5,000 in sales. After that, 2 pre-orders, 20 items and NT$5,000. Planned: a seller plan with higher limits.",
         "cta": "Apply to sell"
       }
-    }
+    },
+    "how": "How it works and limits"
   }
 }

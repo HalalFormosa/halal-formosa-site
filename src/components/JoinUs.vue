@@ -1,13 +1,8 @@
 <script setup lang="ts">
+import { TRIAL_LINKS } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
 
-// Free sign-ups in the web app. Limits in the wording come from the app's own database rules.
-const APP = "https://app.halalformosa.com";
-const PLANS = [
-  { key: "community", href: `${APP}/communities/apply` },
-  { key: "event", href: `${APP}/communities/apply` },
-  { key: "seller", href: `${APP}/merchant/register` },
-];
+const PLANS = Object.entries(TRIAL_LINKS).map(([key, href]) => ({ key, href }));
 
 const features = (key: string) => getMessage<string[]>(`join.plans.${key}.features`, []);
 </script>
@@ -26,7 +21,9 @@ const features = (key: string) => getMessage<string[]>(`join.plans.${key}.featur
           <li v-for="feature in features(plan.key)" :key="feature">{{ feature }}</li>
         </ul>
         <a :href="plan.href" target="_blank" rel="noopener" class="hf-button">{{ t(`join.plans.${plan.key}.cta`) }}</a>
-        <p class="note">{{ t(`join.plans.${plan.key}.note`) }}</p>
+        <RouterLink :to="{ path: '/pricing', query: { for: plan.key } }" class="hf-link how">
+          {{ t("join.how") }}<span class="sr-only">: {{ t(`join.plans.${plan.key}.title`) }}</span>
+        </RouterLink>
       </li>
     </ul>
   </section>
@@ -87,11 +84,10 @@ h3 {
   margin-top: 20px;
 }
 
-.note {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.5;
+.how {
+  justify-self: start;
+  align-self: start;
+  margin-top: 10px;
 }
 
 @media (max-width: 860px) {
