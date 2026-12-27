@@ -36,13 +36,13 @@ const features = (key: string) => getMessage<string[]>(`join.plans.${key}.featur
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   margin-top: 32px;
   border: 2px solid var(--line);
   border-radius: 16px;
 }
 
-/* Rows line up across the three columns whatever the length of the text. */
+/* Rows line up across the two columns whatever the length of the text. */
 .plans > li {
   display: grid;
   grid-row: span 6;
