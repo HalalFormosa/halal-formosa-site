@@ -15,6 +15,7 @@ const features = (key: string) => getMessage<string[]>(`join.plans.${key}.featur
 <template>
   <section id="join" class="hf-section">
     <h2 class="hf-title">{{ t("join.title") }}</h2>
+    <p class="hf-sub">{{ t("join.trial") }}</p>
 
     <ul class="plans">
       <li v-for="plan in PLANS" :key="plan.key">

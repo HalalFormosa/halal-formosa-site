@@ -845,8 +845,9 @@
     }
   },
   "join": {
-    "title": "Run a community, an event or a home kitchen? Join free.",
-    "free": "Free",
+    "title": "Run a community, an event or a home kitchen? Join the trial.",
+    "trial": "This is a trial for now, free within the limits shown here. We plan to introduce paid plans around mid-2027. Larger vendors and registered businesses will follow later.",
+    "free": "Free trial",
     "plans": {
       "community": {
         "title": "Communities and organisations",
