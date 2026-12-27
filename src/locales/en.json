@@ -3,70 +3,37 @@
     "brand": "Halal Formosa",
     "download": "Download",
     "back": "Back",
-    "iosComingSoon": "iOS Coming Soon",
     "instagram": "Instagram",
     "tiktok": "TikTok",
     "youtube": "YouTube"
   },
   "header": {
     "nav": {
-      "features": "Features",
       "pricing": "Pricing",
-      "testimonials": "Testimonials",
       "about": "About",
       "faq": "FAQ",
       "contact": "Contact",
-      "news": "News"
+      "scan": "Scan",
+      "places": "Places",
+      "guides": "Guides"
     },
-    "languageLabel": "Language",
     "themeLight": "Light",
     "themeDark": "Dark",
-    "languages": {
-      "en": "English",
-      "zh-tw": "繁體中文"
-    }
-  },
-  "hero": {
-    "titleHighlight": "Halal is Easy",
-    "titleSuffix": "in Taiwan",
-    "description": "Discover halal-friendly food, scan ingredients, explore halal maps, and travel with confidence in Taiwan.",
-    "mockupAlt": "Halal Formosa App Mockup"
-  },
-  "features": {
-    "badge": "Features",
-    "title": "Core Features",
-    "subtitle": "Designed to make every Muslim's experience in Taiwan easier and stress-free",
-    "items": [
-      {
-        "title": "Ingredient Analysis",
-        "description": "Scan and detect questionable, suspicious, or halal-friendly ingredients instantly."
-      },
-      {
-        "title": "Product Search",
-        "description": "Discover thousands of Muslim-friendly products across Taiwan."
-      },
-      {
-        "title": "Halal Maps",
-        "description": "Explore halal restaurants, shops, and mosques anywhere in Taiwan."
-      },
-      {
-        "title": "Community Driven",
-        "description": "Powered by real users contributing halal insights every day."
-      }
-    ]
-  },
-  "supportedBy": {
-    "badge": "Partners",
-    "title": "Supported By",
-    "subtitle": "We are grateful for the support of organizations and communities who share our mission."
+    "navLabel": "Main",
+    "getApp": "Get the app",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "pricing": {
-    "badge": "Pricing",
     "title": "Pricing",
     "subtitle": "Choose the perfect plan for your needs",
     "audience": {
       "customer": "For Customers",
-      "business": "For Business Owners"
+      "business": "For Business Owners",
+      "community": "Communities",
+      "event": "Event organisers",
+      "seller": "Home sellers",
+      "vendor": "Larger vendors"
     },
     "periods": {
       "week": "week",
@@ -82,13 +49,7 @@
           "Halal Map Access",
           "Basic Ingredient Scanning",
           "5 Scans Daily",
-          "Collections (up to 5 items total)"
-        ],
-        "disabledFeatures": [
-          "Unlimited Scans",
-          "Unlimited Collection Items",
-          "Smart For You Feed",
-          "No Ads"
+          "Collections (up to 5 products and 5 places)"
         ]
       },
       "proWeekly": {
@@ -116,18 +77,6 @@
         "Scan History",
         "Full Halalify Phrase List",
         "Priority Support"
-      ],
-      "proFeatureHints": [
-        "",
-        "Get a plain-language explanation, written by AI from the Halal Formosa database, of why an ingredient was flagged.",
-        "A personalised feed of halal and Muslim-friendly products, based on what you have looked at before, plus new items you have not seen yet.",
-        "",
-        "Save as many products and places as you like. Free accounts can save up to 5 of each.",
-        "Free accounts get 5 scans a day.",
-        "Learn exactly why an ingredient is Haram or Syubhah, with the sources and scholarly opinions behind each verdict.",
-        "A record of your past ingredient scans, so you can look them up again.",
-        "Halalify helps you ask in Mandarin whether food contains pork, alcohol or other ingredients you avoid. Free includes 5 phrases; Pro unlocks the full list.",
-        "Messages from Pro members are answered with priority."
       ]
     },
     "business": {
@@ -135,58 +84,20 @@
       "plans": {
         "bronze": {
           "title": "Bronze",
-          "subtitle": "Get your business listed",
-          "features": [
-            "3 Photos",
-            "1 Active Promotion",
-            "2 Branches",
-            "Standard Analytics"
-          ],
-          "disabledFeatures": [
-            "Menu Showcase",
-            "Audience & Peak Times",
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "subtitle": "Get your business listed"
         },
         "silver": {
           "title": "Silver",
-          "subtitle": "Built for growing businesses",
-          "features": [
-            "8 Photos",
-            "Menu Showcase (up to 30 items)",
-            "3 Active Promotions",
-            "5 Branches",
-            "Standard Analytics",
-            "Audience & Peak Times"
-          ],
-          "disabledFeatures": [
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "subtitle": "Built for growing businesses"
         },
         "gold": {
           "title": "Gold",
           "subtitle": "Full visibility & business insights",
-          "badge": "Most Popular",
-          "features": [
-            "20 Photos",
-            "Menu Showcase (up to 60 items)",
-            "10 Active Promotions",
-            "10 Branches",
-            "Standard Analytics",
-            "Audience & Peak Times",
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "badge": "Most Popular"
         },
         "custom": {
           "title": "Custom",
           "subtitle": "For large businesses & franchises",
-          "price": "Custom",
           "features": [
             "Everything in Gold",
             "Dedicated Account Manager",
@@ -197,46 +108,7 @@
       }
     }
   },
-  "testimonials": {
-    "badge": "Testimonials",
-    "title": "Loved by Our Users",
-    "subtitle": "Real experiences from Muslims in Taiwan who rely on Halal Formosa every day.",
-    "paginationAriaLabel": "Go to testimonial page",
-    "items": [
-      {
-        "name": "Fitricia",
-        "role": "Indonesian Resident in Taiwan",
-        "message": "Alhamdulillah, it's now so much easier to find halal products in Taiwan, just scan and check. Sometimes we think a product is safe, but after scanning, it turns out to contain doubtful ingredients. Thank you, Halal Formosa!"
-      },
-      {
-        "name": "Rarasanti Rania",
-        "role": "PhD Student in Taiwan",
-        "message": "Alhamdulillah, thank you Halal Formosa for bringing a refreshing and much-needed solution for Muslims in Taiwan. The halal ingredient checker makes everything so convenient, and I really love the user interface, especially the product search."
-      },
-      {
-        "name": "Ogi Dani Sakarov",
-        "role": "PhD Student in Taiwan and Director of IMA Taiwan",
-        "message": "Halal Formosa is an excellent tool for Muslims in Taiwan. Its halal scan function is reliable, the halal restaurant listings are comprehensive, and prayer locations are clearly mapped."
-      },
-      {
-        "name": "dr. Herlin Ajeng Nurrahma, M.Biomed",
-        "role": "PhD Candidate in Taipei",
-        "message": "I really love this app. Halal Formosa is very helpful, especially for Muslims living as a minority in Taiwan. It makes choosing halal food easier and more reassuring when shopping or eating out."
-      }
-    ]
-  },
-  "googlePlayReviews": {
-    "badge": "Reviews",
-    "title": "What Our Users Say on Google Play",
-    "subtitle": "Real reviews from Android users who rely on Halal Formosa for halal discovery, ingredient checks, and Muslim-friendly travel in Taiwan."
-  },
-  "social": {
-    "title": "Follow Us on Social Media",
-    "subtitle": "Stay connected with Halal Formosa across our social platforms"
-  },
   "finalCta": {
-    "title": "Start Your Halal Journey Today",
-    "subtitle": "Join thousands of Muslim travelers discovering Taiwan with confidence",
     "appStoreAlt": "App Store",
     "googlePlayAlt": "Download on Google Play",
     "webAlt": "Open Web App"
@@ -265,8 +137,6 @@
     ],
     "timelineTitle": "Our Timeline",
     "teamTitle": "Our Team",
-    "photoPlaceholder": "Photo",
-    "close": "Close",
     "timeline": [
       {
         "date": "25 July 2025",
@@ -274,7 +144,7 @@
       },
       {
         "date": "2 August 2025",
-        "description": "The Halal Formosa mobile application was released on the Google Play Store. The iOS version remains under development."
+        "description": "The Halal Formosa mobile application was released on the Google Play Store. The iOS version was still in development."
       },
       {
         "date": "10 December 2025",
@@ -282,25 +152,25 @@
       },
       {
         "date": "27 January 2026",
-        "description": "Halal Formosa was formally introduced to the",
+        "description": "Halal Formosa was formally introduced to the ",
         "link": {
           "label": "Indonesian Economic and Trade Office to Taipei (KDEI Taipei)",
           "url": "https://kdei-taipei.org/"
         },
-        "extra": "during an official audience with Mr. Arif Sulistyo. During the meeting, both parties expressed a shared commitment to exploring collaborative efforts to support Muslim communities, particularly Indonesian Muslims living in or visiting Taiwan, through improved access to information and community-oriented initiatives."
+        "extra": " during an official audience with Mr. Arif Sulistyo. During the meeting, both parties expressed a shared commitment to exploring collaborative efforts to support Muslim communities, particularly Indonesian Muslims living in or visiting Taiwan, through improved access to information and community-oriented initiatives."
       },
       {
         "date": "27 January 2026",
-        "description": "Halal Formosa entered into a publishing and operational partnership with",
+        "description": "Halal Formosa entered into a publishing and operational partnership with ",
         "link": {
           "label": "YiQi Global Consulting (藝啟文創行銷有限公司)",
           "url": "https://www.yiqiconsultant.com/"
         },
-        "extra": "Under this collaboration, YiQi Global Consulting supports platform publishing, registration, and operational requirements in Taiwan, enabling formal business activities and broader institutional collaboration."
+        "extra": ". Under this collaboration, YiQi Global Consulting supports platform publishing, registration, and operational requirements in Taiwan, enabling formal business activities and broader institutional collaboration."
       },
       {
         "date": "29 June 2026",
-        "description": "The Halal Formosa mobile application was officially released on the",
+        "description": "The Halal Formosa mobile application was officially released on the ",
         "link": {
           "label": "Apple App Store",
           "url": "https://apps.apple.com/tw/app/halal-formosa-halal-taiwan/id6771660859"
@@ -386,7 +256,9 @@
         "q": "Where can I send feedback or complaints about Halal Formosa?",
         "a": "You can reach our contact person through the Contact page or email us at support[@]halalformosa.com for further inquiries or feedback."
       }
-    ]
+    ],
+    "moreTitle": "Still have a question?",
+    "moreLink": "Contact us"
   },
   "contactPage": {
     "title": "Contact Us",
@@ -490,7 +362,7 @@
         "title": "Article 7 - Third-Party Disclosure",
         "list": [
           "Halal Formosa does not sell or share personal data with third parties for marketing purposes.",
-         "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names.",
+          "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names.",
           "User authentication is provided through Google, Apple, and LINE services.",
           "We use Discord as an internal team notification tool for operational monitoring; account email and display name may be included in these internal notifications. This tool is used solely for internal operations and is not used for marketing.",
           "Push notifications are delivered through OneSignal, which receives your device's push token.",
@@ -752,46 +624,51 @@
     }
   },
   "newsPage": {
-    "badge": "Latest Updates",
     "title": "Halal Food Guides and News for Taiwan",
     "subtitle": "Where to eat halal in Taipei and across Taiwan, how to check what you are eating, and what is happening in the Muslim community here. New to Taiwan? Begin with the guides below.",
     "featuredTitle": "Start here: our most-read guides",
-    "allArticles": "All articles",
-    "readMore": "Read more",
     "backToArticles": "Back to all articles",
     "errorLoading": "Unable to load articles. Please try again later.",
     "noArticles": "No articles available yet. Check back soon!",
     "minRead": "min read",
     "shareArticle": "Share this article",
     "copyLink": "Copy link",
-    "copied": "Copied!"
-  },
-  "socialFeed": {
-    "badge": "Community Reels"
-  },
-  "recentNews": {
-    "badge": "Latest News",
-    "title": "Latest from Halal Formosa",
-    "subtitle": "Stay updated with our latest news, guides, and community stories.",
-    "viewAll": "View all articles"
-  },
-  "stats": {
-    "products": "Analyzed Products",
-    "locations": "Verified Locations",
-    "clickDetails": "Click for details"
+    "copied": "Copied!",
+    "groups": {
+      "area": "Where to eat, by area",
+      "dish": "By dish",
+      "know": "Good to know",
+      "news": "News and announcements"
+    },
+    "retry": "Try again",
+    "onThisPage": "On this page",
+    "openInApp": "Open in app",
+    "moreGuides": "More guides",
+    "moreNews": "More news",
+    "appTitle": "See what is halal near you",
+    "appText": "The map in the app has opening hours, directions and prayer rooms.",
+    "by": "By {name}"
   },
   "analytics": {
-    "title": "Product Analytics",
-    "subtitle": "Comprehensive breakdown of products analyzed and verified by the Halal Formosa ecosystem.",
-    "halal": "Halal",
-    "muslimFriendly": "Muslim Friendly",
-    "syubhah": "Syubhah (Doubtful)",
-    "haram": "Haram (Non-Halal)",
-    "seeAll": "See All Products"
+    "title": "Product totals",
+    "subtitle": "{total} products checked by Halal Formosa so far.",
+    "seeAll": "See All Products",
+    "subtitleFallback": "How the products in Halal Formosa are rated.",
+    "share": "{share}% of products",
+    "meaning": {
+      "halal": "Verified halal.",
+      "friendly": "No haram ingredients found. Not formally certified.",
+      "syubhah": "Doubtful. Check before you buy.",
+      "haram": "Contains haram ingredients."
+    },
+    "note": "Verdicts are based on halal certificates, official statements and ingredient analysis. Halal Formosa is not a certification body, so check with the maker or a halal authority if you need to be sure.",
+    "noteLink": "Read the common questions",
+    "error": "The totals could not be loaded.",
+    "retry": "Try again"
   },
   "locationAnalytics": {
-    "title": "Location Analytics",
-    "subtitle": "Comprehensive breakdown of verified locations categorized by the Halal Formosa ecosystem.",
+    "title": "Place totals",
+    "subtitle": "{total} approved places across Taiwan, by type.",
     "seeAll": "See All Locations",
     "types": {
       "Prayer Room": "Prayer Room",
@@ -801,11 +678,492 @@
       "Butcher Shop": "Butcher Shop",
       "Muslim-friendly Environment": "Muslim-friendly Environment",
       "Muslim-friendly Stall": "Muslim-friendly Stall",
-      "Muslim-friendly Accomodation": "Muslim-friendly Accomodation",
+      "Muslim-friendly Accomodation": "Muslim-friendly Accommodation",
       "Muslim-friendly Souvenirs": "Muslim-friendly Souvenirs",
       "Halal Restaurant": "Halal Restaurant",
       "Vegan Restaurant": "Vegan Restaurant",
-      "Halal Stall": "Halal Stall"
+      "Halal Stall": "Halal Stall",
+      "Halal Indonesian Restaurant": "Halal Indonesian Restaurant",
+      "Muslim-friendly Indonesian Restaurant": "Muslim-friendly Indonesian Restaurant",
+      "Muslim-friendly Bakery": "Muslim-friendly Bakery"
+    },
+    "subtitleFallback": "The places in Halal Formosa, by type.",
+    "other": "Other"
+  },
+  "home": {
+    "hero": {
+      "title": "Halal is easy in Taiwan",
+      "sub": "Point your phone at a Chinese label. Halal Formosa reads the ingredients and shows you what to check.",
+      "again": "Scan again",
+      "ingredients": [
+        "Water",
+        "Non-GMO soybeans",
+        "Sucrose",
+        "Lactose",
+        "Salt",
+        "Sodium carboxymethyl cellulose",
+        "Flavouring",
+        "Fatty acid glycerides"
+      ],
+      "result": "1 of 8 ingredients is doubtful. Fatty acid glycerides can come from plant or animal fat.",
+      "verdict": "Syubhah"
+    },
+    "verdicts": {
+      "title": "{total} products checked. {share}% are doubtful or haram.",
+      "titleFallback": "Check a product before you buy it",
+      "halal": "Halal",
+      "friendly": "Muslim-friendly",
+      "syubhah": "Syubhah (doubtful)",
+      "haram": "Haram",
+      "link": "See all product totals",
+      "shotAlt": "The product list in the app, with a verdict on every product"
+    },
+    "places": {
+      "title": "{total} places across Taiwan",
+      "titleFallback": "Places across Taiwan",
+      "all": "Everything",
+      "eat": "Eat",
+      "stay": "Stay",
+      "pray": "Pray",
+      "spaces": "Muslim-friendly spaces",
+      "shop": "Shop",
+      "filterLabel": "Show on the map",
+      "mapAlt": "Map of Taiwan with a dot for each approved place",
+      "undrawn": "{count} more are outside this map, on islands such as Penghu and Kinmen.",
+      "link": "See all place totals"
+    },
+    "guides": {
+      "title": "Guides for where you are",
+      "link": "Read all guides"
+    },
+    "people": {
+      "title": "People who use it every day",
+      "leadQuote": "“Sometimes we think a product is safe, but after scanning, it turns out to contain doubtful ingredients.”",
+      "leadBy": "Fitricia, Indonesian resident in Taiwan",
+      "secondQuote": "“Its halal scan function is reliable, the halal restaurant listings are comprehensive, and prayer locations are clearly mapped.”",
+      "secondBy": "Ogi Dani Sakarov, PhD student and Director of IMA Taiwan",
+      "supporters": "Supported by {count} organisations",
+      "playTitle": "{stars} stars on Google Play",
+      "playNote": "From {count} ratings, checked in {date}. These are the reviewers’ own words.",
+      "playLink": "Read reviews on Google Play",
+      "stars": "{stars} out of 5 stars"
+    },
+    "pricing": {
+      "title": "Free to use. Pro when you scan a lot.",
+      "freeNote": "for as long as you like",
+      "pro": "Pro",
+      "periodLabel": "Billing period",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "weekNote": "a week, for short trips",
+      "monthNote": "a month, for regular visits",
+      "yearNote": "a year, about 41% less than paying monthly",
+      "compare": "See every plan and how it works",
+      "business": "Own a restaurant or shop? Business plans start at NT$490 a month.",
+      "businessLink": "See business plans"
+    },
+    "download": {
+      "title": "Check your next snack",
+      "sub": "The same app also has barcode checks, prayer times, qibla direction and community events.",
+      "homeAlt": "The app's home screen with prayer times and two scan buttons",
+      "placeAlt": "A mosque's page in the app, with facilities, directions and upcoming events"
+    },
+    "reels": {
+      "title": "Latest from our reels",
+      "play": "Play video:",
+      "open": "Open on Instagram:",
+      "close": "Close",
+      "watch": "Watch on Instagram",
+      "error": "This video can’t be played here.",
+      "follow": "Follow us"
     }
+  },
+  "pricingPage": {
+    "title": "Pricing - Halal Formosa",
+    "description": "Every way to use or work with Halal Formosa: Free and Pro for shoppers, plans for restaurants and shops, and free trials for communities, event organisers and home sellers.",
+    "plansLabel": "Who the plans are for",
+    "compare": "What each plan includes",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "pro": "Pro",
+    "cells": {
+      "fiveADay": "5 a day",
+      "unlimited": "Unlimited",
+      "upToFive": "Up to 5",
+      "fivePhrases": "5 phrases",
+      "fullList": "Full list"
+    },
+    "rows": {
+      "map": {
+        "label": "Halal map",
+        "hint": ""
+      },
+      "scans": {
+        "label": "Ingredient scans",
+        "hint": ""
+      },
+      "saved": {
+        "label": "Saved products and places",
+        "hint": "Save as many products and places as you like. Free accounts can save up to 5 of each."
+      },
+      "phrases": {
+        "label": "Halalify phrases",
+        "hint": "Halalify helps you ask in Mandarin whether food contains pork, alcohol or other ingredients you avoid. Free includes 5 phrases; Pro unlocks the full list."
+      },
+      "ai": {
+        "label": "AI Ingredient Explanation",
+        "hint": "Get a plain-language explanation, written by AI from the Halal Formosa database, of why an ingredient was flagged."
+      },
+      "feed": {
+        "label": "Smart For You Feed",
+        "hint": "A personalised feed of halal and Muslim-friendly products, based on what you have looked at before, plus new items you have not seen yet."
+      },
+      "encyclopedia": {
+        "label": "Ingredient Encyclopedia",
+        "hint": "Learn exactly why an ingredient is Haram or Syubhah, with the sources and scholarly opinions behind each verdict."
+      },
+      "history": {
+        "label": "Scan History",
+        "hint": "A record of your past ingredient scans, so you can look them up again."
+      },
+      "ads": {
+        "label": "No Ads",
+        "hint": ""
+      },
+      "support": {
+        "label": "Priority Support",
+        "hint": "Messages from Pro members are answered with priority."
+      }
+    },
+    "businessRows": {
+      "photos": "Photos",
+      "menu": "Menu items on show",
+      "promotions": "Active promotions",
+      "branches": "Branches",
+      "analytics": "Standard Analytics",
+      "audience": "Audience & Peak Times",
+      "funnel": "Funnel & Benchmarking",
+      "search": "Top Search Terms",
+      "reports": "Weekly Email + CSV Reports"
+    },
+    "steps": "How it works",
+    "questions": "Good to know",
+    "limits": "What the trial includes",
+    "later": "What comes later",
+    "overview": {
+      "title": "Every plan side by side",
+      "who": "Who it is for",
+      "now": "Today",
+      "later": "Later",
+      "rows": {
+        "customer": {
+          "now": "Free, or Pro from NT$39 a week",
+          "later": "–"
+        },
+        "business": {
+          "now": "Free to claim your place, or plans from NT$490 a month",
+          "later": "–"
+        },
+        "community": {
+          "now": "Free trial",
+          "later": "Paid plans around mid-2027"
+        },
+        "event": {
+          "now": "Free trial, through a community page",
+          "later": "Paid plans around mid-2027"
+        },
+        "seller": {
+          "now": "Free trial with monthly limits",
+          "later": "Paid plans around mid-2027"
+        },
+        "vendor": {
+          "now": "Not open yet",
+          "later": "Plans and prices not set yet"
+        }
+      }
+    },
+    "money": {
+      "title": "How Halal Formosa is paid for",
+      "items": [
+        "Pro members pay a subscription, which also removes the ads.",
+        "The free version shows ads, to help pay for running the app.",
+        "Restaurants, shops and partners pay for plans and partnerships.",
+        "In the marketplace, buyers pay the seller directly. During the trial we take no commission and never hold the money.",
+        "No plan includes a halal certificate. Halal Formosa does not issue them."
+      ]
+    },
+    "models": {
+      "customer": {
+        "steps": [
+          "Download the free app.",
+          "Use the free version for as long as you like: the halal map, five ingredient scans a day and the verdict on every product.",
+          "If you scan a lot, upgrade to Pro inside the app. You pay through the App Store or Google Play."
+        ],
+        "questions": [
+          {
+            "q": "Do I need Pro to see a verdict?",
+            "a": "No. The verdict is the same for everyone. Pro explains the reasons in more detail and removes the daily scan limit."
+          },
+          {
+            "q": "Can I cancel?",
+            "a": "Yes, at any time, in your App Store or Google Play subscriptions. Pro keeps working until the end of the period you paid for."
+          },
+          {
+            "q": "Does it renew by itself?",
+            "a": "Yes, until you cancel it."
+          }
+        ]
+      },
+      "business": {
+        "steps": [
+          "Find your restaurant or shop in the app and claim it. A business registration or a photo of your storefront helps us confirm it is yours.",
+          "Our team checks your details. After that you manage your page, reply to reviews and see basic statistics.",
+          "Choose Bronze, Silver or Gold from your business dashboard in the mobile app when you want more photos, a menu, promotions or deeper insights."
+        ],
+        "questions": [
+          {
+            "q": "Can I claim my place without paying?",
+            "a": "Yes. A claimed place includes one photo and one branch. Paid plans add the rest."
+          },
+          {
+            "q": "Does one plan cover all my branches?",
+            "a": "Yes. Your plan applies to every business you manage, up to the number of branches it includes."
+          },
+          {
+            "q": "Does a paid plan make my place halal certified?",
+            "a": "No. Halal Formosa does not issue halal certificates, and no plan includes one."
+          }
+        ]
+      },
+      "community": {
+        "status": "Free trial",
+        "text": "For mosques, student associations, study circles and Muslim organisations in Taiwan that want a page people can follow.",
+        "cta": "Apply as a community",
+        "limits": [
+          {
+            "label": "Events",
+            "value": "No limit"
+          },
+          {
+            "label": "Sign-ups and check-ins",
+            "value": "No limit"
+          },
+          {
+            "label": "New-event alerts to followers",
+            "value": "2 a month"
+          },
+          {
+            "label": "Managers",
+            "value": "2"
+          },
+          {
+            "label": "Phones showing the door code",
+            "value": "2"
+          },
+          {
+            "label": "Event statistics",
+            "value": "Last 90 days"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027. Community Plus is planned for larger organisations that need more alerts, more managers and deeper statistics.",
+        "steps": [
+          "Apply in the web app with your name, city, an official page and something that shows who you are. Only our team sees the proof.",
+          "We check every community, usually within 24 hours.",
+          "Set up your page. People can follow it, see your posts and find your events."
+        ],
+        "questions": [
+          {
+            "q": "Our community is already in the app. What do we do?",
+            "a": "Open its page and ask to manage it. We confirm it with a code that you post on your official Instagram or Facebook page."
+          },
+          {
+            "q": "Can a study circle apply?",
+            "a": "Yes, under a mosque or community that is already verified."
+          },
+          {
+            "q": "Can we sell things too?",
+            "a": "Yes. A manager of a verified community can apply for a community store in the marketplace."
+          }
+        ]
+      },
+      "event": {
+        "status": "Free trial",
+        "text": "For gatherings, classes, iftars and weekly study circles. Events are posted from an approved community page.",
+        "cta": "Apply to post events",
+        "limits": [
+          {
+            "label": "Events",
+            "value": "No limit"
+          },
+          {
+            "label": "Sign-ups",
+            "value": "No limit"
+          },
+          {
+            "label": "Weekly events",
+            "value": "Included"
+          },
+          {
+            "label": "Check-in with a QR code",
+            "value": "Included, on up to 2 phones"
+          },
+          {
+            "label": "Entry fees",
+            "value": "Paid to you directly, outside the app"
+          },
+          {
+            "label": "Event statistics",
+            "value": "Last 90 days"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027, as part of the community plans.",
+        "steps": [
+          "Apply for a community page, or ask your community to add you as a manager.",
+          "Create the event with its time, place, audience and any fee. We check it before it goes live. After three events without problems, you can post without waiting.",
+          "People tap “I’m going”. Those who have your community’s alerts on get a reminder the day before and two hours before.",
+          "Scan people in at the door with a QR code and see how many came."
+        ],
+        "questions": [
+          {
+            "q": "Can a restaurant or shop post an event?",
+            "a": "No. Businesses can post promotions with a business plan, and a community can choose their place as the venue."
+          },
+          {
+            "q": "Who can see the names of the people who come?",
+            "a": "Only people who choose to share their name are listed. Names are deleted 30 days after the event and cannot be exported."
+          },
+          {
+            "q": "Can an event have a sponsor?",
+            "a": "Yes, if it is a halal business and you accept it. Sponsored places are always labelled."
+          },
+          {
+            "q": "What is not allowed?",
+            "a": "Alcohol at the event or its venue, and paid lucky draws."
+          }
+        ]
+      },
+      "seller": {
+        "status": "Free trial",
+        "text": "For people who cook or make things at home and want to sell them in the Halal Formosa marketplace. You do not need a business number.",
+        "cta": "Apply to sell",
+        "limits": [
+          {
+            "label": "Pre-orders a month",
+            "value": "4 until 31 March 2027, then 2"
+          },
+          {
+            "label": "Items sold a month",
+            "value": "50 until 31 March 2027, then 20"
+          },
+          {
+            "label": "Sales a month",
+            "value": "NT$5,000"
+          },
+          {
+            "label": "Pre-orders open at the same time",
+            "value": "1"
+          },
+          {
+            "label": "Commission",
+            "value": "None during the trial"
+          }
+        ],
+        "later": "We plan to introduce paid plans around mid-2027, with higher limits for people who sell more.",
+        "steps": [
+          "Apply in the web app and choose “Home seller”. You confirm that you use only halal ingredients, work hygienically and follow Taiwan’s rules for selling food.",
+          "Our team contacts you within two days by phone, WhatsApp or LINE. Your store opens after that check.",
+          "Add your products, then choose how buyers pay and how they get their order.",
+          "Open a pre-order or sell from your store. You accept each order in the chat, and the buyer pays you."
+        ],
+        "questions": [
+          {
+            "q": "How do buyers pay?",
+            "a": "In cash or by bank transfer, straight to you. Halal Formosa does not hold the money."
+          },
+          {
+            "q": "How do buyers get their order?",
+            "a": "You choose: pickup, a meeting place, your own delivery, or post and courier."
+          },
+          {
+            "q": "What happens when I reach a limit?",
+            "a": "New orders in the app stop until the 1st of the next month. Orders you already have are not affected."
+          },
+          {
+            "q": "Do you certify my food as halal?",
+            "a": "No. You can upload halal proof, and buyers see that you submitted it. We do not certify it."
+          }
+        ]
+      },
+      "vendor": {
+        "status": "Later",
+        "text": "For registered businesses that want to sell at a larger scale in the marketplace. This is not open yet: the trial starts with home sellers and communities.",
+        "cta": "Tell us you are interested",
+        "limits": [
+          {
+            "label": "Open for applications",
+            "value": "Not yet"
+          },
+          {
+            "label": "Plans and prices",
+            "value": "Not set yet"
+          }
+        ],
+        "later": "Plans for larger vendors and registered businesses will follow later.",
+        "steps": [],
+        "questions": [
+          {
+            "q": "I have a restaurant or shop. Is there something for me now?",
+            "a": "Yes. The business plans are open today. They cover your page, menu, promotions and insights."
+          },
+          {
+            "q": "Can I tell you about my business now?",
+            "a": "Yes. Send us a message with what you sell and roughly how much."
+          }
+        ]
+      }
+    },
+    "limitsNow": "Where it stands"
+  },
+  "join": {
+    "title": "Run a community, an event or a home kitchen? Join the trial.",
+    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Larger vendors and registered businesses will follow later.",
+    "free": "Free trial",
+    "plans": {
+      "community": {
+        "title": "Communities and organisations",
+        "text": "For mosques, student associations and study circles.",
+        "features": [
+          "A page people can follow",
+          "2 new-event alerts a month to followers",
+          "Up to 2 managers",
+          "Totals for sign-ups and check-ins"
+        ],
+        "cta": "Apply as a community"
+      },
+      "event": {
+        "title": "Event organisers",
+        "text": "For gatherings, classes and iftars run by a community.",
+        "features": [
+          "No limit on events or sign-ups",
+          "Check-in at the door with a QR code",
+          "Reminders before the event",
+          "A place on the app’s map"
+        ],
+        "cta": "Apply to post events"
+      },
+      "seller": {
+        "title": "Home sellers",
+        "text": "For people who cook or make things at home and sell in our marketplace.",
+        "features": [
+          "No business number needed",
+          "Buyers pay you directly",
+          "Take pre-orders and chat with buyers",
+          "Show your products in Reels"
+        ],
+        "cta": "Apply to sell"
+      }
+    },
+    "how": "How it works and limits"
   }
 }

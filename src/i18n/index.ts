@@ -74,6 +74,13 @@ export const t = (path: string): string => {
   return path;
 };
 
+/** Like t(), with {name} placeholders filled in. */
+export const tp = (path: string, params: Record<string, string | number>): string =>
+  t(path).replace(/\{(\w+)\}/g, (match, name) => String(params[name] ?? match));
+
+export const formatNumber = (value: number): string =>
+  value.toLocaleString(locale.value === "zh-tw" ? "zh-TW" : "en-US");
+
 export const getMessage = <T>(path: string, fallback: T): T => {
   const currentValue = resolvePath(messages[locale.value], path);
   if (currentValue !== undefined) return currentValue as T;

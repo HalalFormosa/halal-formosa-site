@@ -14,6 +14,7 @@ import TermsOfService from "@/pages/TermsOfService.vue";
 import About from "@/pages/About.vue";
 import Contact from "@/pages/Contact.vue";
 import FAQ from "@/pages/FAQ.vue";
+import PricingPage from "@/pages/PricingPage.vue";
 import NewsListing from "@/pages/NewsListing.vue";
 import NewsArticle from "@/pages/NewsArticle.vue";
 import ProductAnalytics from "@/pages/ProductAnalytics.vue";
@@ -53,6 +54,15 @@ const router = createRouter({
           meta: {
             titleKey: "seo.about.title",
             descriptionKey: "seo.about.description",
+          },
+        },
+        {
+          path: "pricing",
+          name: "Pricing",
+          component: PricingPage,
+          meta: {
+            titleKey: "pricingPage.title",
+            descriptionKey: "pricingPage.description",
           },
         },
         {
@@ -131,10 +141,15 @@ const router = createRouter({
     },
   ],
 
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
     if (savedPosition) return savedPosition;
+    // Choosing another plan on /pricing changes only the part below the buttons.
+    if (to.path === "/pricing" && from.path === "/pricing" && !to.hash) return false;
     if (to.hash) {
-      return { el: to.hash, behavior: "smooth" };
+      // How far to stay below the header is set by scroll-margin-top in the styles.
+      const target = document.getElementById(decodeURIComponent(to.hash.slice(1)));
+      const top = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+      return { el: to.hash, top, behavior: "smooth" };
     }
     return { top: 0 };
   },

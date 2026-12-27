@@ -1,36 +1,5 @@
-﻿<template>
-  <section class="max-w-5xl mx-auto px-6 py-24">
-    <div class="text-center mb-16">
-      <h1 class="text-4xl font-bold text-slate-900 mb-4">{{ t("faqPage.title") }}</h1>
-      <p class="text-slate-600 text-lg max-w-3xl mx-auto">{{ t("faqPage.subtitle") }}</p>
-    </div>
-
-    <div class="bg-white shadow-sm rounded-xl border border-slate-200">
-      <div
-        v-for="(item, index) in faqs"
-        :key="index"
-        class="border-b last:border-b-0 border-slate-200"
-      >
-        <button class="w-full flex items-center justify-between px-8 py-6 text-left" @click="toggle(index)">
-          <h3 class="text-lg font-semibold text-slate-900">{{ item.q }}</h3>
-
-          <span class="ml-6 text-[#d97b1a] text-2xl font-light">
-            {{ openIndex === index ? "−" : "+" }}
-          </span>
-        </button>
-
-        <transition name="accordion">
-          <div v-if="openIndex === index" class="px-8 pb-6 text-slate-700 leading-relaxed">
-            {{ item.a }}
-          </div>
-        </transition>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import { getMessage, t } from "@/i18n";
 
 type FaqItem = {
@@ -38,36 +7,103 @@ type FaqItem = {
   a: string;
 };
 
-const openIndex = ref<number | null>(null);
-
-const toggle = (index: number) => {
-  openIndex.value = openIndex.value === index ? null : index;
-};
-
+// The search data for this page is built from the same list in src/router/index.ts.
 const faqs = computed(() => getMessage<FaqItem[]>("faqPage.items", []));
 </script>
 
+<template>
+  <div>
+    <section class="hf-section hf-band">
+      <h1 class="hf-h1">{{ t("faqPage.title") }}</h1>
+      <p class="hf-sub">{{ t("faqPage.subtitle") }}</p>
+    </section>
+
+    <section class="hf-section">
+      <div class="questions">
+        <details v-for="item in faqs" :key="item.q">
+          <summary><h2>{{ item.q }}</h2></summary>
+          <p>{{ item.a }}</p>
+        </details>
+      </div>
+
+      <div class="more">
+        <h2>{{ t("faqPage.moreTitle") }}</h2>
+        <RouterLink to="/contact" class="hf-button">{{ t("faqPage.moreLink") }}</RouterLink>
+      </div>
+    </section>
+  </div>
+</template>
+
 <style scoped>
-.accordion-enter-from {
-  opacity: 0;
-  max-height: 0;
+.questions {
+  max-width: 900px;
+  border-top: 2px solid var(--line);
 }
-.accordion-enter-to {
-  opacity: 1;
-  max-height: 500px;
+
+details {
+  border-bottom: 2px solid var(--line);
 }
-.accordion-enter-active {
-  transition: all 0.25s ease;
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 0;
+  list-style: none;
+  cursor: pointer;
 }
-.accordion-leave-from {
-  opacity: 1;
-  max-height: 500px;
+
+summary::-webkit-details-marker {
+  display: none;
 }
-.accordion-leave-to {
-  opacity: 0;
-  max-height: 0;
+
+summary h2 {
+  font-size: clamp(19px, 1.8vw, 22px);
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: pretty;
 }
-.accordion-leave-active {
-  transition: all 0.2s ease;
+
+summary:hover h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* A plus that becomes a minus when the answer is open. */
+summary::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background:
+    linear-gradient(currentColor 0 0) center / 100% 3px no-repeat,
+    linear-gradient(currentColor 0 0) center / 3px 100% no-repeat;
+}
+
+details[open] summary::after {
+  background: linear-gradient(currentColor 0 0) center / 100% 3px no-repeat;
+}
+
+details p {
+  max-width: 68ch;
+  padding-bottom: 24px;
+  font-size: 18px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 28px;
+  margin-top: 40px;
+}
+
+.more h2 {
+  font-size: 23px;
+  font-weight: 900;
 }
 </style>
