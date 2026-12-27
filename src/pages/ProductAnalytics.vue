@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { supabase } from "@/lib/supabase";
+import { fetchVerdictTotals } from "@/lib/siteData";
 import { t } from "@/i18n";
 import { 
   CheckCircle2Icon, 
@@ -29,27 +29,13 @@ const loading = ref(true);
 
 onMounted(async () => {
   try {
-    const { data, error } = await supabase
-      .from('products')
-      .select('status')
-      .eq('approved', true);
-
-    if (error) throw error;
-
-    const counts = {
-      Halal: 0,
-      'Muslim-friendly': 0,
-      Syubhah: 0,
-      Haram: 0,
+    const totals = await fetchVerdictTotals();
+    stats.value = {
+      Halal: totals.halal,
+      'Muslim-friendly': totals.muslimFriendly,
+      Syubhah: totals.syubhah,
+      Haram: totals.haram,
     };
-
-    data.forEach((row: any) => {
-      if (row.status in counts) {
-        counts[row.status as keyof Stats]++;
-      }
-    });
-
-    stats.value = counts;
   } catch (e) {
     console.error('Error fetching product analytics:', e);
   } finally {

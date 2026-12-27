@@ -29,7 +29,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeHint))
       :class="[
       'relative rounded-xl p-8 transition-all',
       highlight
-        ? 'bg-[#d97b1a] text-white border-2 border-[#d97b1a] shadow-xl scale-[1.03]'
+        ? 'bg-carton text-ink border-2 border-ink'
         : 'bg-white border',
       variant === 'free' && 'border-slate-200',
       variant === 'weekly' && 'border-orange-200',
@@ -43,7 +43,7 @@ onBeforeUnmount(() => document.removeEventListener('click', closeHint))
     <!-- Badge -->
     <div
         v-if="badge"
-        class="absolute top-4 right-4 bg-white text-[#d97b1a] px-3 py-1 rounded-full text-sm font-semibold"
+        class="absolute top-4 right-4 bg-logo text-ink px-3 py-1 rounded-full text-sm font-bold"
     >
       {{ badge }}
     </div>
@@ -108,8 +108,8 @@ onBeforeUnmount(() => document.removeEventListener('click', closeHint))
         :class="[
         'block w-full py-3 rounded-lg font-bold transition text-center',
         highlight
-          ? 'bg-white text-[#d97b1a]'
-          : 'border border-[#d97b1a] text-[#d97b1a] hover:bg-orange-50'
+          ? 'bg-logo text-ink'
+          : 'bg-logo text-ink hover:opacity-90'
       ]"
     >
       {{ ctaLabel }}
@@ -119,8 +119,8 @@ onBeforeUnmount(() => document.removeEventListener('click', closeHint))
         :class="[
         'w-full py-3 rounded-lg font-bold transition',
         highlight
-          ? 'bg-white text-[#d97b1a]'
-          : 'border border-[#d97b1a] text-[#d97b1a] hover:bg-orange-50'
+          ? 'bg-logo text-ink'
+          : 'bg-logo text-ink hover:opacity-90'
       ]"
     >
       {{ ctaLabel }}

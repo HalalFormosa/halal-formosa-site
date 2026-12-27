@@ -2,6 +2,99 @@
 @import "tw-animate-css";
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Both files come from scripts/chinese-headline-font.py. The unicode-range keeps
+   English pages from downloading the headline one. */
+@font-face {
+  font-family: "Noto TC Label";
+  src: url("./assets/fonts/noto-tc-label.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto TC Headline";
+  src: url("./assets/fonts/noto-tc-headline.woff2") format("woff2");
+  font-weight: 700 900;
+  font-display: swap;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FE30-FE4F, U+FF00-FFEF;
+}
+
+/* ------------------------------------------------------------------ */
+/* Design tokens. Change a colour or typeface here, nowhere else.       */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Chinese body text uses the reader's own Chinese font; only headlines and the
+     homepage label ship one, cut down to the characters the site uses. */
+  --font-sans: "Nunito Sans Variable", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei",
+    system-ui, sans-serif;
+  --font-display: "Nunito Variable", "Noto TC Headline", "PingFang TC", "Noto Sans TC",
+    "Microsoft JhengHei", system-ui, sans-serif;
+  --font-label: "Noto TC Label", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+
+  /* Brand. Orange always carries ink text: white on it is only 3.1:1. */
+  --color-logo: #e67e22;
+  --color-carton: #f7cdd0;
+  --color-ink: #1b1512;
+
+  /* Verdicts, as in the app. Never used for anything else. */
+  --color-halal: #2ecc71;
+  --color-friendly: #3498db;
+  --color-syubhah: #f1c40f;
+  --color-haram: #e74c3c;
+
+  /* Neutrals. Pages not redesigned yet use the slate names, so they are
+     remapped to the warm scale here instead of being edited one by one. */
+  --color-slate-50: #fdf3f3;
+  --color-slate-100: #f7e9e8;
+  --color-slate-200: #ecdad9;
+  --color-slate-300: #d9c3c1;
+  --color-slate-400: #8c7b78;
+  --color-slate-500: #74645f;
+  --color-slate-600: #5f5350;
+  --color-slate-700: #463b38;
+  --color-slate-800: #2e2522;
+  --color-slate-900: #1b1512;
+  --color-slate-950: #120d0b;
+}
+
+:root {
+  --page: #ffffff;
+  --ground: #f7cdd0;
+  --soft: #fdeeee;
+  --card: #ffffff;
+  --text: #1b1512;
+  --muted: #5f5350;
+  --line: #1b1512;
+  --header-height: 68px;
+}
+
+.dark {
+  --page: #241114;
+  --ground: #2b1518;
+  --soft: #2b1518;
+  --card: #3d2226;
+  --text: #fff3f1;
+  --muted: #dcc3c4;
+  --line: #7a5257;
+
+  --color-slate-50: #fff8f7;
+  --color-slate-100: #fff3f1;
+  --color-slate-200: #f1e3e3;
+  --color-slate-300: #e3cfd0;
+  --color-slate-400: #cdb3b5;
+  --color-slate-500: #b39598;
+  --color-slate-600: #8a6368;
+  --color-slate-700: #5e3a40;
+  --color-slate-800: #46282d;
+  --color-slate-900: #2b1518;
+  --color-slate-950: #241114;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                 */
+/* ------------------------------------------------------------------ */
+
 html,
 body,
 #app {
@@ -9,12 +102,105 @@ body,
 }
 
 body {
+  background-color: var(--page);
+  color: var(--text);
+  font-family: var(--font-sans);
   transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Enhanced transition for elements with backgrounds and borders */
-.bg-white, 
-.bg-slate-50, 
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+  }
+
+  /* Keep linked sections clear of the sticky header. */
+  [id] {
+    scroll-margin-top: var(--header-height);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Shared pieces                                                        */
+/* ------------------------------------------------------------------ */
+
+@layer components {
+  .hf-section {
+    padding: clamp(56px, 7vw, 104px) max(20px, calc((100vw - 1240px) / 2));
+  }
+
+  .hf-title {
+    font-family: var(--font-display);
+    font-size: clamp(30px, 4.2vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 20ch;
+    text-wrap: balance;
+  }
+
+  /* Chinese reads better with open spacing and slightly taller lines. */
+  html[lang="zh-tw"] .hf-title {
+    letter-spacing: 0;
+    line-height: 1.2;
+  }
+
+  /* Break Chinese headlines at punctuation, not in the middle of a word. */
+  html[lang="zh-tw"] :is(h1, h2, h3) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .hf-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  .hf-link:hover {
+    text-decoration-thickness: 4px;
+  }
+
+  .hf-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    background: var(--color-logo);
+    color: var(--color-ink);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+  }
+
+  .hf-button:hover {
+    background: #f39a4a;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Dark mode for pages that still use fixed light utilities             */
+/* ------------------------------------------------------------------ */
+
+.bg-white,
+.bg-slate-50,
 .bg-slate-900,
 .border-slate-200,
 .border-slate-300,
@@ -22,56 +208,59 @@ body {
   transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Disable default View Transition animations to use our custom clip-path instead */
+.dark .bg-white {
+  background-color: var(--card);
+}
+
+.dark .bg-slate-50 {
+  background-color: var(--page);
+}
+
+.dark .from-slate-50 {
+  --tw-gradient-from: var(--page);
+  --tw-gradient-stops: var(--tw-gradient-from) var(--tw-gradient-from-position, 0%),
+    var(--tw-gradient-to, var(--page)) var(--tw-gradient-to-position, 100%);
+}
+
+.dark .to-white {
+  --tw-gradient-to: var(--page);
+}
+
+.dark .border-slate-200,
+.dark .border-slate-300,
+.dark .border-slate-800 {
+  border-color: var(--color-slate-700);
+}
+
+.dark .text-slate-900 {
+  color: var(--text);
+}
+
+.dark .text-slate-700 {
+  color: var(--color-slate-300);
+}
+
+.dark .text-slate-600,
+.dark .text-slate-500,
+.dark .text-slate-400 {
+  color: var(--color-slate-400);
+}
+
+/* The theme switch animates a clip-path in src/theme/index.ts instead. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
 
-.dark body {
-  background-color: #020617;
-  color: #e2e8f0;
-}
-
-.dark .bg-white {
-  background-color: #0f172a;
-}
-
-.dark .bg-slate-50 {
-  background-color: #020617;
-}
-
-.dark .bg-slate-900 {
-  background-color: #020617;
-}
-
-.dark .from-slate-50 {
-  --tw-gradient-from: #020617 var(--tw-gradient-from-position);
-  --tw-gradient-to: rgb(2 6 23 / 0) var(--tw-gradient-to-position);
-  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
-}
-
-.dark .to-white {
-  --tw-gradient-to: #0f172a var(--tw-gradient-to-position);
-}
-
-.dark .border-slate-200,
-.dark .border-slate-300,
-.dark .border-slate-800 {
-  border-color: #1e293b;
-}
-
-.dark .text-slate-900 {
-  color: #f8fafc;
-}
-
-.dark .text-slate-700 {
-  color: #cbd5e1;
-}
-
-.dark .text-slate-600,
-.dark .text-slate-500,
-.dark .text-slate-400 {
-  color: #94a3b8;
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

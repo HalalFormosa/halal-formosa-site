@@ -66,6 +66,9 @@ watch(
     if (typeof document !== "undefined") {
       document.documentElement.classList.toggle("dark", nextTheme === "dark");
       document.documentElement.style.colorScheme = nextTheme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", nextTheme === "dark" ? "#2b1518" : "#f7cdd0");
     }
 
     if (typeof window !== "undefined") {

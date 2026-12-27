@@ -28,7 +28,7 @@
         </a>
 
         <a
-          href="https://www.tiktok.com/@halal_formosa"
+          href="https://www.tiktok.com/@halalformosa"
           target="_blank"
           rel="noopener"
           class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white font-semibold hover:opacity-90 transition"

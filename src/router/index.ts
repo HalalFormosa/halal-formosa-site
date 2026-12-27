@@ -14,6 +14,7 @@ import TermsOfService from "@/pages/TermsOfService.vue";
 import About from "@/pages/About.vue";
 import Contact from "@/pages/Contact.vue";
 import FAQ from "@/pages/FAQ.vue";
+import PricingPage from "@/pages/PricingPage.vue";
 import NewsListing from "@/pages/NewsListing.vue";
 import NewsArticle from "@/pages/NewsArticle.vue";
 import ProductAnalytics from "@/pages/ProductAnalytics.vue";
@@ -53,6 +54,15 @@ const router = createRouter({
           meta: {
             titleKey: "seo.about.title",
             descriptionKey: "seo.about.description",
+          },
+        },
+        {
+          path: "pricing",
+          name: "Pricing",
+          component: PricingPage,
+          meta: {
+            titleKey: "pricingPage.title",
+            descriptionKey: "pricingPage.description",
           },
         },
         {
@@ -134,7 +144,8 @@ const router = createRouter({
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition;
     if (to.hash) {
-      return { el: to.hash, behavior: "smooth" };
+      // 68px is --header-height in src/style.css.
+      return { el: to.hash, top: 68, behavior: "smooth" };
     }
     return { top: 0 };
   },

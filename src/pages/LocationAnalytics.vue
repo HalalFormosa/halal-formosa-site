@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted } from "vue";
-import { supabase } from "@/lib/supabase";
+import { fetchPlaceRows } from "@/lib/siteData";
 import { t } from "@/i18n";
 import { 
   Building2Icon,
@@ -53,18 +53,11 @@ const getIconColors = (name: string) => {
 
 onMounted(async () => {
   try {
-    const { data, error } = await supabase
-      .from('locations')
-      .select('type_id, location_types(name)')
-      .eq('approved', true);
-
-    if (error) throw error;
-
     const counts: Record<string, number> = {};
-    data.forEach((row: any) => {
-      const typeName = row.location_types?.name || 'Other';
+    for (const { type } of await fetchPlaceRows()) {
+      const typeName = type || 'Other';
       counts[typeName] = (counts[typeName] || 0) + 1;
-    });
+    }
 
     items.value = Object.entries(counts)
       .map(([name, count]) => ({ name, count }))

@@ -6,9 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test \"tests/*.test.ts\""
   },
   "dependencies": {
+    "@fontsource-variable/nunito": "^6.0.0",
+    "@fontsource-variable/nunito-sans": "^6.0.0",
     "@supabase/supabase-js": "^2.87.1",
     "@tailwindcss/vite": "^4.2.2",
     "@vercel/analytics": "^1.6.1",
@@ -23,6 +26,7 @@
     "vue-router": "^4.6.3"
   },
   "devDependencies": {
+    "@fontsource-variable/noto-sans-tc": "^6.0.0",
     "@types/aos": "^3.0.7",
     "@types/node": "^24.10.2",
     "@vitejs/plugin-vue": "^6.0.1",

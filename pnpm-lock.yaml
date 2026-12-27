@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/nunito':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource-variable/nunito-sans':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@supabase/supabase-js':
         specifier: ^2.87.1
         version: 2.103.2
@@ -45,6 +51,9 @@ importers:
         specifier: ^4.6.3
         version: 4.6.4(vue@3.5.32(typescript@5.9.3))
     devDependencies:
+      '@fontsource-variable/noto-sans-tc':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@types/aos':
         specifier: ^3.0.7
         version: 3.0.7
@@ -440,6 +449,15 @@ packages:
 
   '@floating-ui/vue@1.1.11':
     resolution: {integrity: sha512-HzHKCNVxnGS35r9fCHBc3+uCnjw9IWIlCPL683cGgM9Kgj2BiAl8x1mS7vtvP6F9S/e/q4O6MApwSHj8hNLGfw==}
+
+  '@fontsource-variable/noto-sans-tc@6.0.0':
+    resolution: {integrity: sha512-Y0QVinX6hqwY0rfvG7i1P7STAGylEu654PUwlkNHoCTuUJNVGuIivsUHoeQxiw+/TD1FuJt4CN9QBPO1QctcRQ==}
+
+  '@fontsource-variable/nunito-sans@6.0.0':
+    resolution: {integrity: sha512-NW3jao9OF5JsNo1Qw/LzwHKI2tmnYxicfGcikLDb4Ai/+G4HK3i65qIQyhkwxZKK49vkKK6Lk62Fp6iypfvn1Q==}
+
+  '@fontsource-variable/nunito@6.0.0':
+    resolution: {integrity: sha512-qByJzvwLcMfSxFI0w32xCHpchUTwcvzn2eKBpR7zz33fpDF6VX828xUqrl7JS0dA+IOEKbXHlmZM9Rszb5kpkg==}
 
   '@hono/node-server@1.19.14':
     resolution: {integrity: sha512-GwtvgtXxnWsucXvbQXkRgqksiH2Qed37H9xHZocE5sA3N8O8O8/8FA3uclQXxXVzc9XBZuEOMK7+r02FmSpHtw==}
@@ -3247,6 +3265,12 @@ snapshots:
     transitivePeerDependencies:
       - '@vue/composition-api'
       - vue
+
+  '@fontsource-variable/noto-sans-tc@6.0.0': {}
+
+  '@fontsource-variable/nunito-sans@6.0.0': {}
+
+  '@fontsource-variable/nunito@6.0.0': {}
 
   '@hono/node-server@1.19.14(hono@4.12.14)':
     dependencies:

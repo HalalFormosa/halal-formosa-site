@@ -16,7 +16,10 @@
       "about": "About",
       "faq": "FAQ",
       "contact": "Contact",
-      "news": "News"
+      "news": "News",
+      "scan": "Scan",
+      "places": "Places",
+      "guides": "Guides"
     },
     "languageLabel": "Language",
     "themeLight": "Light",
@@ -24,7 +27,11 @@
     "languages": {
       "en": "English",
       "zh-tw": "繁體中文"
-    }
+    },
+    "navLabel": "Main",
+    "getApp": "Get the app",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "hero": {
     "titleHighlight": "Halal is Easy",
@@ -490,7 +497,7 @@
         "title": "Article 7 - Third-Party Disclosure",
         "list": [
           "Halal Formosa does not sell or share personal data with third parties for marketing purposes.",
-         "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names.",
+          "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names.",
           "User authentication is provided through Google, Apple, and LINE services.",
           "We use Discord as an internal team notification tool for operational monitoring; account email and display name may be included in these internal notifications. This tool is used solely for internal operations and is not used for marketing.",
           "Push notifications are delivered through OneSignal, which receives your device's push token.",
@@ -807,5 +814,85 @@
       "Vegan Restaurant": "Vegan Restaurant",
       "Halal Stall": "Halal Stall"
     }
+  },
+  "home": {
+    "hero": {
+      "title": "Halal is easy in Taiwan",
+      "sub": "Point your phone at a Chinese label. Halal Formosa reads the ingredients and shows you what to check.",
+      "again": "Scan again",
+      "ingredients": [
+        "Water",
+        "Non-GMO soybeans",
+        "Sucrose",
+        "Lactose",
+        "Salt",
+        "Sodium carboxymethyl cellulose",
+        "Flavouring",
+        "Fatty acid glycerides"
+      ],
+      "result": "1 of 8 ingredients is doubtful. Fatty acid glycerides can come from plant or animal fat.",
+      "verdict": "Syubhah"
+    },
+    "verdicts": {
+      "title": "{total} products checked. {share}% are doubtful or haram.",
+      "titleFallback": "Check a product before you buy it",
+      "halal": "Halal",
+      "friendly": "Muslim-friendly",
+      "syubhah": "Syubhah (doubtful)",
+      "haram": "Haram",
+      "link": "See all product totals",
+      "shotAlt": "The product list in the app, with a verdict on every product"
+    },
+    "places": {
+      "title": "{total} places across Taiwan",
+      "titleFallback": "Places across Taiwan",
+      "all": "Everything",
+      "eat": "Eat",
+      "stay": "Stay",
+      "pray": "Pray",
+      "spaces": "Muslim-friendly spaces",
+      "shop": "Shop",
+      "filterLabel": "Show on the map",
+      "mapAlt": "Map of Taiwan with a dot for each approved place",
+      "undrawn": "{count} more are outside this map, on islands such as Penghu and Kinmen.",
+      "link": "See all place totals"
+    },
+    "guides": {
+      "title": "Guides for where you are",
+      "link": "Read all guides"
+    },
+    "people": {
+      "title": "People who use it every day",
+      "leadQuote": "“Sometimes we think a product is safe, but after scanning, it turns out to contain doubtful ingredients.”",
+      "leadBy": "Fitricia, Indonesian resident in Taiwan",
+      "secondQuote": "“Its halal scan function is reliable, the halal restaurant listings are comprehensive, and prayer locations are clearly mapped.”",
+      "secondBy": "Ogi Dani Sakarov, PhD student and Director of IMA Taiwan",
+      "supporters": "Supported by {count} organisations"
+    },
+    "pricing": {
+      "title": "Free to use. Pro when you scan a lot.",
+      "freeNote": "for as long as you like",
+      "pro": "Pro",
+      "periodLabel": "Billing period",
+      "week": "Week",
+      "month": "Month",
+      "year": "Year",
+      "weekNote": "a week, for short trips",
+      "monthNote": "a month, for regular visits",
+      "yearNote": "a year, about 41% less than paying monthly",
+      "compare": "Compare the plans in detail",
+      "business": "Own a restaurant or shop? Business plans start at NT$490 a month.",
+      "businessLink": "See business plans"
+    },
+    "download": {
+      "title": "Check your next snack",
+      "sub": "The same app also has barcode checks, prayer times, qibla direction and community events.",
+      "homeAlt": "The app's home screen with prayer times and two scan buttons",
+      "placeAlt": "A mosque's page in the app, with facilities, directions and upcoming events"
+    }
+  },
+  "pricingPage": {
+    "title": "Pricing - Halal Formosa",
+    "description": "Compare Halal Formosa plans: Free, Pro from NT$39 a week, and business plans from NT$490 a month."
   }
 }

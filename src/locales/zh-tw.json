@@ -16,7 +16,10 @@
       "about": "關於我們",
       "faq": "常見問題",
       "contact": "聯絡我們",
-      "news": "最新消息"
+      "news": "最新消息",
+      "scan": "掃描",
+      "places": "地點",
+      "guides": "指南"
     },
     "languageLabel": "語言",
     "themeLight": "淺色",
@@ -24,7 +27,11 @@
     "languages": {
       "en": "English",
       "zh-tw": "繁體中文"
-    }
+    },
+    "navLabel": "主選單",
+    "getApp": "下載 App",
+    "openMenu": "開啟選單",
+    "closeMenu": "關閉選單"
   },
   "hero": {
     "titleHighlight": "清真生活更簡單",
@@ -490,7 +497,7 @@
         "title": "第 7 條 - 第三方揭露",
         "list": [
           "Halal Formosa 不會為行銷目的出售或分享個人資料給第三方。",
-         "Halal Formosa 上的商家可查看其店家與優惠的統計總數，例如各國籍有多少人瀏覽店家或使用折扣碼。同一國籍至少 5 人才會列出該國籍，且統計資料不包含姓名。",
+          "Halal Formosa 上的商家可查看其店家與優惠的統計總數，例如各國籍有多少人瀏覽店家或使用折扣碼。同一國籍至少 5 人才會列出該國籍，且統計資料不包含姓名。",
           "使用者驗證由 Google、Apple 與 LINE 服務提供。",
           "我們使用 Discord 作為內部團隊通知工具，用於操作監控；帳號的電子郵件與顯示名稱可能包含於此類內部通知中。此工具僅用於內部營運，不用於行銷目的。",
           "推播通知透過 OneSignal 發送，該服務會取得你裝置的推播權杖。",
@@ -807,5 +814,85 @@
       "Vegan Restaurant": "全素餐廳",
       "Halal Stall": "清真攤位"
     }
+  },
+  "home": {
+    "hero": {
+      "title": "在台灣，清真很簡單",
+      "sub": "把手機對準商品的成分標示，Halal Formosa 會讀出每一項成分，並告訴你哪些需要留意。",
+      "again": "再掃一次",
+      "ingredients": [
+        "Water",
+        "Non-GMO soybeans",
+        "Sucrose",
+        "Lactose",
+        "Salt",
+        "Sodium carboxymethyl cellulose",
+        "Flavouring",
+        "Fatty acid glycerides"
+      ],
+      "result": "8 項成分中有 1 項有疑慮。脂肪酸甘油酯可能來自植物油，也可能來自動物油脂。",
+      "verdict": "疑慮 Syubhah"
+    },
+    "verdicts": {
+      "title": "已檢查 {total} 項商品，{share}% 有疑慮或非清真。",
+      "titleFallback": "購買前，先查一下商品",
+      "halal": "清真",
+      "friendly": "穆斯林友善",
+      "syubhah": "疑慮（Syubhah）",
+      "haram": "非清真（Haram）",
+      "link": "查看所有商品統計",
+      "shotAlt": "App 中的商品列表，每項商品都有判定結果"
+    },
+    "places": {
+      "title": "全台 {total} 個地點",
+      "titleFallback": "遍布全台的地點",
+      "all": "全部",
+      "eat": "用餐",
+      "stay": "住宿",
+      "pray": "禮拜",
+      "spaces": "穆斯林友善空間",
+      "shop": "購物",
+      "filterLabel": "在地圖上顯示",
+      "mapAlt": "台灣地圖，每個點代表一個已審核的地點",
+      "undrawn": "另有 {count} 個地點不在這張地圖範圍內，例如澎湖與金門。",
+      "link": "查看所有地點統計"
+    },
+    "guides": {
+      "title": "依你所在的地方找指南",
+      "link": "閱讀所有指南"
+    },
+    "people": {
+      "title": "每天都在使用的人",
+      "leadQuote": "「有時候我們以為產品安全，掃描後才發現有疑慮成分。」",
+      "leadBy": "Fitricia，在台印尼居民",
+      "secondQuote": "「清真掃描可靠、清真餐廳資訊完整，禮拜地點也標示清楚。」",
+      "secondBy": "Ogi Dani Sakarov，在台博士生暨 IMA Taiwan 主任",
+      "supporters": "{count} 個組織的支持"
+    },
+    "pricing": {
+      "title": "免費就能用，常掃描再升級專業版。",
+      "freeNote": "想用多久都可以",
+      "pro": "專業版",
+      "periodLabel": "付費週期",
+      "week": "週",
+      "month": "月",
+      "year": "年",
+      "weekNote": "每週，適合短期旅遊",
+      "monthNote": "每月，適合經常往返",
+      "yearNote": "每年，比月繳省約 41%",
+      "compare": "查看完整方案比較",
+      "business": "你經營餐廳或商店嗎？商家方案每月 NT$490 起。",
+      "businessLink": "查看商家方案"
+    },
+    "download": {
+      "title": "下一份點心，先查再吃",
+      "sub": "同一個 App 還有條碼查詢、禮拜時間、朝拜方向與社群活動。",
+      "homeAlt": "App 首頁，顯示禮拜時間與兩個掃描按鈕",
+      "placeAlt": "App 中的清真寺頁面，包含設施、路線與近期活動"
+    }
+  },
+  "pricingPage": {
+    "title": "方案價格 - Halal Formosa",
+    "description": "比較 Halal Formosa 方案：免費版、每週 NT$39 起的專業版，以及每月 NT$490 起的商家方案。"
   }
 }
