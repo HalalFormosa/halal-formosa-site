@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import AppBand from "@/components/AppBand.vue";
 import GuideImage from "@/components/GuideImage.vue";
-import StoreBadges from "@/components/home/StoreBadges.vue";
+import ReadingLayout from "@/components/ReadingLayout.vue";
 import { supabase } from "@/lib/supabase";
 import { t, tp, locale } from "@/i18n";
 import { addPlaceLinks, mentionsPlaces, prepareArticle } from "@/lib/articleBody";
@@ -32,8 +33,6 @@ const article = ref<NewsArticle | null>(null);
 const loading = ref(true);
 const error = ref(false);
 const copied = ref(false);
-// The contents list starts open beside the text and closed above it on small screens.
-const wide = window.matchMedia("(min-width: 961px)").matches;
 
 const fetchArticle = async () => {
   try {
@@ -398,37 +397,18 @@ onBeforeUnmount(clearArticleMeta);
       </div>
     </header>
 
-    <div class="hf-section layout" :class="{ single: !prepared.toc.length }">
-      <aside v-if="prepared.toc.length">
-        <details :open="wide">
-          <summary>{{ t("newsPage.onThisPage") }}</summary>
-          <ul>
-            <li v-for="item in prepared.toc" :key="item.id">
-              <a :href="`#${item.id}`">{{ item.text }}</a>
-            </li>
-          </ul>
-        </details>
-      </aside>
+    <ReadingLayout :contents="prepared.toc">
+      <!-- eslint-disable-next-line vue/no-v-html -->
+      <div class="body" @click="onBodyClick" v-html="bodyHtml" />
+      <p class="share">
+        <span>{{ t("newsPage.shareArticle") }}</span>
+        <button type="button" class="hf-button" @click="copyLink">
+          {{ copied ? t("newsPage.copied") : t("newsPage.copyLink") }}
+        </button>
+      </p>
+    </ReadingLayout>
 
-      <div class="main">
-        <!-- eslint-disable-next-line vue/no-v-html -->
-        <div class="body" @click="onBodyClick" v-html="bodyHtml" />
-        <p class="share">
-          <span>{{ t("newsPage.shareArticle") }}</span>
-          <button type="button" class="hf-button" @click="copyLink">
-            {{ copied ? t("newsPage.copied") : t("newsPage.copyLink") }}
-          </button>
-        </p>
-      </div>
-    </div>
-
-    <section class="hf-section app">
-      <div>
-        <h2 class="hf-title">{{ t("newsPage.appTitle") }}</h2>
-        <p>{{ t("newsPage.appText") }}</p>
-      </div>
-      <StoreBadges />
-    </section>
+    <AppBand :title="t('newsPage.appTitle')" :text="t('newsPage.appText')" />
 
     <nav v-if="more.length" class="hf-section more" :aria-label="t(isNews ? 'newsPage.moreNews' : 'newsPage.moreGuides')">
       <h2 class="hf-title">{{ t(isNews ? "newsPage.moreNews" : "newsPage.moreGuides") }}</h2>
@@ -505,58 +485,6 @@ h1 {
 
 .news h1 {
   font-size: clamp(31px, 4vw, 52px);
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: minmax(0, 700px) 280px;
-  gap: clamp(40px, 7vw, 110px);
-  justify-content: space-between;
-  padding-top: clamp(36px, 4.5vw, 64px);
-}
-
-.layout.single {
-  grid-template-columns: minmax(0, 700px);
-  justify-content: start;
-}
-
-.main {
-  min-width: 0;
-  grid-area: 1 / 1;
-}
-
-aside {
-  grid-area: 1 / 2;
-}
-
-details {
-  position: sticky;
-  top: calc(var(--header-height) + 28px);
-  max-height: calc(100vh - var(--header-height) - 56px);
-  overflow-y: auto;
-}
-
-summary {
-  padding-bottom: 12px;
-  border-bottom: 2px solid var(--line);
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-aside a {
-  display: block;
-  padding: 9px 0;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-aside a:hover,
-.more li a:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
 }
 
 /* The article text, as stored in the news table. */
@@ -696,22 +624,6 @@ aside a:hover,
   font-weight: 700;
 }
 
-.app {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px 60px;
-  background: var(--ground);
-}
-
-.app p {
-  max-width: 48ch;
-  margin-top: 14px;
-  font-size: 18px;
-  line-height: 1.5;
-}
-
 .more ul {
   margin: 28px 0 14px;
   border-top: 2px solid var(--line);
@@ -727,6 +639,12 @@ aside a:hover,
   font-size: 18px;
   font-weight: 700;
   line-height: 1.35;
+}
+
+.more li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 .message {
@@ -756,24 +674,6 @@ aside a:hover,
 .blank.picture {
   height: clamp(240px, 42vw, 540px);
   margin-top: 60px;
-}
-
-@media (max-width: 960px) {
-  .layout {
-    grid-template-columns: minmax(0, 700px);
-    justify-content: center;
-    gap: 32px;
-  }
-
-  .main,
-  aside {
-    grid-area: auto;
-  }
-
-  details {
-    position: static;
-    max-height: none;
-  }
 }
 
 @media (max-width: 760px) {

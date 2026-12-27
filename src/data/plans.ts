@@ -1,0 +1,49 @@
+// Prices and plan contents, used by the homepage and /pricing.
+// Labels and explanations are in the locale files under pricing and pricingPage.
+
+export type Period = "week" | "month" | "year";
+
+export const PRO_PRICES: Record<Period, string> = {
+  week: "NT$39",
+  month: "NT$99",
+  year: "NT$699",
+};
+
+/** true or false is a tick or a dash, a number is shown as it is, and a string is a key in pricingPage.cells. */
+export type PlanCell = boolean | number | string;
+
+export type PlanRow = { key: string; cells: PlanCell[] };
+
+/** Cells in the order Free, Pro. */
+export const CUSTOMER_ROWS: PlanRow[] = [
+  { key: "map", cells: [true, true] },
+  { key: "scans", cells: ["fiveADay", "unlimited"] },
+  { key: "saved", cells: ["upToFive", "unlimited"] },
+  { key: "phrases", cells: ["fivePhrases", "fullList"] },
+  { key: "ai", cells: [false, true] },
+  { key: "encyclopedia", cells: [false, true] },
+  { key: "history", cells: [false, true] },
+  { key: "feed", cells: [false, true] },
+  { key: "ads", cells: [false, true] },
+  { key: "support", cells: [false, true] },
+];
+
+/** A month. The keys match pricing.business.plans in the locale files. */
+export const BUSINESS_PLANS = [
+  { key: "bronze", price: "NT$490" },
+  { key: "silver", price: "NT$990" },
+  { key: "gold", price: "NT$1,490" },
+] as const;
+
+/** Cells in the order of BUSINESS_PLANS. */
+export const BUSINESS_ROWS: PlanRow[] = [
+  { key: "photos", cells: [3, 8, 20] },
+  { key: "menu", cells: [false, 30, 60] },
+  { key: "promotions", cells: [1, 3, 10] },
+  { key: "branches", cells: [2, 5, 10] },
+  { key: "analytics", cells: [true, true, true] },
+  { key: "audience", cells: [false, true, true] },
+  { key: "funnel", cells: [false, false, true] },
+  { key: "search", cells: [false, false, true] },
+  { key: "reports", cells: [false, false, true] },
+];

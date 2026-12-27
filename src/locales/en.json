@@ -90,12 +90,6 @@
           "Basic Ingredient Scanning",
           "5 Scans Daily",
           "Collections (up to 5 items total)"
-        ],
-        "disabledFeatures": [
-          "Unlimited Scans",
-          "Unlimited Collection Items",
-          "Smart For You Feed",
-          "No Ads"
         ]
       },
       "proWeekly": {
@@ -123,18 +117,6 @@
         "Scan History",
         "Full Halalify Phrase List",
         "Priority Support"
-      ],
-      "proFeatureHints": [
-        "",
-        "Get a plain-language explanation, written by AI from the Halal Formosa database, of why an ingredient was flagged.",
-        "A personalised feed of halal and Muslim-friendly products, based on what you have looked at before, plus new items you have not seen yet.",
-        "",
-        "Save as many products and places as you like. Free accounts can save up to 5 of each.",
-        "Free accounts get 5 scans a day.",
-        "Learn exactly why an ingredient is Haram or Syubhah, with the sources and scholarly opinions behind each verdict.",
-        "A record of your past ingredient scans, so you can look them up again.",
-        "Halalify helps you ask in Mandarin whether food contains pork, alcohol or other ingredients you avoid. Free includes 5 phrases; Pro unlocks the full list.",
-        "Messages from Pro members are answered with priority."
       ]
     },
     "business": {
@@ -142,53 +124,16 @@
       "plans": {
         "bronze": {
           "title": "Bronze",
-          "subtitle": "Get your business listed",
-          "features": [
-            "3 Photos",
-            "1 Active Promotion",
-            "2 Branches",
-            "Standard Analytics"
-          ],
-          "disabledFeatures": [
-            "Menu Showcase",
-            "Audience & Peak Times",
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "subtitle": "Get your business listed"
         },
         "silver": {
           "title": "Silver",
-          "subtitle": "Built for growing businesses",
-          "features": [
-            "8 Photos",
-            "Menu Showcase (up to 30 items)",
-            "3 Active Promotions",
-            "5 Branches",
-            "Standard Analytics",
-            "Audience & Peak Times"
-          ],
-          "disabledFeatures": [
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "subtitle": "Built for growing businesses"
         },
         "gold": {
           "title": "Gold",
           "subtitle": "Full visibility & business insights",
-          "badge": "Most Popular",
-          "features": [
-            "20 Photos",
-            "Menu Showcase (up to 60 items)",
-            "10 Active Promotions",
-            "10 Branches",
-            "Standard Analytics",
-            "Audience & Peak Times",
-            "Funnel & Benchmarking",
-            "Top Search Terms",
-            "Weekly Email + CSV Reports"
-          ]
+          "badge": "Most Popular"
         },
         "custom": {
           "title": "Custom",
@@ -272,8 +217,6 @@
     ],
     "timelineTitle": "Our Timeline",
     "teamTitle": "Our Team",
-    "photoPlaceholder": "Photo",
-    "close": "Close",
     "timeline": [
       {
         "date": "25 July 2025",
@@ -281,7 +224,7 @@
       },
       {
         "date": "2 August 2025",
-        "description": "The Halal Formosa mobile application was released on the Google Play Store. The iOS version remains under development."
+        "description": "The Halal Formosa mobile application was released on the Google Play Store. The iOS version was still in development."
       },
       {
         "date": "10 December 2025",
@@ -289,25 +232,25 @@
       },
       {
         "date": "27 January 2026",
-        "description": "Halal Formosa was formally introduced to the",
+        "description": "Halal Formosa was formally introduced to the ",
         "link": {
           "label": "Indonesian Economic and Trade Office to Taipei (KDEI Taipei)",
           "url": "https://kdei-taipei.org/"
         },
-        "extra": "during an official audience with Mr. Arif Sulistyo. During the meeting, both parties expressed a shared commitment to exploring collaborative efforts to support Muslim communities, particularly Indonesian Muslims living in or visiting Taiwan, through improved access to information and community-oriented initiatives."
+        "extra": " during an official audience with Mr. Arif Sulistyo. During the meeting, both parties expressed a shared commitment to exploring collaborative efforts to support Muslim communities, particularly Indonesian Muslims living in or visiting Taiwan, through improved access to information and community-oriented initiatives."
       },
       {
         "date": "27 January 2026",
-        "description": "Halal Formosa entered into a publishing and operational partnership with",
+        "description": "Halal Formosa entered into a publishing and operational partnership with ",
         "link": {
           "label": "YiQi Global Consulting (藝啟文創行銷有限公司)",
           "url": "https://www.yiqiconsultant.com/"
         },
-        "extra": "Under this collaboration, YiQi Global Consulting supports platform publishing, registration, and operational requirements in Taiwan, enabling formal business activities and broader institutional collaboration."
+        "extra": ". Under this collaboration, YiQi Global Consulting supports platform publishing, registration, and operational requirements in Taiwan, enabling formal business activities and broader institutional collaboration."
       },
       {
         "date": "29 June 2026",
-        "description": "The Halal Formosa mobile application was officially released on the",
+        "description": "The Halal Formosa mobile application was officially released on the ",
         "link": {
           "label": "Apple App Store",
           "url": "https://apps.apple.com/tw/app/halal-formosa-halal-taiwan/id6771660859"
@@ -393,7 +336,9 @@
         "q": "Where can I send feedback or complaints about Halal Formosa?",
         "a": "You can reach our contact person through the Contact page or email us at support[@]halalformosa.com for further inquiries or feedback."
       }
-    ]
+    ],
+    "moreTitle": "Still have a question?",
+    "moreLink": "Contact us"
   },
   "contactPage": {
     "title": "Contact Us",
@@ -800,17 +745,25 @@
     "clickDetails": "Click for details"
   },
   "analytics": {
-    "title": "Product Analytics",
-    "subtitle": "Comprehensive breakdown of products analyzed and verified by the Halal Formosa ecosystem.",
-    "halal": "Halal",
-    "muslimFriendly": "Muslim Friendly",
-    "syubhah": "Syubhah (Doubtful)",
-    "haram": "Haram (Non-Halal)",
-    "seeAll": "See All Products"
+    "title": "Product totals",
+    "subtitle": "{total} products checked by Halal Formosa so far.",
+    "seeAll": "See All Products",
+    "subtitleFallback": "How the products in Halal Formosa are rated.",
+    "share": "{share}% of products",
+    "meaning": {
+      "halal": "Verified halal.",
+      "friendly": "No haram ingredients found. Not formally certified.",
+      "syubhah": "Doubtful. Check before you buy.",
+      "haram": "Contains haram ingredients."
+    },
+    "note": "Verdicts are based on halal certificates, official statements and ingredient analysis. Halal Formosa is not a certification body, so check with the maker or a halal authority if you need to be sure.",
+    "noteLink": "Read the common questions",
+    "error": "The totals could not be loaded.",
+    "retry": "Try again"
   },
   "locationAnalytics": {
-    "title": "Location Analytics",
-    "subtitle": "Comprehensive breakdown of verified locations categorized by the Halal Formosa ecosystem.",
+    "title": "Place totals",
+    "subtitle": "{total} approved places across Taiwan, by type.",
     "seeAll": "See All Locations",
     "types": {
       "Prayer Room": "Prayer Room",
@@ -820,12 +773,17 @@
       "Butcher Shop": "Butcher Shop",
       "Muslim-friendly Environment": "Muslim-friendly Environment",
       "Muslim-friendly Stall": "Muslim-friendly Stall",
-      "Muslim-friendly Accomodation": "Muslim-friendly Accomodation",
+      "Muslim-friendly Accomodation": "Muslim-friendly Accommodation",
       "Muslim-friendly Souvenirs": "Muslim-friendly Souvenirs",
       "Halal Restaurant": "Halal Restaurant",
       "Vegan Restaurant": "Vegan Restaurant",
-      "Halal Stall": "Halal Stall"
-    }
+      "Halal Stall": "Halal Stall",
+      "Halal Indonesian Restaurant": "Halal Indonesian Restaurant",
+      "Muslim-friendly Indonesian Restaurant": "Muslim-friendly Indonesian Restaurant",
+      "Muslim-friendly Bakery": "Muslim-friendly Bakery"
+    },
+    "subtitleFallback": "The places in Halal Formosa, by type.",
+    "other": "Other"
   },
   "home": {
     "hero": {
@@ -905,6 +863,71 @@
   },
   "pricingPage": {
     "title": "Pricing - Halal Formosa",
-    "description": "Compare Halal Formosa plans: Free, Pro from NT$39 a week, and business plans from NT$490 a month."
+    "description": "Compare Halal Formosa plans: Free, Pro from NT$39 a week, and business plans from NT$490 a month.",
+    "plansLabel": "Who the plans are for",
+    "compare": "What each plan includes",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "pro": "Pro",
+    "cells": {
+      "fiveADay": "5 a day",
+      "unlimited": "Unlimited",
+      "upToFive": "Up to 5",
+      "fivePhrases": "5 phrases",
+      "fullList": "Full list"
+    },
+    "rows": {
+      "map": {
+        "label": "Halal map",
+        "hint": ""
+      },
+      "scans": {
+        "label": "Ingredient scans",
+        "hint": ""
+      },
+      "saved": {
+        "label": "Saved products and places",
+        "hint": "Save as many products and places as you like. Free accounts can save up to 5 of each."
+      },
+      "phrases": {
+        "label": "Halalify phrases",
+        "hint": "Halalify helps you ask in Mandarin whether food contains pork, alcohol or other ingredients you avoid. Free includes 5 phrases; Pro unlocks the full list."
+      },
+      "ai": {
+        "label": "AI Ingredient Explanation",
+        "hint": "Get a plain-language explanation, written by AI from the Halal Formosa database, of why an ingredient was flagged."
+      },
+      "feed": {
+        "label": "Smart For You Feed",
+        "hint": "A personalised feed of halal and Muslim-friendly products, based on what you have looked at before, plus new items you have not seen yet."
+      },
+      "encyclopedia": {
+        "label": "Ingredient Encyclopedia",
+        "hint": "Learn exactly why an ingredient is Haram or Syubhah, with the sources and scholarly opinions behind each verdict."
+      },
+      "history": {
+        "label": "Scan History",
+        "hint": "A record of your past ingredient scans, so you can look them up again."
+      },
+      "ads": {
+        "label": "No Ads",
+        "hint": ""
+      },
+      "support": {
+        "label": "Priority Support",
+        "hint": "Messages from Pro members are answered with priority."
+      }
+    },
+    "businessRows": {
+      "photos": "Photos",
+      "menu": "Menu items on show",
+      "promotions": "Active promotions",
+      "branches": "Branches",
+      "analytics": "Standard Analytics",
+      "audience": "Audience & Peak Times",
+      "funnel": "Funnel & Benchmarking",
+      "search": "Top Search Terms",
+      "reports": "Weekly Email + CSV Reports"
+    }
   }
 }

@@ -77,3 +77,25 @@ export const summarisePlaces = (rows: PlaceRow[]): PlaceSummary => {
 
   return { total: rows.length, counts, dots, undrawn };
 };
+
+export type TypeCount = { name: string; count: number };
+export type GroupCount = { key: PlaceGroup; count: number; types: TypeCount[] };
+
+/** Places per type inside each group, largest first. Groups with no places are left out. */
+export const countTypes = (rows: PlaceRow[]): GroupCount[] => {
+  const groups = new Map<PlaceGroup, Map<string, number>>();
+  for (const { type } of rows) {
+    const key = placeGroup(type);
+    const types = groups.get(key) ?? new Map<string, number>();
+    types.set(type, (types.get(type) ?? 0) + 1);
+    groups.set(key, types);
+  }
+
+  return [...groups]
+    .map(([key, types]) => ({
+      key,
+      count: [...types.values()].reduce((sum, n) => sum + n, 0),
+      types: [...types].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count),
+    }))
+    .sort((a, b) => b.count - a.count);
+};

@@ -90,12 +90,6 @@
           "基礎成分掃描",
           "每日 5 次掃描",
           "收藏清單（最多 5 項）"
-        ],
-        "disabledFeatures": [
-          "無限次掃描",
-          "收藏項目無上限",
-          "為你推薦動態",
-          "無廣告"
         ]
       },
       "proWeekly": {
@@ -123,18 +117,6 @@
         "掃描紀錄",
         "Halalify 完整常用語庫",
         "優先客服支援"
-      ],
-      "proFeatureHints": [
-        "",
-        "由 AI 依據 Halal Formosa 資料庫，用淺顯易懂的方式說明成分為何被標示。",
-        "依據你過去瀏覽的內容，推薦清真與穆斯林友善的產品，並帶來你還沒看過的新品項。",
-        "",
-        "想收藏多少產品與地點都可以。免費版各最多收藏 5 項。",
-        "免費版每天可掃描 5 次。",
-        "完整了解某項成分為何屬於 Haram 或 Syubhah，並附上判定依據與學者意見。",
-        "保留你過去的成分掃描紀錄，方便隨時再查看。",
-        "Halalify 幫你用中文詢問食物是否含有豬肉、酒精或其他你要避開的成分。免費版提供 5 句，專業版可使用完整語句庫。",
-        "專業版會員的訊息會優先回覆。"
       ]
     },
     "business": {
@@ -142,53 +124,16 @@
       "plans": {
         "bronze": {
           "title": "銅牌方案",
-          "subtitle": "讓您的商家上架",
-          "features": [
-            "3 張照片",
-            "1 個上架優惠",
-            "2 間分店",
-            "標準分析數據"
-          ],
-          "disabledFeatures": [
-            "菜單展示",
-            "受眾與尖峰時段",
-            "轉換漏斗與同業比較",
-            "熱門搜尋關鍵字",
-            "每週郵件 + CSV 報表"
-          ]
+          "subtitle": "讓您的商家上架"
         },
         "silver": {
           "title": "銀牌方案",
-          "subtitle": "專為成長中商家設計",
-          "features": [
-            "8 張照片",
-            "菜單展示（最多 30 項）",
-            "3 個上架優惠",
-            "5 間分店",
-            "標準分析數據",
-            "受眾與尖峰時段"
-          ],
-          "disabledFeatures": [
-            "轉換漏斗與同業比較",
-            "熱門搜尋關鍵字",
-            "每週郵件 + CSV 報表"
-          ]
+          "subtitle": "專為成長中商家設計"
         },
         "gold": {
           "title": "金牌方案",
           "subtitle": "完整曝光與商業洞察",
-          "badge": "最受歡迎",
-          "features": [
-            "20 張照片",
-            "菜單展示（最多 60 項）",
-            "10 個上架優惠",
-            "10 間分店",
-            "標準分析數據",
-            "受眾與尖峰時段",
-            "轉換漏斗與同業比較",
-            "熱門搜尋關鍵字",
-            "每週郵件 + CSV 報表"
-          ]
+          "badge": "最受歡迎"
         },
         "custom": {
           "title": "客製方案",
@@ -272,8 +217,6 @@
     ],
     "timelineTitle": "發展時間軸",
     "teamTitle": "團隊成員",
-    "photoPlaceholder": "照片",
-    "close": "關閉",
     "timeline": [
       {
         "date": "2025 年 7 月 25 日",
@@ -281,7 +224,7 @@
       },
       {
         "date": "2025 年 8 月 2 日",
-        "description": "Halal Formosa 行動應用已上架 Google Play 商店；iOS 版本仍在開發中。"
+        "description": "Halal Formosa 行動應用已上架 Google Play 商店；當時 iOS 版本仍在開發中。"
       },
       {
         "date": "2025 年 12 月 10 日",
@@ -294,7 +237,7 @@
           "label": "駐台北印尼經濟貿易代表處（KDEI Taipei）",
           "url": "https://kdei-taipei.org/"
         },
-        "extra": "雙方於正式會談中表達合作意願，期望透過更完善的資訊與社群導向行動，支持在台與來台印尼及穆斯林社群。"
+        "extra": "。雙方於正式會談中表達合作意願，期望透過更完善的資訊與社群導向行動，支持在台與來台印尼及穆斯林社群。"
       },
       {
         "date": "2026 年 1 月 27 日",
@@ -303,7 +246,7 @@
           "label": "YiQi Global Consulting (藝啟文創行銷有限公司)",
           "url": "https://www.yiqiconsultant.com/"
         },
-        "extra": "在此合作下，YiQi Global Consulting 支援平台在台灣的出版、登記與營運需求，促進正式商業活動與機構合作。"
+        "extra": "。在此合作下，YiQi Global Consulting 支援平台在台灣的出版、登記與營運需求，促進正式商業活動與機構合作。"
       },
       {
         "date": "2026 年 6 月 29 日",
@@ -393,7 +336,9 @@
         "q": "我要在哪裡提供回饋或申訴？",
         "a": "你可透過 Contact 頁面聯繫，或寄信至 support[@]halalformosa.com 提供意見與回饋。"
       }
-    ]
+    ],
+    "moreTitle": "還有其他問題嗎？",
+    "moreLink": "聯絡我們"
   },
   "contactPage": {
     "title": "聯絡我們",
@@ -800,17 +745,25 @@
     "clickDetails": "點擊查看詳情"
   },
   "analytics": {
-    "title": "商品分析報告",
-    "subtitle": "Halal Formosa 生態系中已分析與驗證商品的詳細分布狀況。",
-    "halal": "清真認證",
-    "muslimFriendly": "穆斯林友善",
-    "syubhah": "成分疑慮 (Syubhah)",
-    "haram": "非清真 (Haram)",
-    "seeAll": "查看所有商品"
+    "title": "商品統計",
+    "subtitle": "Halal Formosa 目前已檢查 {total} 項商品。",
+    "seeAll": "查看所有商品",
+    "subtitleFallback": "Halal Formosa 商品的判定分布。",
+    "share": "占商品 {share}%",
+    "meaning": {
+      "halal": "已確認為清真。",
+      "friendly": "未發現非清真成分，但未經正式認證。",
+      "syubhah": "有疑慮，購買前請先確認。",
+      "haram": "含有非清真成分。"
+    },
+    "note": "判定依據為清真認證、官方聲明與成分分析。Halal Formosa 並非清真認證機構，若需進一步確認，請洽製造商或清真認證單位。",
+    "noteLink": "查看常見問題",
+    "error": "無法載入統計資料。",
+    "retry": "再試一次"
   },
   "locationAnalytics": {
-    "title": "地點分析報告",
-    "subtitle": "Halal Formosa 生態系中已驗證地點的功能類別詳細分布狀況。",
+    "title": "地點統計",
+    "subtitle": "全台 {total} 個已審核地點，依類型分類。",
     "seeAll": "查看所有地點",
     "types": {
       "Prayer Room": "祈禱室",
@@ -824,8 +777,13 @@
       "Muslim-friendly Souvenirs": "穆斯林友善伴手禮",
       "Halal Restaurant": "清真餐廳",
       "Vegan Restaurant": "全素餐廳",
-      "Halal Stall": "清真攤位"
-    }
+      "Halal Stall": "清真攤位",
+      "Halal Indonesian Restaurant": "清真印尼餐廳",
+      "Muslim-friendly Indonesian Restaurant": "穆斯林友善印尼餐廳",
+      "Muslim-friendly Bakery": "穆斯林友善烘焙坊"
+    },
+    "subtitleFallback": "Halal Formosa 收錄的地點，依類型分類。",
+    "other": "其他"
   },
   "home": {
     "hero": {
@@ -905,6 +863,71 @@
   },
   "pricingPage": {
     "title": "方案價格 - Halal Formosa",
-    "description": "比較 Halal Formosa 方案：免費版、每週 NT$39 起的專業版，以及每月 NT$490 起的商家方案。"
+    "description": "比較 Halal Formosa 方案：免費版、每週 NT$39 起的專業版，以及每月 NT$490 起的商家方案。",
+    "plansLabel": "方案對象",
+    "compare": "各方案包含的功能",
+    "included": "包含",
+    "notIncluded": "不包含",
+    "pro": "專業版",
+    "cells": {
+      "fiveADay": "每日 5 次",
+      "unlimited": "無上限",
+      "upToFive": "最多 5 項",
+      "fivePhrases": "5 句",
+      "fullList": "完整語句庫"
+    },
+    "rows": {
+      "map": {
+        "label": "清真地圖",
+        "hint": ""
+      },
+      "scans": {
+        "label": "成分掃描",
+        "hint": ""
+      },
+      "saved": {
+        "label": "收藏的產品與地點",
+        "hint": "想收藏多少產品與地點都可以。免費版各最多收藏 5 項。"
+      },
+      "phrases": {
+        "label": "Halalify 常用語",
+        "hint": "Halalify 幫你用中文詢問食物是否含有豬肉、酒精或其他你要避開的成分。免費版提供 5 句，專業版可使用完整語句庫。"
+      },
+      "ai": {
+        "label": "AI 成分說明",
+        "hint": "由 AI 依據 Halal Formosa 資料庫，用淺顯易懂的方式說明成分為何被標示。"
+      },
+      "feed": {
+        "label": "為你推薦動態",
+        "hint": "依據你過去瀏覽的內容，推薦清真與穆斯林友善的產品，並帶來你還沒看過的新品項。"
+      },
+      "encyclopedia": {
+        "label": "成分百科",
+        "hint": "完整了解某項成分為何屬於 Haram 或 Syubhah，並附上判定依據與學者意見。"
+      },
+      "history": {
+        "label": "掃描紀錄",
+        "hint": "保留你過去的成分掃描紀錄，方便隨時再查看。"
+      },
+      "ads": {
+        "label": "無廣告",
+        "hint": ""
+      },
+      "support": {
+        "label": "優先客服支援",
+        "hint": "專業版會員的訊息會優先回覆。"
+      }
+    },
+    "businessRows": {
+      "photos": "照片",
+      "menu": "菜單展示項目",
+      "promotions": "上架優惠",
+      "branches": "分店",
+      "analytics": "標準分析數據",
+      "audience": "受眾與尖峰時段",
+      "funnel": "轉換漏斗與同業比較",
+      "search": "熱門搜尋關鍵字",
+      "reports": "每週郵件 + CSV 報表"
+    }
   }
 }

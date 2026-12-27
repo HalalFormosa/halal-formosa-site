@@ -52,9 +52,9 @@ onMounted(load);
 
 <template>
   <div>
-    <section class="hf-section top">
-      <h1>{{ t("newsPage.title") }}</h1>
-      <p class="sub">{{ t("newsPage.subtitle") }}</p>
+    <section class="hf-section hf-band">
+      <h1 class="hf-h1">{{ t("newsPage.title") }}</h1>
+      <p class="hf-sub">{{ t("newsPage.subtitle") }}</p>
 
       <div class="opening">
         <RouterLink :to="`/news/${lead.slug}`" class="lead">
@@ -117,31 +117,6 @@ onMounted(load);
 </template>
 
 <style scoped>
-.top {
-  padding-top: clamp(32px, 4vw, 60px);
-  background: var(--ground);
-}
-
-h1 {
-  max-width: 18ch;
-  font-size: clamp(38px, 5.4vw, 72px);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-
-html[lang="zh-tw"] h1 {
-  line-height: 1.2;
-  letter-spacing: 0;
-}
-
-.sub {
-  max-width: 62ch;
-  margin-top: 20px;
-  font-size: 18px;
-  line-height: 1.55;
-}
-
 .opening {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);

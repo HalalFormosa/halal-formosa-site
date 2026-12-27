@@ -162,6 +162,32 @@ body {
     overflow-wrap: anywhere;
   }
 
+  /* The coloured band at the top of an inner page. */
+  .hf-band {
+    padding-top: clamp(32px, 4vw, 60px);
+    background: var(--ground);
+  }
+
+  .hf-h1 {
+    max-width: 18ch;
+    font-size: clamp(38px, 5.4vw, 72px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+
+  html[lang="zh-tw"] .hf-h1 {
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .hf-sub {
+    max-width: 62ch;
+    margin-top: 20px;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+
   .hf-link {
     display: inline-flex;
     align-items: center;

@@ -13,7 +13,7 @@ const paths = (value: unknown, prefix = ""): string[] =>
 test("English and Chinese have the same strings on the redesigned pages", () => {
   const en = load("en");
   const zh = load("zh-tw");
-  for (const key of ["home", "header", "footer", "pricingPage", "newsPage"]) {
+  for (const key of ["home", "header", "footer", "pricing", "pricingPage", "newsPage", "aboutPage", "faqPage", "contactPage", "privacyPage", "termsPage", "analytics", "locationAnalytics"]) {
     assert.ok(en[key], `en.json has "${key}"`);
     assert.deepEqual(paths(zh[key]).sort(), paths(en[key]).sort(), key);
   }

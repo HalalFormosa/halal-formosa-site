@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import { computed, ref } from "vue";
+import { PRO_PRICES, type Period } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
 
-type Period = "week" | "month" | "year";
-
-// Same prices as the full comparison in src/components/Pricing.vue.
-const PRICES: Record<Period, string> = { week: "NT$39", month: "NT$99", year: "NT$699" };
-const PERIODS = Object.keys(PRICES) as Period[];
+const PERIODS = Object.keys(PRO_PRICES) as Period[];
 
 const period = ref<Period>("year");
 const freeFeatures = computed(() => getMessage<string[]>("pricing.plans.free.features", []));
@@ -37,7 +34,7 @@ const proFeatures = computed(() => getMessage<string[]>("pricing.plans.proFeatur
           </div>
         </div>
         <div aria-live="polite">
-          <p class="price">{{ PRICES[period] }}</p>
+          <p class="price">{{ PRO_PRICES[period] }}</p>
           <p>{{ t(`home.pricing.${period}Note`) }}</p>
         </div>
         <ul class="wide">
