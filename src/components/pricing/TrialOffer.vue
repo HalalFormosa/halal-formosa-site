@@ -1,30 +1,41 @@
 <script setup lang="ts">
 import { computed } from "vue";
-import { TRIAL_LINKS, type Audience } from "@/data/plans";
+import { TRIAL_LINKS } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
 
 type Limit = { label: string; value: string };
 
-const props = defineProps<{ model: Exclude<Audience, "customer" | "business"> }>();
+const props = defineProps<{ model: keyof typeof TRIAL_LINKS }>();
 
 const path = computed(() => `pricingPage.models.${props.model}`);
 const limits = computed(() => getMessage<Limit[]>(`${path.value}.limits`, []));
-/** Larger vendors cannot sign up yet. */
-const link = computed(() => (props.model === "vendor" ? undefined : TRIAL_LINKS[props.model]));
+/** Sellers have two levels: home sellers can join now, registered businesses later. */
+const twoLevels = computed(() => props.model === "seller");
 </script>
 
 <template>
-  <section class="hf-section offer">
-    <div>
-      <h2 class="status">{{ t(`${path}.status`) }}</h2>
+  <section class="hf-section offer" :class="{ levels: twoLevels }">
+    <div class="level">
+      <template v-if="twoLevels">
+        <h2>{{ t(`${path}.level.title`) }}</h2>
+        <p class="status">{{ t(`${path}.status`) }}</p>
+        <p>{{ t(`${path}.level.text`) }}</p>
+      </template>
+      <h2 v-else class="status">{{ t(`${path}.status`) }}</h2>
       <h3>{{ t("pricingPage.later") }}</h3>
       <p>{{ t(`${path}.later`) }}</p>
-      <a v-if="link" :href="link" target="_blank" rel="noopener" class="hf-button">{{ t(`${path}.cta`) }}</a>
-      <RouterLink v-else to="/contact" class="hf-button">{{ t(`${path}.cta`) }}</RouterLink>
+      <a :href="TRIAL_LINKS[model]" target="_blank" rel="noopener" class="hf-button">{{ t(`${path}.cta`) }}</a>
+    </div>
+
+    <div v-if="twoLevels" class="level">
+      <h2>{{ t(`${path}.next.title`) }}</h2>
+      <p class="status">{{ t(`${path}.next.status`) }}</p>
+      <p>{{ t(`${path}.next.text`) }}</p>
+      <RouterLink to="/contact" class="hf-link">{{ t(`${path}.next.cta`) }}</RouterLink>
     </div>
 
     <div class="limits">
-      <h3>{{ t(link ? "pricingPage.limits" : "pricingPage.limitsNow") }}</h3>
+      <h3>{{ t("pricingPage.limits") }}</h3>
       <dl>
         <div v-for="limit in limits" :key="limit.label">
           <dt>{{ limit.label }}</dt>
@@ -43,6 +54,28 @@ const link = computed(() => (props.model === "vendor" ? undefined : TRIAL_LINKS[
   align-items: start;
 }
 
+.levels {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.levels .level,
+.limits {
+  padding: clamp(20px, 2.4vw, 32px);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+}
+
+.levels .limits {
+  grid-column: 1 / -1;
+}
+
+h2:not(.status) {
+  font-size: 23px;
+  font-weight: 900;
+}
+
 .status {
   margin-bottom: 24px;
   font-family: var(--font-display);
@@ -52,25 +85,29 @@ const link = computed(() => (props.model === "vendor" ? undefined : TRIAL_LINKS[
   letter-spacing: -0.03em;
 }
 
+.levels .status {
+  margin: 10px 0 14px;
+  font-size: clamp(38px, 4vw, 52px);
+}
+
 h3 {
   font-size: 21px;
   font-weight: 900;
 }
 
-.offer p {
+.levels .level h3 {
+  margin-top: 18px;
+}
+
+.level p:not(.status) {
   max-width: 46ch;
   margin-top: 8px;
   font-size: 18px;
 }
 
-.hf-button {
+.hf-button,
+.hf-link {
   margin-top: 24px;
-}
-
-.limits {
-  padding: clamp(20px, 2.4vw, 32px);
-  border: 2px solid var(--line);
-  border-radius: 16px;
 }
 
 dl {

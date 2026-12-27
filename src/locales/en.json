@@ -28,12 +28,10 @@
     "title": "Pricing",
     "subtitle": "Choose the perfect plan for your needs",
     "audience": {
-      "customer": "For Customers",
-      "business": "For Business Owners",
-      "community": "Communities",
-      "event": "Event organisers",
-      "seller": "Home sellers",
-      "vendor": "Larger vendors"
+      "customer": "For you",
+      "business": "Restaurants & shops",
+      "community": "Communities & events",
+      "seller": "Marketplace sellers"
     },
     "periods": {
       "week": "week",
@@ -781,7 +779,7 @@
   },
   "pricingPage": {
     "title": "Pricing - Halal Formosa",
-    "description": "Every way to use or work with Halal Formosa: Free and Pro for shoppers, plans for restaurants and shops, and free trials for communities, event organisers and home sellers.",
+    "description": "Every way to use or work with Halal Formosa: Free and Pro for you, plans for restaurants and shops, and free trials for communities, events and marketplace sellers.",
     "plansLabel": "Who the plans are for",
     "compare": "What each plan includes",
     "included": "Included",
@@ -866,20 +864,12 @@
           "later": "–"
         },
         "community": {
-          "now": "Free trial",
-          "later": "Paid plans around mid-2027"
-        },
-        "event": {
-          "now": "Free trial, through a community page",
+          "now": "Free trial, events included",
           "later": "Paid plans around mid-2027"
         },
         "seller": {
-          "now": "Free trial with monthly limits",
-          "later": "Paid plans around mid-2027"
-        },
-        "vendor": {
-          "now": "Not open yet",
-          "later": "Plans and prices not set yet"
+          "now": "Free trial for home sellers, with monthly limits",
+          "later": "Paid plans around mid-2027, then registered businesses"
         }
       }
     },
@@ -938,16 +928,16 @@
       },
       "community": {
         "status": "Free trial",
-        "text": "For mosques, student associations, study circles and Muslim organisations in Taiwan that want a page people can follow.",
+        "text": "For mosques, student associations, study circles and other Muslim organisations in Taiwan that want a page people can follow and a place to post their events.",
         "cta": "Apply as a community",
         "limits": [
           {
-            "label": "Events",
+            "label": "Events and sign-ups",
             "value": "No limit"
           },
           {
-            "label": "Sign-ups and check-ins",
-            "value": "No limit"
+            "label": "Weekly events",
+            "value": "Included"
           },
           {
             "label": "New-event alerts to followers",
@@ -956,53 +946,6 @@
           {
             "label": "Managers",
             "value": "2"
-          },
-          {
-            "label": "Phones showing the door code",
-            "value": "2"
-          },
-          {
-            "label": "Event statistics",
-            "value": "Last 90 days"
-          }
-        ],
-        "later": "We plan to introduce paid plans around mid-2027. Community Plus is planned for larger organisations that need more alerts, more managers and deeper statistics.",
-        "steps": [
-          "Apply in the web app with your name, city, an official page and something that shows who you are. Only our team sees the proof.",
-          "We check every community, usually within 24 hours.",
-          "Set up your page. People can follow it, see your posts and find your events."
-        ],
-        "questions": [
-          {
-            "q": "Our community is already in the app. What do we do?",
-            "a": "Open its page and ask to manage it. We confirm it with a code that you post on your official Instagram or Facebook page."
-          },
-          {
-            "q": "Can a study circle apply?",
-            "a": "Yes, under a mosque or community that is already verified."
-          },
-          {
-            "q": "Can we sell things too?",
-            "a": "Yes. A manager of a verified community can apply for a community store in the marketplace."
-          }
-        ]
-      },
-      "event": {
-        "status": "Free trial",
-        "text": "For gatherings, classes, iftars and weekly study circles. Events are posted from an approved community page.",
-        "cta": "Apply to post events",
-        "limits": [
-          {
-            "label": "Events",
-            "value": "No limit"
-          },
-          {
-            "label": "Sign-ups",
-            "value": "No limit"
-          },
-          {
-            "label": "Weekly events",
-            "value": "Included"
           },
           {
             "label": "Check-in with a QR code",
@@ -1017,17 +960,22 @@
             "value": "Last 90 days"
           }
         ],
-        "later": "We plan to introduce paid plans around mid-2027, as part of the community plans.",
+        "later": "We plan to introduce paid plans around mid-2027. Community Plus is planned for larger organisations that need more alerts, more managers and deeper statistics.",
         "steps": [
-          "Apply for a community page, or ask your community to add you as a manager.",
-          "Create the event with its time, place, audience and any fee. We check it before it goes live. After three events without problems, you can post without waiting.",
-          "People tap “I’m going”. Those who have your community’s alerts on get a reminder the day before and two hours before.",
+          "Apply in the web app with your name, city, an official page and something that shows who you are. Only our team sees the proof.",
+          "We check every community, usually within 24 hours. Then you set up your page, and people can follow it.",
+          "Create an event with its time, place, audience and any fee. We check it before it goes live. After three events without problems, you can post without waiting.",
+          "People tap “I’m going”. Those who have your alerts on get a reminder the day before and two hours before.",
           "Scan people in at the door with a QR code and see how many came."
         ],
         "questions": [
           {
-            "q": "Can a restaurant or shop post an event?",
-            "a": "No. Businesses can post promotions with a business plan, and a community can choose their place as the venue."
+            "q": "Our community is already in the app. What do we do?",
+            "a": "Open its page and ask to manage it. We confirm it with a code that you post on your official Instagram or Facebook page."
+          },
+          {
+            "q": "Can a study circle apply?",
+            "a": "Yes, under a mosque or community that is already verified."
           },
           {
             "q": "Who can see the names of the people who come?",
@@ -1038,6 +986,10 @@
             "a": "Yes, if it is a halal business and you accept it. Sponsored places are always labelled."
           },
           {
+            "q": "Can a restaurant or shop post an event?",
+            "a": "No. Businesses can post promotions with a business plan, and a community can choose their place as the venue."
+          },
+          {
             "q": "What is not allowed?",
             "a": "Alcohol at the event or its venue, and paid lucky draws."
           }
@@ -1045,7 +997,7 @@
       },
       "seller": {
         "status": "Free trial",
-        "text": "For people who cook or make things at home and want to sell them in the Halal Formosa marketplace. You do not need a business number.",
+        "text": "For people and businesses that want to sell products in the Halal Formosa marketplace. Home sellers can join now.",
         "cta": "Apply to sell",
         "limits": [
           {
@@ -1092,69 +1044,50 @@
           {
             "q": "Do you certify my food as halal?",
             "a": "No. You can upload halal proof, and buyers see that you submitted it. We do not certify it."
-          }
-        ]
-      },
-      "vendor": {
-        "status": "Later",
-        "text": "For registered businesses that want to sell at a larger scale in the marketplace. This is not open yet: the trial starts with home sellers and communities.",
-        "cta": "Tell us you are interested",
-        "limits": [
-          {
-            "label": "Open for applications",
-            "value": "Not yet"
           },
           {
-            "label": "Plans and prices",
-            "value": "Not set yet"
-          }
-        ],
-        "later": "Plans for larger vendors and registered businesses will follow later.",
-        "steps": [],
-        "questions": [
+            "q": "Can a community sell too?",
+            "a": "Yes. A manager of a verified community can apply for a community store in the marketplace."
+          },
           {
             "q": "I have a restaurant or shop. Is there something for me now?",
             "a": "Yes. The business plans are open today. They cover your page, menu, promotions and insights."
-          },
-          {
-            "q": "Can I tell you about my business now?",
-            "a": "Yes. Send us a message with what you sell and roughly how much."
           }
-        ]
+        ],
+        "level": {
+          "title": "Home sellers",
+          "text": "For people who cook or make things at home. You do not need a business number."
+        },
+        "next": {
+          "title": "Registered businesses",
+          "text": "For companies that want to sell at a larger scale. This is not open yet, and plans and prices are not set.",
+          "status": "Later",
+          "cta": "Tell us you are interested"
+        }
       }
-    },
-    "limitsNow": "Where it stands"
+    }
   },
   "join": {
     "title": "Run a community, an event or a home kitchen? Join the trial.",
-    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Larger vendors and registered businesses will follow later.",
+    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Registered businesses can join the marketplace later.",
     "free": "Free trial",
     "plans": {
       "community": {
-        "title": "Communities and organisations",
-        "text": "For mosques, student associations and study circles.",
+        "title": "Communities & events",
+        "text": "For mosques, student associations, study circles and the events they run.",
         "features": [
           "A page people can follow",
-          "2 new-event alerts a month to followers",
-          "Up to 2 managers",
-          "Totals for sign-ups and check-ins"
-        ],
-        "cta": "Apply as a community"
-      },
-      "event": {
-        "title": "Event organisers",
-        "text": "For gatherings, classes and iftars run by a community.",
-        "features": [
           "No limit on events or sign-ups",
           "Check-in at the door with a QR code",
           "Reminders before the event",
-          "A place on the app’s map"
+          "2 new-event alerts a month to followers",
+          "Up to 2 managers"
         ],
-        "cta": "Apply to post events"
+        "cta": "Apply as a community"
       },
       "seller": {
-        "title": "Home sellers",
-        "text": "For people who cook or make things at home and sell in our marketplace.",
+        "title": "Marketplace sellers",
+        "text": "For people who cook or make things at home and want to sell them in the app.",
         "features": [
           "No business number needed",
           "Buyers pay you directly",

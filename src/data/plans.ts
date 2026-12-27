@@ -49,15 +49,23 @@ export const BUSINESS_ROWS: PlanRow[] = [
 ];
 
 /** Everyone the plans are for, in the order shown on /pricing. The keys match pricingPage.models in the locale files. */
-export const AUDIENCES = ["customer", "business", "community", "event", "seller", "vendor"] as const;
+export const AUDIENCES = ["customer", "business", "community", "seller"] as const;
 
 export type Audience = (typeof AUDIENCES)[number];
+
+const isAudience = (value: unknown): value is Audience => AUDIENCES.includes(value as Audience);
+
+/** Reads ?for= in the address. Events and larger vendors had their own view before, and links to those still work. */
+export const audienceFrom = (value: unknown): Audience => {
+  if (value === "event") return "community";
+  if (value === "vendor") return "seller";
+  return isAudience(value) ? value : "customer";
+};
 
 const APP = "https://app.halalformosa.com";
 
 /** Free trial sign-ups in the web app. Their limits, in the locale files, come from the app's own database rules. */
 export const TRIAL_LINKS = {
   community: `${APP}/communities/apply`,
-  event: `${APP}/communities/apply`,
   seller: `${APP}/merchant/register`,
 } as const;

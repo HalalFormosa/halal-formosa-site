@@ -5,14 +5,12 @@ import AppBand from "@/components/AppBand.vue";
 import PlanDetails from "@/components/pricing/PlanDetails.vue";
 import PlanTable from "@/components/PlanTable.vue";
 import TrialOffer from "@/components/pricing/TrialOffer.vue";
-import { AUDIENCES, BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES, type Audience } from "@/data/plans";
+import { AUDIENCES, BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES, audienceFrom, type Audience } from "@/data/plans";
 import { getMessage, t } from "@/i18n";
-
-const isAudience = (value: unknown): value is Audience => AUDIENCES.includes(value as Audience);
 
 // Each choice has its own address, for example /pricing?for=business, so it can be linked to and shared.
 const route = useRoute();
-const audience = computed<Audience>(() => (isAudience(route.query.for) ? route.query.for : "customer"));
+const audience = computed(() => audienceFrom(route.query.for));
 const planLink = (key: Audience) => ({ path: "/pricing", query: key === "customer" ? {} : { for: key } });
 
 const subtitle = computed(() => {
