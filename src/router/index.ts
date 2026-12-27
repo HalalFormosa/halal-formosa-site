@@ -144,8 +144,10 @@ const router = createRouter({
   scrollBehavior(to, _from, savedPosition) {
     if (savedPosition) return savedPosition;
     if (to.hash) {
-      // 68px is --header-height in src/style.css.
-      return { el: to.hash, top: 68, behavior: "smooth" };
+      // How far to stay below the header is set by scroll-margin-top in the styles.
+      const target = document.getElementById(decodeURIComponent(to.hash.slice(1)));
+      const top = target ? parseFloat(getComputedStyle(target).scrollMarginTop) || 0 : 0;
+      return { el: to.hash, top, behavior: "smooth" };
     }
     return { top: 0 };
   },

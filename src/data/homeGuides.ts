@@ -1,5 +1,6 @@
 import hotpot from "@/assets/home/guide-hotpot.webp";
 import mainStation from "@/assets/home/guide-main-station.webp";
+import mainStationWide from "@/assets/home/guide-main-station-wide.webp";
 import type { GuideLink } from "@/lib/siteData";
 
 // Chosen by hand, because the newest article may be an event that has finished.
@@ -18,4 +19,10 @@ export const HOME_GUIDES: GuideLink[] = [
 export const HOME_GUIDE_IMAGES: Record<string, string> = {
   "halal-food-near-taipei-main-station": mainStation,
   "halal-hotpot-taipei": hotpot,
+};
+
+// For the wide picture at the top of the article itself.
+export const WIDE_GUIDE_IMAGES: Record<string, string> = {
+  ...HOME_GUIDE_IMAGES,
+  "halal-food-near-taipei-main-station": mainStationWide,
 };

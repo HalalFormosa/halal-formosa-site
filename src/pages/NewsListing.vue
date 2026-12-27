@@ -1,208 +1,269 @@
-<template>
-  <section class="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-    <div class="max-w-6xl mx-auto px-6 py-24">
-
-      <!-- Page Header -->
-      <div class="text-center mb-16">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 dark:bg-orange-900/20 text-[#d97b1a] text-sm font-medium mb-6">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-          </svg>
-          {{ t("newsPage.badge") }}
-        </div>
-        <h1 class="text-4xl md:text-5xl font-bold text-slate-900 mb-4">
-          {{ t("newsPage.title") }}
-        </h1>
-        <p class="text-slate-600 text-lg leading-relaxed max-w-2xl mx-auto">
-          {{ t("newsPage.subtitle") }}
-        </p>
-      </div>
-
-      <!-- Top guides: plain links that render without waiting for the database -->
-      <nav class="mb-16" :aria-label="t('newsPage.featuredTitle')">
-        <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">
-          {{ t("newsPage.featuredTitle") }}
-        </h2>
-        <ul class="grid md:grid-cols-2 gap-3">
-          <li v-for="item in TOP_ARTICLES" :key="item.slug">
-            <router-link
-              :to="`/news/${item.slug}`"
-              class="block rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-5 py-4 font-medium text-slate-800 dark:text-slate-100 hover:border-[#d97b1a]/40 hover:text-[#d97b1a] transition"
-            >
-              {{ item.title }}
-            </router-link>
-          </li>
-        </ul>
-      </nav>
-
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">
-        {{ t("newsPage.allArticles") }}
-      </h2>
-
-      <!-- Loading State -->
-      <div v-if="loading" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <div v-for="n in 6" :key="n" class="animate-pulse">
-          <div class="bg-slate-200 dark:bg-slate-700 rounded-2xl h-52" />
-          <div class="mt-4 space-y-3">
-            <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-1/3" />
-            <div class="bg-slate-200 dark:bg-slate-700 h-6 rounded-full w-full" />
-            <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-2/3" />
-          </div>
-        </div>
-      </div>
-
-      <!-- Error State -->
-      <div v-else-if="error" class="text-center py-16">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-          <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-          </svg>
-        </div>
-        <p class="text-slate-600 text-lg">{{ t("newsPage.errorLoading") }}</p>
-      </div>
-
-      <!-- Empty State -->
-      <div v-else-if="articles.length === 0" class="text-center py-16">
-        <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center">
-          <svg class="w-8 h-8 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-          </svg>
-        </div>
-        <p class="text-slate-600 text-lg">{{ t("newsPage.noArticles") }}</p>
-      </div>
-
-      <!-- Articles Grid -->
-      <div v-else class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <router-link
-          v-for="article in articles"
-          :key="article.id"
-          :to="`/news/${article.slug || article.id}`"
-          class="group"
-        >
-          <article class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-xl hover:border-[#d97b1a]/30 transition-all duration-300 hover:-translate-y-1 h-full flex flex-col">
-            <!-- Image -->
-            <div class="relative overflow-hidden h-52">
-              <img
-                v-if="article.header_image"
-                :src="article.header_image"
-                :alt="article.title"
-                class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                loading="lazy"
-              />
-              <div v-else class="w-full h-full bg-gradient-to-br from-[#d97b1a]/20 to-orange-100 dark:from-[#d97b1a]/10 dark:to-slate-800 flex items-center justify-center">
-                <svg class="w-12 h-12 text-[#d97b1a]/40" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-                </svg>
-              </div>
-
-              <!-- Date Badge -->
-              <div class="absolute top-3 left-3 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 shadow-sm">
-                {{ formatDate(article.created_at) }}
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div class="p-5 flex flex-col flex-1">
-              <h2 class="text-lg font-bold text-slate-900 dark:text-slate-100 mb-2 line-clamp-2 group-hover:text-[#d97b1a] transition-colors">
-                {{ article.title }}
-              </h2>
-
-              <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 mb-4 flex-1">
-                {{ stripHtml(article.content) }}
-              </p>
-
-              <!-- Author & Read More -->
-              <div class="flex items-center justify-between mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
-                <span v-if="article.author_name" class="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                  {{ article.author_name }}
-                </span>
-                <span v-else />
-
-                <span class="inline-flex items-center gap-1 text-xs font-semibold text-[#d97b1a] group-hover:gap-2 transition-all">
-                  {{ t("newsPage.readMore") }}
-                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                  </svg>
-                </span>
-              </div>
-            </div>
-          </article>
-        </router-link>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { supabase } from "@/lib/supabase";
-import { t, locale } from "@/i18n";
+import { computed, onMounted, ref } from "vue";
+import GuideImage from "@/components/GuideImage.vue";
+import { HOME_GUIDES } from "@/data/homeGuides";
+import { locale, t } from "@/i18n";
 import { TOP_ARTICLES } from "@/lib/articleSeo";
+import { guideGroup, type GuideGroup } from "@/lib/guides";
+import { type ArticleRow, fetchArticleList, type GuideLink } from "@/lib/siteData";
 
-type NewsArticle = {
-  id: string;
-  title: string;
-  slug: string | null;
-  header_image: string | null;
-  content: string | null;
-  created_at: string;
-  author_name: string | null;
-};
+// The lead story is the first of the homepage guides, chosen by hand in
+// src/data/homeGuides.ts. It and the "Start here" links show without the database.
+const LEAD = HOME_GUIDES[0]!;
+const GROUPS: GuideGroup[] = ["area", "dish", "know"];
 
-const articles = ref<NewsArticle[]>([]);
+const articles = ref<ArticleRow[]>([]);
 const loading = ref(true);
-const error = ref(false);
+const failed = ref(false);
 
-const fetchArticles = async () => {
+const lead = computed<GuideLink>(() => articles.value.find((a) => a.slug === LEAD.slug) ?? LEAD);
+// Everything at the top of the page is left out below, so no article is listed twice.
+const AT_THE_TOP = new Set([LEAD.slug, ...TOP_ARTICLES.map((a) => a.slug)]);
+const inGroup = (group: GuideGroup) =>
+  articles.value.filter((a) => !AT_THE_TOP.has(a.slug) && guideGroup(a.title) === group);
+
+const groups = computed(() =>
+  GROUPS.map((name) => ({ name, items: inGroup(name) })).filter((group) => group.items.length)
+);
+const news = computed(() => inGroup("news"));
+
+const load = async () => {
+  loading.value = true;
+  failed.value = false;
   try {
-    loading.value = true;
-    error.value = false;
-
-    const { data, error: fetchError } = await supabase
-      .from("news")
-      .select("id, title, slug, header_image, content, created_at, author_name")
-      .order("created_at", { ascending: false });
-
-    if (fetchError) throw fetchError;
-
-    articles.value = data ?? [];
-  } catch (e) {
-    console.error("Failed to fetch news:", e);
-    error.value = true;
+    articles.value = await fetchArticleList();
+  } catch (error) {
+    console.error("Failed to fetch news:", error);
+    failed.value = true;
   } finally {
     loading.value = false;
   }
 };
 
-const formatDate = (dateStr: string) => {
-  const date = new Date(dateStr);
-  return date.toLocaleDateString(locale.value === "zh-tw" ? "zh-TW" : "en-US", {
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString(locale.value === "zh-tw" ? "zh-TW" : "en-US", {
     year: "numeric",
     month: "short",
     day: "numeric",
   });
-};
 
-const stripHtml = (html: string | null): string => {
-  if (!html) return "";
-  const doc = new DOMParser().parseFromString(html, "text/html");
-  return doc.body.textContent?.trim() ?? "";
-};
-
-onMounted(fetchArticles);
+onMounted(load);
 </script>
 
+<template>
+  <div>
+    <section class="hf-section top">
+      <h1>{{ t("newsPage.title") }}</h1>
+      <p class="sub">{{ t("newsPage.subtitle") }}</p>
+
+      <div class="opening">
+        <RouterLink :to="`/news/${lead.slug}`" class="lead">
+          <span class="frame"><GuideImage :guide="lead" sizes="(max-width: 860px) 100vw, 720px" eager /></span>
+          <h2>{{ lead.title }}</h2>
+        </RouterLink>
+
+        <nav :aria-label="t('newsPage.featuredTitle')">
+          <h2>{{ t("newsPage.featuredTitle") }}</h2>
+          <ul class="rows">
+            <li v-for="item in TOP_ARTICLES" :key="item.slug">
+              <RouterLink :to="`/news/${item.slug}`">{{ item.title }}</RouterLink>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section v-if="loading" class="hf-section" aria-hidden="true">
+      <div class="blank line" />
+      <div class="pictures"><div v-for="n in 2" :key="n" class="blank frame" /></div>
+    </section>
+
+    <section v-else-if="failed || !articles.length" class="hf-section message" role="status">
+      <p>{{ t(failed ? "newsPage.errorLoading" : "newsPage.noArticles") }}</p>
+      <button v-if="failed" type="button" class="hf-button" @click="load">{{ t("newsPage.retry") }}</button>
+    </section>
+
+    <template v-else>
+      <section v-for="group in groups" :key="group.name" class="hf-section group">
+        <h2 class="hf-title">{{ t(`newsPage.groups.${group.name}`) }}</h2>
+
+        <div class="pictures">
+          <RouterLink v-for="guide in group.items.slice(0, 2)" :key="guide.id" :to="`/news/${guide.slug}`">
+            <span class="frame"><GuideImage :guide="guide" sizes="(max-width: 700px) 100vw, 610px" /></span>
+            <h3>{{ guide.title }}</h3>
+          </RouterLink>
+        </div>
+
+        <ul v-if="group.items.length > 2" class="rows">
+          <li v-for="guide in group.items.slice(2)" :key="guide.id">
+            <RouterLink :to="`/news/${guide.slug}`">{{ guide.title }}</RouterLink>
+          </li>
+        </ul>
+      </section>
+
+      <section v-if="news.length" class="hf-section news">
+        <h2 class="hf-title">{{ t("newsPage.groups.news") }}</h2>
+        <ul class="rows">
+          <li v-for="item in news" :key="item.id">
+            <RouterLink :to="`/news/${item.slug}`" class="dated">
+              <time :datetime="item.created_at">{{ formatDate(item.created_at) }}</time>
+              <span>{{ item.title }}</span>
+            </RouterLink>
+          </li>
+        </ul>
+      </section>
+    </template>
+  </div>
+</template>
+
 <style scoped>
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.top {
+  padding-top: clamp(32px, 4vw, 60px);
+  background: var(--ground);
 }
-.line-clamp-3 {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+
+h1 {
+  max-width: 18ch;
+  font-size: clamp(38px, 5.4vw, 72px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+html[lang="zh-tw"] h1 {
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.sub {
+  max-width: 62ch;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.opening {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 64px);
+  margin-top: clamp(32px, 4vw, 52px);
+}
+
+.frame {
+  display: block;
+  height: clamp(210px, 27vw, 360px);
+}
+
+.lead .frame {
+  height: clamp(230px, 34vw, 460px);
+}
+
+.lead h2 {
+  margin-top: 16px;
+  font-size: clamp(24px, 2.6vw, 34px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+nav h2 {
+  margin-bottom: 14px;
+  font-size: 22px;
+  font-weight: 900;
+}
+
+.rows {
+  border-top: 2px solid var(--line);
+}
+
+.rows li {
+  border-bottom: 2px solid var(--line);
+}
+
+.rows a {
+  display: block;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.lead:hover h2,
+.pictures a:hover h3,
+.rows a:not(.dated):hover,
+.dated:hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+
+.group + .group {
+  padding-top: 0;
+}
+
+.pictures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.pictures h3 {
+  margin-top: 14px;
+  font-size: clamp(20px, 1.9vw, 25px);
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.pictures + .rows,
+.news .rows {
+  margin-top: 30px;
+}
+
+.news {
+  background: var(--soft);
+}
+
+.dated {
+  display: grid !important;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 4px 20px;
+}
+
+.dated time {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.blank {
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.line {
+  width: min(420px, 70%);
+  height: 48px;
+}
+
+.message {
+  text-align: center;
+  font-size: 18px;
+}
+
+.message button {
+  margin-top: 18px;
+}
+
+@media (max-width: 860px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+  .pictures,
+  .dated {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 </style>

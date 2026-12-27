@@ -1,146 +1,14 @@
-<template>
-  <section class="min-h-screen bg-gradient-to-b from-slate-50 to-white">
-
-    <!-- Loading State -->
-    <div v-if="loading" class="max-w-4xl mx-auto px-6 py-24">
-      <div class="animate-pulse space-y-6">
-        <div class="bg-slate-200 dark:bg-slate-700 h-6 rounded-full w-24" />
-        <div class="bg-slate-200 dark:bg-slate-700 h-10 rounded-full w-3/4" />
-        <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-1/3" />
-        <div class="bg-slate-200 dark:bg-slate-700 rounded-2xl h-80" />
-        <div class="space-y-3">
-          <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-full" />
-          <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-5/6" />
-          <div class="bg-slate-200 dark:bg-slate-700 h-4 rounded-full w-4/6" />
-        </div>
-      </div>
-    </div>
-
-    <!-- Error State -->
-    <div v-else-if="error" class="max-w-4xl mx-auto px-6 py-24 text-center">
-      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-red-100 dark:bg-red-900/30 flex items-center justify-center">
-        <svg class="w-8 h-8 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
-        </svg>
-      </div>
-      <p class="text-slate-600 dark:text-slate-400 text-lg mb-6">{{ t("newsPage.errorLoading") }}</p>
-      <router-link
-        to="/news"
-        class="inline-flex items-center gap-2 px-6 py-3 bg-[#d97b1a] text-white rounded-lg font-medium hover:bg-[#bf6c16] transition"
-      >
-        {{ t("newsPage.backToArticles") }}
-      </router-link>
-    </div>
-
-    <!-- Article Content -->
-    <div v-else-if="article" class="max-w-4xl mx-auto px-6 py-24">
-
-      <!-- Back Button -->
-      <router-link
-        to="/news"
-        class="inline-flex items-center gap-2 text-slate-500 dark:text-slate-400 hover:text-[#d97b1a] transition mb-8 group text-sm font-medium"
-      >
-        <svg class="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-        </svg>
-        {{ t("newsPage.backToArticles") }}
-      </router-link>
-
-      <!-- Article Header -->
-      <header class="mb-10">
-        <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-100 leading-tight mb-6">
-          {{ article.title }}
-        </h1>
-
-        <div class="flex flex-wrap items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
-          <!-- Author -->
-          <div v-if="article.author_name" class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-[#d97b1a] to-orange-400 flex items-center justify-center text-white text-xs font-bold">
-              {{ article.author_name.charAt(0).toUpperCase() }}
-            </div>
-            <span class="font-medium text-slate-700 dark:text-slate-300">{{ article.author_name }}</span>
-          </div>
-
-          <!-- Date -->
-          <div class="flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-            </svg>
-            {{ formatDate(article.created_at) }}
-          </div>
-
-          <!-- Reading Time -->
-          <div class="flex items-center gap-1.5">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            {{ readingTime }} {{ t("newsPage.minRead") }}
-          </div>
-        </div>
-      </header>
-
-      <!-- Header Image -->
-      <div v-if="article.header_image" class="mb-10 rounded-2xl overflow-hidden shadow-lg">
-        <img
-          :src="article.header_image"
-          :alt="article.title"
-          class="w-full h-auto max-h-[500px] object-cover"
-        />
-      </div>
-
-      <!-- Article Body -->
-      <div
-        class="article-content prose prose-slate dark:prose-invert prose-lg max-w-none
-               prose-headings:text-slate-900 dark:prose-headings:text-slate-100
-               prose-a:text-[#d97b1a] prose-a:no-underline hover:prose-a:underline
-               prose-img:rounded-xl prose-img:shadow-md"
-        v-html="safeContent"
-      />
-
-      <!-- Divider -->
-      <div class="border-t border-slate-200 dark:border-slate-800 mt-16 pt-10">
-        <!-- Share Section -->
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p class="text-slate-500 dark:text-slate-400 text-sm font-medium">
-            {{ t("newsPage.shareArticle") }}
-          </p>
-
-          <div class="flex items-center gap-3">
-            <button
-              @click="copyLink"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:border-[#d97b1a] hover:text-[#d97b1a] transition"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
-              </svg>
-              {{ copied ? t("newsPage.copied") : t("newsPage.copyLink") }}
-            </button>
-          </div>
-        </div>
-
-        <!-- Back to All Articles -->
-        <div class="text-center mt-10">
-          <router-link
-            to="/news"
-            class="inline-flex items-center gap-2 px-6 py-3 bg-[#d97b1a] text-white rounded-lg font-medium hover:bg-[#bf6c16] transition"
-          >
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            {{ t("newsPage.backToArticles") }}
-          </router-link>
-        </div>
-      </div>
-    </div>
-  </section>
-</template>
-
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, computed, watch } from "vue";
+import { ref, onMounted, onBeforeUnmount, computed, nextTick, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import GuideImage from "@/components/GuideImage.vue";
+import StoreBadges from "@/components/home/StoreBadges.vue";
 import { supabase } from "@/lib/supabase";
-import { t, locale } from "@/i18n";
+import { t, tp, locale } from "@/i18n";
+import { addPlaceLinks, mentionsPlaces, prepareArticle } from "@/lib/articleBody";
 import { getArticleSeo, hasArticleMeta, NOINDEX_SLUGS } from "@/lib/articleSeo";
+import { guideGroup, type PlaceName } from "@/lib/guides";
+import { type ArticleRow, fetchArticleList, fetchPlaceNames, type GuideLink } from "@/lib/siteData";
 
 const SITE_URL = "https://halalformosa.com";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
@@ -164,6 +32,8 @@ const article = ref<NewsArticle | null>(null);
 const loading = ref(true);
 const error = ref(false);
 const copied = ref(false);
+// The contents list starts open beside the text and closed above it on small screens.
+const wide = window.matchMedia("(min-width: 961px)").matches;
 
 const fetchArticle = async () => {
   try {
@@ -219,7 +89,7 @@ const readingTime = computed(() => {
 
 const copyLink = async () => {
   try {
-    await navigator.clipboard.writeText(window.location.href);
+    await navigator.clipboard.writeText(window.location.origin + window.location.pathname);
     copied.value = true;
     setTimeout(() => {
       copied.value = false;
@@ -229,17 +99,74 @@ const copyLink = async () => {
   }
 };
 
-// Some article bodies in the news table contain links that were pasted without
-// a scheme ("bit.ly/...", which the browser reads as a path under /news/) or
-// left as an unfilled template value ("cta_target_url"). Repair them when
-// rendering so crawlers and readers never follow a broken URL.
-const safeContent = computed(() => {
-  const html = article.value?.content;
-  if (!html) return "";
-  return html
-    .replace(/href="cta_target_url"/gi, `href="${SITE_URL}"`)
-    .replace(/href="((?:www\.)?(?:bit\.ly|tinyurl\.com)\/[^"]*)"/gi, 'href="https://$1"');
+const prepared = computed(() => prepareArticle(article.value?.content ?? ""));
+
+// The names of the places in the app, loaded after the article so they never delay it.
+const places = ref<PlaceName[]>([]);
+const bodyHtml = computed(() =>
+  places.value.length
+    ? addPlaceLinks(prepared.value.html, places.value, t("newsPage.openInApp"))
+    : prepared.value.html
+);
+
+const isNews = computed(() => !!article.value && guideGroup(article.value.title) === "news");
+const picture = computed<GuideLink>(() => ({
+  slug: article.value?.slug ?? "",
+  title: article.value?.title ?? "",
+  header_image: article.value?.header_image ?? null,
+}));
+
+// Imported articles carry the name of the tool; the search data already says Halal Formosa.
+const author = computed(() =>
+  article.value?.author_name === "AutoSEO" ? "Halal Formosa" : article.value?.author_name
+);
+
+const allArticles = ref<ArticleRow[]>([]);
+const more = computed(() => {
+  const current = article.value;
+  if (!current) return [];
+  const group = guideGroup(current.title);
+  const others = allArticles.value.filter((a) => a.id !== current.id);
+  const same = others.filter((a) => guideGroup(a.title) === group);
+  // A small group is topped up with other guides, never with old announcements.
+  const rest = others.filter((a) => guideGroup(a.title) !== group && guideGroup(a.title) !== "news");
+  return [...same, ...rest].slice(0, 4);
 });
+
+// Extras around the article. If one cannot load, the article is still complete.
+const loadExtras = async () => {
+  if (!allArticles.value.length) {
+    fetchArticleList().then((rows) => { allArticles.value = rows; }, console.error);
+  }
+  if (!places.value.length && !isNews.value && mentionsPlaces(prepared.value.html)) {
+    fetchPlaceNames().then((rows) => { places.value = rows; }, console.error);
+  }
+};
+
+// The section a link points to does not exist until the article has loaded.
+const scrollToHash = async () => {
+  if (!route.hash) return;
+  await nextTick();
+  document.getElementById(decodeURIComponent(route.hash.slice(1)))?.scrollIntoView();
+};
+
+watch(article, (current) => {
+  if (!current) return;
+  loadExtras();
+  scrollToHash();
+}, { flush: "post" });
+
+// Links to our own pages inside the text open without reloading the whole site.
+const onBodyClick = (event: MouseEvent) => {
+  if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const link = (event.target as Element).closest("a");
+  if (!link || link.getAttribute("href")?.startsWith("#")) return;
+  const url = new URL(link.href, window.location.href);
+  const ours = url.origin === window.location.origin || url.origin === SITE_URL;
+  if (!ours || !/^\/(news(\/[^/.]+)?\/?)?$/.test(url.pathname)) return;
+  event.preventDefault();
+  router.push(url.pathname + url.search + url.hash);
+};
 
 const setMeta = (attr: "name" | "property", key: string, content: string) => {
   let el = document.querySelector(`meta[${attr}="${key}"]`) as HTMLMetaElement | null;
@@ -447,55 +374,415 @@ onMounted(fetchArticle);
 onBeforeUnmount(clearArticleMeta);
 </script>
 
+<template>
+  <article v-if="article" class="article" :class="{ news: isNews }">
+    <header class="hf-section head">
+      <div class="intro">
+        <RouterLink to="/news" class="hf-link">{{ t("newsPage.backToArticles") }}</RouterLink>
+        <h1>{{ article.title }}</h1>
+        <p class="meta">
+          <span v-if="author">{{ tp("newsPage.by", { name: author }) }}</span>
+          <time :datetime="article.created_at">{{ formatDate(article.created_at) }}</time>
+          <span>{{ readingTime }} {{ t("newsPage.minRead") }}</span>
+        </p>
+      </div>
+      <div v-if="article.header_image" class="photo">
+        <GuideImage
+          :guide="picture"
+          :whole="isNews"
+          wide
+          :alt="article.title"
+          sizes="(max-width: 1280px) 100vw, 1240px"
+          eager
+        />
+      </div>
+    </header>
+
+    <div class="hf-section layout" :class="{ single: !prepared.toc.length }">
+      <aside v-if="prepared.toc.length">
+        <details :open="wide">
+          <summary>{{ t("newsPage.onThisPage") }}</summary>
+          <ul>
+            <li v-for="item in prepared.toc" :key="item.id">
+              <a :href="`#${item.id}`">{{ item.text }}</a>
+            </li>
+          </ul>
+        </details>
+      </aside>
+
+      <div class="main">
+        <!-- eslint-disable-next-line vue/no-v-html -->
+        <div class="body" @click="onBodyClick" v-html="bodyHtml" />
+        <p class="share">
+          <span>{{ t("newsPage.shareArticle") }}</span>
+          <button type="button" class="hf-button" @click="copyLink">
+            {{ copied ? t("newsPage.copied") : t("newsPage.copyLink") }}
+          </button>
+        </p>
+      </div>
+    </div>
+
+    <section class="hf-section app">
+      <div>
+        <h2 class="hf-title">{{ t("newsPage.appTitle") }}</h2>
+        <p>{{ t("newsPage.appText") }}</p>
+      </div>
+      <StoreBadges />
+    </section>
+
+    <nav v-if="more.length" class="hf-section more" :aria-label="t(isNews ? 'newsPage.moreNews' : 'newsPage.moreGuides')">
+      <h2 class="hf-title">{{ t(isNews ? "newsPage.moreNews" : "newsPage.moreGuides") }}</h2>
+      <ul>
+        <li v-for="item in more" :key="item.id">
+          <RouterLink :to="`/news/${item.slug}`">{{ item.title }}</RouterLink>
+        </li>
+      </ul>
+      <RouterLink to="/news" class="hf-link">{{ t("newsPage.backToArticles") }}</RouterLink>
+    </nav>
+  </article>
+
+  <section v-else-if="error" class="hf-section message" role="status">
+    <p>{{ t("newsPage.errorLoading") }}</p>
+    <RouterLink to="/news" class="hf-button">{{ t("newsPage.backToArticles") }}</RouterLink>
+  </section>
+
+  <section v-else class="hf-section waiting" aria-hidden="true">
+    <div class="blank title" />
+    <div class="blank picture" />
+  </section>
+</template>
+
 <style scoped>
-.article-content :deep(h1),
-.article-content :deep(h2),
-.article-content :deep(h3) {
-  margin-top: 2em;
-  margin-bottom: 0.75em;
+.head {
+  position: relative;
+  padding-top: clamp(16px, 2vw, 28px);
+  padding-bottom: 0;
+  /* The pink stops halfway down the photo. */
+  background: linear-gradient(var(--ground) calc(100% - 130px), var(--page) 0);
 }
 
-.article-content :deep(p) {
-  margin-bottom: 1.25em;
-  line-height: 1.8;
+h1 {
+  max-width: 24ch;
+  margin-top: 12px;
+  font-size: clamp(33px, 4.8vw, 62px);
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
 }
 
-.article-content :deep(ul),
-.article-content :deep(ol) {
-  margin-bottom: 1.25em;
-  padding-left: 1.5em;
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  margin-top: 20px;
+  font-weight: 600;
 }
 
-.article-content :deep(li) {
-  margin-bottom: 0.5em;
+.photo {
+  height: clamp(240px, 42vw, 540px);
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
-.article-content :deep(img) {
+/* Announcements are mostly posters: shown whole, beside the title. */
+.news .head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 80px);
+  align-items: center;
+  padding-bottom: clamp(40px, 5vw, 72px);
+  background: var(--ground);
+}
+
+.news .photo {
+  height: auto;
+  margin-top: 0;
+}
+
+.news .photo :deep(img) {
+  max-height: 640px;
+}
+
+.news h1 {
+  font-size: clamp(31px, 4vw, 52px);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 700px) 280px;
+  gap: clamp(40px, 7vw, 110px);
+  justify-content: space-between;
+  padding-top: clamp(36px, 4.5vw, 64px);
+}
+
+.layout.single {
+  grid-template-columns: minmax(0, 700px);
+  justify-content: start;
+}
+
+.main {
+  min-width: 0;
+  grid-area: 1 / 1;
+}
+
+aside {
+  grid-area: 1 / 2;
+}
+
+details {
+  position: sticky;
+  top: calc(var(--header-height) + 28px);
+  max-height: calc(100vh - var(--header-height) - 56px);
+  overflow-y: auto;
+}
+
+summary {
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+aside a {
+  display: block;
+  padding: 9px 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+aside a:hover,
+.more li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* The article text, as stored in the news table. */
+.body {
+  font-size: 18.5px;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.body :deep(> :first-child) {
+  margin-top: 0;
+}
+
+.body :deep(p),
+.body :deep(ul),
+.body :deep(ol),
+.body :deep(blockquote) {
+  margin: 0 0 1.15em;
+}
+
+.body :deep(h1),
+.body :deep(h2) {
+  margin: 1.9em 0 0.6em;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.body :deep(h3) {
+  margin: 1.6em 0 0.5em;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.body :deep(h2),
+.body :deep(h3) {
+  scroll-margin-top: calc(var(--header-height) + 24px);
+}
+
+.body :deep(ul) {
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.body :deep(ol) {
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+
+.body :deep(li) {
+  margin-bottom: 0.7em;
+}
+
+.body :deep(li)::marker {
+  color: var(--muted);
+}
+
+.body :deep(strong) {
+  font-weight: 800;
+}
+
+.body :deep(a[href]:not(.place-link)) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--color-logo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.body :deep(a[href]:not(.place-link):hover) {
+  text-decoration-thickness: 4px;
+}
+
+.body :deep(img) {
+  display: inline-block;
   max-width: 100%;
   height: auto;
-  border-radius: 12px;
-  margin: 1.5em 0;
+  border-radius: 14px;
 }
 
-.article-content :deep(blockquote) {
-  border-left: 4px solid #d97b1a;
-  padding-left: 1em;
-  font-style: italic;
-  color: #64748b;
-  margin: 1.5em 0;
+.body :deep(figure) {
+  margin: 1.8em 0;
 }
 
-.article-content :deep(a) {
-  color: #d97b1a;
-  text-decoration: none;
-  transition: color 0.15s ease;
+.body :deep(figcaption) {
+  max-width: 52ch;
+  margin: 10px auto 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-.article-content :deep(a:hover) {
-  text-decoration: underline;
+.body :deep(blockquote) {
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--soft);
 }
 
-.article-content :deep(strong) {
+.body :deep(blockquote > :last-child) {
+  margin-bottom: 0;
+}
+
+.body :deep(.place-line) {
+  display: block;
+  margin: 8px 0 4px;
+}
+
+.body :deep(.place-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 4px 16px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-size: 15px;
   font-weight: 700;
+  line-height: 1.2;
+}
+
+.body :deep(.place-link:hover) {
+  border-color: var(--color-logo);
+  background: var(--color-logo);
+  color: var(--color-ink);
+}
+
+.share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 44px;
+  padding-top: 20px;
+  border-top: 2px solid var(--line);
+  font-weight: 700;
+}
+
+.app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px 60px;
+  background: var(--ground);
+}
+
+.app p {
+  max-width: 48ch;
+  margin-top: 14px;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.more ul {
+  margin: 28px 0 14px;
+  border-top: 2px solid var(--line);
+}
+
+.more li {
+  border-bottom: 2px solid var(--line);
+}
+
+.more li a {
+  display: block;
+  padding: 15px 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.message {
+  text-align: center;
+  font-size: 18px;
+}
+
+.message a {
+  margin-top: 18px;
+}
+
+.waiting {
+  min-height: 90vh;
+  background: linear-gradient(var(--ground) 420px, var(--page) 0);
+}
+
+.blank {
+  border-radius: 14px;
+  background: var(--soft);
+}
+
+.blank.title {
+  width: min(620px, 85%);
+  height: 90px;
+}
+
+.blank.picture {
+  height: clamp(240px, 42vw, 540px);
+  margin-top: 60px;
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 700px);
+    justify-content: center;
+    gap: 32px;
+  }
+
+  .main,
+  aside {
+    grid-area: auto;
+  }
+
+  details {
+    position: static;
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .news .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .body {
+    font-size: 17.5px;
+  }
 }
 </style>

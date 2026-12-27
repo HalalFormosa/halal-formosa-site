@@ -759,11 +759,9 @@
     }
   },
   "newsPage": {
-    "badge": "最新動態",
     "title": "台灣清真美食指南與最新消息",
     "subtitle": "到哪裡吃清真、怎麼確認食物能不能吃，以及台灣穆斯林社群的最新動態。剛到台灣的話，可以先從下面的指南開始。",
     "featuredTitle": "從這裡開始：最多人閱讀的指南",
-    "allArticles": "所有文章",
     "readMore": "閱讀更多",
     "backToArticles": "返回所有文章",
     "errorLoading": "無法載入文章，請稍後再試。",
@@ -771,7 +769,21 @@
     "minRead": "分鐘閱讀",
     "shareArticle": "分享這篇文章",
     "copyLink": "複製連結",
-    "copied": "已複製！"
+    "copied": "已複製！",
+    "groups": {
+      "area": "依地區找餐廳",
+      "dish": "依料理找",
+      "know": "實用知識",
+      "news": "最新消息與公告"
+    },
+    "retry": "再試一次",
+    "onThisPage": "本頁內容",
+    "openInApp": "在 App 中開啟",
+    "moreGuides": "更多指南",
+    "moreNews": "更多消息",
+    "appTitle": "看看附近有什麼清真美食",
+    "appText": "App 裡的地圖有營業時間、路線和祈禱室資訊。",
+    "by": "作者：{name}"
   },
   "socialFeed": {
     "badge": "社群影片"

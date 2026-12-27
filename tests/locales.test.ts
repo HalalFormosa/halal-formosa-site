@@ -10,10 +10,10 @@ const paths = (value: unknown, prefix = ""): string[] =>
     ? Object.entries(value).flatMap(([k, v]) => paths(v, prefix ? `${prefix}.${k}` : k))
     : [prefix];
 
-test("English and Chinese have the same home, header and footer strings", () => {
+test("English and Chinese have the same strings on the redesigned pages", () => {
   const en = load("en");
   const zh = load("zh-tw");
-  for (const key of ["home", "header", "footer", "pricingPage"]) {
+  for (const key of ["home", "header", "footer", "pricingPage", "newsPage"]) {
     assert.ok(en[key], `en.json has "${key}"`);
     assert.deepEqual(paths(zh[key]).sort(), paths(en[key]).sort(), key);
   }

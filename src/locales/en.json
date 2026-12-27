@@ -759,11 +759,9 @@
     }
   },
   "newsPage": {
-    "badge": "Latest Updates",
     "title": "Halal Food Guides and News for Taiwan",
     "subtitle": "Where to eat halal in Taipei and across Taiwan, how to check what you are eating, and what is happening in the Muslim community here. New to Taiwan? Begin with the guides below.",
     "featuredTitle": "Start here: our most-read guides",
-    "allArticles": "All articles",
     "readMore": "Read more",
     "backToArticles": "Back to all articles",
     "errorLoading": "Unable to load articles. Please try again later.",
@@ -771,7 +769,21 @@
     "minRead": "min read",
     "shareArticle": "Share this article",
     "copyLink": "Copy link",
-    "copied": "Copied!"
+    "copied": "Copied!",
+    "groups": {
+      "area": "Where to eat, by area",
+      "dish": "By dish",
+      "know": "Good to know",
+      "news": "News and announcements"
+    },
+    "retry": "Try again",
+    "onThisPage": "On this page",
+    "openInApp": "Open in app",
+    "moreGuides": "More guides",
+    "moreNews": "More news",
+    "appTitle": "See what is halal near you",
+    "appText": "The map in the app has opening hours, directions and prayer rooms.",
+    "by": "By {name}"
   },
   "socialFeed": {
     "badge": "Community Reels"

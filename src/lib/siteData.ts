@@ -1,4 +1,5 @@
 import { supabase } from "@/lib/supabase";
+import type { PlaceName } from "@/lib/guides";
 import type { PlaceRow } from "@/lib/placeMap";
 import type { VerdictTotals } from "@/lib/verdicts";
 
@@ -61,6 +62,34 @@ export type GuideLink = {
 };
 
 const GUIDE_COLUMNS = "slug, title, header_image";
+
+export type ArticleRow = GuideLink & { id: string; created_at: string };
+
+/** Every article, newest first, without the text: the bodies together are about 300 KB. */
+export const fetchArticleList = async (): Promise<ArticleRow[]> => {
+  const { data, error } = await supabase
+    .from("news")
+    .select(`id, created_at, ${GUIDE_COLUMNS}`)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  // A few old articles have no slug; their page also answers to the id.
+  return (data as ArticleRow[]).map((row) => ({ ...row, slug: row.slug || row.id }));
+};
+
+export const fetchPlaceNames = async (): Promise<PlaceName[]> => {
+  const rows: PlaceName[] = [];
+  for (let from = 0; ; from += PAGE_SIZE) {
+    const { data, error } = await supabase
+      .from("locations")
+      .select("id, name")
+      .eq("approved", true)
+      .order("id")
+      .range(from, from + PAGE_SIZE - 1);
+    if (error) throw error;
+    rows.push(...(data as PlaceName[]));
+    if (data.length < PAGE_SIZE) return rows;
+  }
+};
 
 /** The chosen guides in the order given, topped up with the newest articles if one is missing. */
 export const fetchGuides = async (slugs: string[]): Promise<GuideLink[]> => {
