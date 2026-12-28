@@ -898,7 +898,7 @@
         "options": [
           {
             "title": "Cash or bank transfer",
-            "text": "Buyers pay you directly. Halal Formosa does not hold the money.",
+            "text": "Buyers pay you directly. The money goes straight to you.",
             "fee": "None, on any plan"
           },
           {
@@ -942,8 +942,8 @@
       "items": [
         "Pro members pay a subscription, which also removes the ads.",
         "The free version shows ads, to help pay for running the app.",
-        "Restaurants, shops and partners pay for plans and partnerships.",
-        "In the marketplace, buyers pay the seller directly by cash or bank transfer. We take no sales fee on those orders and never hold the money. An optional checkout in the app is coming soon.",
+        "Restaurants, shops, sellers and partners pay for plans and partnerships.",
+        "In the marketplace, buyers pay the seller directly by cash or bank transfer. We take no sales fee on these orders, and the money goes straight to the seller. An optional in-app checkout, with a service fee, is coming soon.",
         "No plan includes a halal certificate. Halal Formosa does not issue them."
       ]
     },
@@ -1095,7 +1095,7 @@
         "questions": [
           {
             "q": "How do buyers pay?",
-            "a": "In cash or by bank transfer, straight to you. Halal Formosa does not hold the money. An optional checkout in the app is coming soon."
+            "a": "In cash or by bank transfer, straight to you. An optional in-app checkout, with a service fee, is coming soon."
           },
           {
             "q": "How do buyers get their order?",
