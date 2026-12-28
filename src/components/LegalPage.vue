@@ -64,6 +64,7 @@ const contents = computed(() => sections.value.map(({ id, title }) => ({ id, tex
 
 <style scoped>
 .legal {
+  max-width: 620px;
   font-size: 17.5px;
   line-height: 1.7;
   overflow-wrap: break-word;

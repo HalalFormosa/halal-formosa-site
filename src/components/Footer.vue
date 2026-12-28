@@ -2,7 +2,7 @@
 import { useRouter } from "vue-router";
 import logo from "@/assets/logo.png";
 import { SOCIAL_LINKS } from "@/data/social";
-import { t } from "@/i18n";
+import { t, tp } from "@/i18n";
 import { goToSection } from "@/lib/sections";
 
 const router = useRouter();
@@ -73,7 +73,7 @@ const companyLinks = [
 
     <div class="legal">
       <div>
-        <p>{{ t("footer.copyright") }}</p>
+        <p>{{ tp("footer.copyright", { year: new Date().getFullYear() }) }}</p>
         <p>
           {{ t("footer.poweredBy") }}
           <a href="https://www.yiqiconsultant.com/" target="_blank" rel="noopener noreferrer">YiQi Global Consulting (藝啟文創行銷有限公司)</a>

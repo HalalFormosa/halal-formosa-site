@@ -35,7 +35,7 @@ const checked = computed(() =>
       <a :href="PLAY_URL" target="_blank" rel="noopener" class="hf-link">{{ t("home.people.playLink") }}</a>
     </div>
     <div class="reviews">
-      <figure v-for="review in REVIEWS" :key="review.name">
+      <figure v-for="review in REVIEWS" :key="review.name" :class="{ 'wide-only': review.wideOnly }">
         <blockquote :lang="review.lang">{{ review.text }}</blockquote>
         <figcaption>
           {{ review.name }}
@@ -162,6 +162,10 @@ h3 {
 @media (max-width: 760px) {
   .quotes {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .reviews .wide-only {
+    display: none;
   }
 
   .logos {
