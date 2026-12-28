@@ -3,6 +3,7 @@ import { computed } from "vue";
 import { useRoute } from "vue-router";
 import AppBand from "@/components/AppBand.vue";
 import PlanDetails from "@/components/pricing/PlanDetails.vue";
+import PlannedPlans from "@/components/pricing/PlannedPlans.vue";
 import PlanTable from "@/components/PlanTable.vue";
 import TrialOffer from "@/components/pricing/TrialOffer.vue";
 import { AUDIENCES, BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS, PRO_PRICES, audienceFrom, type Audience } from "@/data/plans";
@@ -79,6 +80,8 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
           <PlanTable :label="t('pricingPage.compare')" :plans="businessPlans" :rows="BUSINESS_ROWS" labels="pricingPage.businessRows" :highlight="2" />
         </section>
 
+        <PlannedPlans model="business" />
+
         <section class="hf-section custom">
           <div>
             <h2 class="hf-title">{{ t("pricing.business.plans.custom.title") }}</h2>
@@ -91,7 +94,10 @@ const customFeatures = computed(() => getMessage<string[]>("pricing.business.pla
         </section>
       </template>
 
-      <TrialOffer v-else :model="audience" />
+      <template v-else>
+        <TrialOffer :model="audience" />
+        <PlannedPlans v-if="audience === 'seller'" model="seller" />
+      </template>
 
       <PlanDetails :model="audience" />
     </div>

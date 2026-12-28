@@ -9,7 +9,7 @@ export const PRO_PRICES: Record<Period, string> = {
   year: "NT$699",
 };
 
-/** true or false is a tick or a dash, a number is shown as it is, and a string is a key in pricingPage.cells. */
+/** true or false is a tick or a dash, a number is shown as it is, and a string is a key in pricingPage.cells or an amount in NT$. */
 export type PlanCell = boolean | number | string;
 
 export type PlanRow = { key: string; cells: PlanCell[] };
@@ -37,6 +37,7 @@ export const BUSINESS_PLANS = [
 
 /** Cells in the order of BUSINESS_PLANS. */
 export const BUSINESS_ROWS: PlanRow[] = [
+  { key: "map", cells: [true, true, true] },
   { key: "photos", cells: [3, 8, 20] },
   { key: "menu", cells: [false, 30, 60] },
   { key: "promotions", cells: [1, 3, 10] },
@@ -46,6 +47,28 @@ export const BUSINESS_ROWS: PlanRow[] = [
   { key: "funnel", cells: [false, false, true] },
   { key: "search", cells: [false, false, true] },
   { key: "reports", cells: [false, false, true] },
+];
+
+/** Planned for 2027, not on sale yet. The keys match pricingPage.planned.plans in the locale files. */
+export const SELLER_PLANS = ["free", "home", "shop"] as const;
+
+/** Cells in the order of SELLER_PLANS. */
+export const SELLER_ROWS: PlanRow[] = [
+  { key: "listings", cells: [10, 30, 100] },
+  { key: "preorders", cells: [4, 10, "noLimit"] },
+  { key: "items", cells: [50, 150, "noLimit"] },
+  { key: "sales", cells: ["NT$5,000", "NT$20,000", "noLimit"] },
+  { key: "open", cells: [1, 3, 10] },
+];
+
+/** What the business plans add for selling in 2027. Cells in the order of BUSINESS_PLANS. */
+export const BUSINESS_SELLING_ROWS: PlanRow[] = [
+  { key: "shop", cells: [true, true, true] },
+  { key: "listings", cells: [100, 300, "thousand"] },
+  { key: "monthly", cells: ["noLimit", "noLimit", "noLimit"] },
+  { key: "open", cells: [10, 20, "noLimit"] },
+  { key: "featured", cells: [false, "inCategory", "frontPage"] },
+  { key: "salesReports", cells: [false, false, true] },
 ];
 
 /** Everyone the plans are for, in the order shown on /pricing. The keys match pricingPage.models in the locale files. */

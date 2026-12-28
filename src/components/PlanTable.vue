@@ -23,7 +23,7 @@ const rowText = (key: string, part: "label" | "hint") => {
   return part === "label" ? t(`${props.labels}.${key}`) : "";
 };
 
-const cellText = (cell: PlanCell) => (typeof cell === "string" ? t(`pricingPage.cells.${cell}`) : String(cell));
+const cellText = (cell: PlanCell) => (typeof cell === "string" && !cell.startsWith("NT$") ? t(`pricingPage.cells.${cell}`) : String(cell));
 </script>
 
 <template>
@@ -35,10 +35,10 @@ const cellText = (cell: PlanCell) => (typeof cell === "string" ? t(`pricingPage.
           {{ plan.title }}
         </th>
       </tr>
-      <tr v-if="plans.some((plan) => plan.price)" role="row" class="prices">
+      <tr v-if="plans.some((plan) => plan.price || plan.note)" role="row" class="prices">
         <td role="cell" class="corner" />
         <td v-for="(plan, i) in plans" :key="plan.title" role="cell" :class="{ best: i === highlight }">
-          <b>{{ plan.price }}</b><span v-if="plan.period">/{{ plan.period }}</span>
+          <b v-if="plan.price">{{ plan.price }}</b><span v-if="plan.period">/{{ plan.period }}</span>
           <small v-if="plan.note">{{ plan.note }}</small>
           <em v-if="plan.badge">{{ plan.badge }}</em>
         </td>
@@ -103,6 +103,7 @@ th {
 
 .names th {
   font-weight: 900;
+  text-wrap: balance;
 }
 
 .names th,

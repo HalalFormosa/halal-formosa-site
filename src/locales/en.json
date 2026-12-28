@@ -790,7 +790,11 @@
       "unlimited": "Unlimited",
       "upToFive": "Up to 5",
       "fivePhrases": "5 phrases",
-      "fullList": "Full list"
+      "fullList": "Full list",
+      "noLimit": "No limit",
+      "inCategory": "In its category",
+      "frontPage": "On the front page",
+      "thousand": "1,000 (fair use)"
     },
     "rows": {
       "map": {
@@ -835,6 +839,7 @@
       }
     },
     "businessRows": {
+      "map": "Listing on the halal map",
       "photos": "Photos",
       "menu": "Menu items on show",
       "promotions": "Active promotions",
@@ -844,6 +849,65 @@
       "funnel": "Funnel & Benchmarking",
       "search": "Top Search Terms",
       "reports": "Weekly Email + CSV Reports"
+    },
+    "plannedRows": {
+      "listings": {
+        "label": "Products listed at the same time",
+        "hint": "Up to 5 photos for each product."
+      },
+      "preorders": "Pre-orders a month",
+      "items": "Items sold a month",
+      "sales": "Sales a month",
+      "open": "Pre-orders open at the same time",
+      "shop": "Everything in Registered online shop",
+      "monthly": "Pre-orders, items and sales a month",
+      "featured": "Featured in the marketplace",
+      "salesReports": "Sales reports"
+    },
+    "planned": {
+      "plans": {
+        "free": {
+          "title": "Free",
+          "text": "To try selling"
+        },
+        "home": {
+          "title": "Home seller",
+          "text": "For regular home cooks and makers"
+        },
+        "shop": {
+          "title": "Registered online shop",
+          "text": "For online shops with a business number"
+        }
+      },
+      "seller": {
+        "title": "Seller plans for 2027",
+        "text": "These plans are not open yet. We will announce prices before they start, around mid-2027.",
+        "other": "Do you have a restaurant or shop people can visit?",
+        "link": "See the business plans"
+      },
+      "business": {
+        "title": "Selling online, planned for 2027",
+        "text": "We plan to add marketplace selling to Bronze, Silver and Gold around mid-2027. It is not part of the plans today.",
+        "other": "Do you only sell online?",
+        "link": "See the seller plans"
+      },
+      "billing": "The new plans will be billed monthly in the app. Yearly plans will be by direct contract only.",
+      "payments": {
+        "title": "How buyers pay",
+        "fee": "Sales fee",
+        "options": [
+          {
+            "title": "Cash or bank transfer",
+            "text": "Buyers pay you directly. Halal Formosa does not hold the money.",
+            "fee": "None, on any plan"
+          },
+          {
+            "title": "Halal Formosa checkout",
+            "text": "An optional extra way to pay in the app, with buyer protection and order tracking. It is not open yet.",
+            "fee": "Coming soon"
+          }
+        ]
+      }
     },
     "steps": "How it works",
     "questions": "Good to know",
@@ -861,15 +925,15 @@
         },
         "business": {
           "now": "Free to claim your place, or plans from NT$490 a month",
-          "later": "–"
+          "later": "Selling in the marketplace, around mid-2027"
         },
         "community": {
           "now": "Free trial, events included",
-          "later": "Paid plans around mid-2027"
+          "later": "Community Plus, around mid-2027"
         },
         "seller": {
           "now": "Free trial for home sellers, with monthly limits",
-          "later": "Paid plans around mid-2027, then registered businesses"
+          "later": "Home seller and Registered online shop plans, around mid-2027"
         }
       }
     },
@@ -879,7 +943,7 @@
         "Pro members pay a subscription, which also removes the ads.",
         "The free version shows ads, to help pay for running the app.",
         "Restaurants, shops and partners pay for plans and partnerships.",
-        "In the marketplace, buyers pay the seller directly. During the trial we take no commission and never hold the money.",
+        "In the marketplace, buyers pay the seller directly by cash or bank transfer. We take no sales fee on those orders and never hold the money. An optional checkout in the app is coming soon.",
         "No plan includes a halal certificate. Halal Formosa does not issue them."
       ]
     },
@@ -960,7 +1024,7 @@
             "value": "Last 90 days"
           }
         ],
-        "later": "We plan to introduce paid plans around mid-2027. Community Plus is planned for larger organisations that need more alerts, more managers and deeper statistics.",
+        "later": "We plan to introduce Community Plus around mid-2027. It is a separate plan for larger organisations that need more alerts, more managers and deeper statistics.",
         "steps": [
           "Apply in the web app with your name, city, an official page and something that shows who you are. Only our team sees the proof.",
           "We check every community, usually within 24 hours. Then you set up your page, and people can follow it.",
@@ -1002,11 +1066,11 @@
         "limits": [
           {
             "label": "Pre-orders a month",
-            "value": "4 until 31 March 2027, then 2"
+            "value": "4"
           },
           {
             "label": "Items sold a month",
-            "value": "50 until 31 March 2027, then 20"
+            "value": "50"
           },
           {
             "label": "Sales a month",
@@ -1021,7 +1085,7 @@
             "value": "None during the trial"
           }
         ],
-        "later": "We plan to introduce paid plans around mid-2027, with higher limits for people who sell more.",
+        "later": "We plan to introduce paid plans around mid-2027, with higher limits for people who sell more. A free plan will stay.",
         "steps": [
           "Apply in the web app and choose “Home seller”. You confirm that you use only halal ingredients, work hygienically and follow Taiwan’s rules for selling food.",
           "Our team contacts you within two days by phone, WhatsApp or LINE. Your store opens after that check.",
@@ -1031,7 +1095,7 @@
         "questions": [
           {
             "q": "How do buyers pay?",
-            "a": "In cash or by bank transfer, straight to you. Halal Formosa does not hold the money."
+            "a": "In cash or by bank transfer, straight to you. Halal Formosa does not hold the money. An optional checkout in the app is coming soon."
           },
           {
             "q": "How do buyers get their order?",
@@ -1051,7 +1115,7 @@
           },
           {
             "q": "I have a restaurant or shop. Is there something for me now?",
-            "a": "Yes. The business plans are open today. They cover your page, menu, promotions and insights."
+            "a": "Yes. The business plans are open today. They cover your page, menu, promotions and insights. We plan to add marketplace selling to them around mid-2027."
           }
         ],
         "level": {
@@ -1059,8 +1123,8 @@
           "text": "For people who cook or make things at home. You do not need a business number."
         },
         "next": {
-          "title": "Registered businesses",
-          "text": "For companies that want to sell at a larger scale. This is not open yet, and plans and prices are not set.",
+          "title": "Registered online shops",
+          "text": "For sellers already on Instagram, TikTok, LINE or WhatsApp. A marketplace only for halal products. You need a business number. This is not open yet.",
           "status": "Later",
           "cta": "Tell us you are interested"
         }
@@ -1069,7 +1133,7 @@
   },
   "join": {
     "title": "Run a community, an event or a home kitchen? Join the trial.",
-    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Registered businesses can join the marketplace later.",
+    "trial": "This is a trial for now, free within set limits. We plan to introduce paid plans around mid-2027. Online shops can join the marketplace later.",
     "free": "Free trial",
     "plans": {
       "community": {

@@ -9,7 +9,7 @@ const props = defineProps<{ model: keyof typeof TRIAL_LINKS }>();
 
 const path = computed(() => `pricingPage.models.${props.model}`);
 const limits = computed(() => getMessage<Limit[]>(`${path.value}.limits`, []));
-/** Sellers have two levels: home sellers can join now, registered businesses later. */
+/** Sellers have two levels: home sellers can join now, online shops later. */
 const twoLevels = computed(() => props.model === "seller");
 </script>
 

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BUSINESS_PLANS, BUSINESS_ROWS, CUSTOMER_ROWS } from "../src/data/plans.ts";
+import { BUSINESS_PLANS, BUSINESS_ROWS, BUSINESS_SELLING_ROWS, CUSTOMER_ROWS, SELLER_PLANS, SELLER_ROWS } from "../src/data/plans.ts";
 import { articleId } from "../src/lib/legal.ts";
 import { countTypes } from "../src/lib/placeMap.ts";
 
@@ -20,6 +20,13 @@ test("every plan row has a cell for each plan and wording in both languages", ()
       assert.equal(row.cells.length, BUSINESS_PLANS.length, row.key);
       assert.ok(pricingPage.businessRows[row.key], `${locale} ${row.key}`);
     }
+    for (const row of [...SELLER_ROWS, ...BUSINESS_SELLING_ROWS]) {
+      assert.equal(row.cells.length, 3, row.key);
+      assert.ok(pricingPage.plannedRows[row.key], `${locale} ${row.key}`);
+      for (const cell of row.cells)
+        if (typeof cell === "string" && !cell.startsWith("NT$")) assert.ok(pricingPage.cells[cell], cell);
+    }
+    for (const key of SELLER_PLANS) assert.ok(pricingPage.planned.plans[key].title, `${locale} ${key}`);
     for (const plan of BUSINESS_PLANS) assert.ok(pricing.business.plans[plan.key].title);
   }
 });
