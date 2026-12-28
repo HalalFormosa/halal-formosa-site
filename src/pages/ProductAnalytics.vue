@@ -152,7 +152,7 @@ li > span {
 }
 
 .foot p {
-  max-width: 68ch;
+  max-width: 60ch;
   line-height: 1.6;
 }
 

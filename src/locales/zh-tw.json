@@ -26,7 +26,7 @@
   },
   "pricing": {
     "title": "價格方案",
-    "subtitle": "選擇最適合你的方案",
+    "subtitle": "每天可免費掃描 5 次成分標示，需要更多時再升級 Pro。",
     "audience": {
       "customer": "個人使用",
       "business": "餐廳與商店",
@@ -118,7 +118,7 @@
     "connect": "社群連結",
     "privacyPolicy": "隱私權政策",
     "termsOfService": "服務條款",
-    "copyright": "© 2025 Halal Formosa. 版權所有。",
+    "copyright": "© 2025–{year} Halal Formosa. 版權所有。",
     "poweredBy": "技術支持"
   },
   "aboutPage": {

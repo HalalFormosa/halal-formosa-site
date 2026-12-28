@@ -89,6 +89,15 @@ body {
     text-wrap: balance;
   }
 
+  /* No single word left alone on the last line of a paragraph. */
+  p,
+  li,
+  dd,
+  blockquote,
+  figcaption {
+    text-wrap: pretty;
+  }
+
   button:not(:disabled) {
     cursor: pointer;
   }

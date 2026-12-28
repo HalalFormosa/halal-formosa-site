@@ -4,7 +4,8 @@ export const PLAY_URL = "https://play.google.com/store/apps/details?id=com.rcrea
 
 export const PLAY_RATING = { stars: "4.9", ratings: 108, checked: "2026-12" };
 
-export type Review = { name: string; stars: 1 | 2 | 3 | 4 | 5; lang: string; text: string };
+/** wideOnly: left out on phones, where the page is long. Every review stays on the Play listing. */
+export type Review = { name: string; stars: 1 | 2 | 3 | 4 | 5; lang: string; text: string; wideOnly?: true };
 
 export const REVIEWS: Review[] = [
   {
@@ -18,6 +19,7 @@ export const REVIEWS: Review[] = [
     stars: 5,
     lang: "en",
     text: "Easy and convenient to use. You can verify halal status for food, find nearest prayer room or mosque, locate halal restaurant and proper conversation to ask local seller on halal food status. Thank you, I am enjoying this app while staying in Taiwan.",
+    wideOnly: true,
   },
   {
     name: "Nadj Guiaman",
@@ -36,5 +38,6 @@ export const REVIEWS: Review[] = [
     stars: 5,
     lang: "en",
     text: "very functional and good app for Muslims to use in Taiwan",
+    wideOnly: true,
   },
 ];

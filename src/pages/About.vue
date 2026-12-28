@@ -115,7 +115,7 @@ html[lang="zh-tw"] .vision p {
 }
 
 .mission p {
-  max-width: 66ch;
+  max-width: 60ch;
   font-size: 18.5px;
   line-height: 1.7;
 }
@@ -170,7 +170,7 @@ h3 {
 
 .timeline li {
   display: grid;
-  grid-template-columns: 220px minmax(0, 72ch);
+  grid-template-columns: 220px minmax(0, 60ch);
   gap: 4px clamp(20px, 3vw, 44px);
   padding: 20px 0;
   border-bottom: 2px solid var(--line);

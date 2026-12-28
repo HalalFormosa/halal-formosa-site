@@ -26,7 +26,7 @@
   },
   "pricing": {
     "title": "Pricing",
-    "subtitle": "Choose the perfect plan for your needs",
+    "subtitle": "Scan 5 ingredient labels a day for free. Go Pro when you need more.",
     "audience": {
       "customer": "For you",
       "business": "Restaurants & shops",
@@ -118,7 +118,7 @@
     "connect": "Connect",
     "privacyPolicy": "Privacy Policy",
     "termsOfService": "Terms of Service",
-    "copyright": "© 2025 Halal Formosa. All rights reserved.",
+    "copyright": "© 2025–{year} Halal Formosa. All rights reserved.",
     "poweredBy": "Powered by"
   },
   "aboutPage": {
