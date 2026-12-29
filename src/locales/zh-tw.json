@@ -377,7 +377,7 @@
         "list": [
           "Halal Formosa 不會為行銷目的出售或分享個人資料給第三方。",
           "市集賣家會取得向其商店下單的訂單內容，包括買家的姓名與電話號碼（詳見第 2A 條）。",
-          "Halal Formosa 上的商家可查看其店家與優惠的統計總數，例如各國籍有多少人瀏覽店家或使用折扣碼。同一國籍至少 5 人才會列出該國籍，且統計資料不包含姓名。",
+          "Halal Formosa 上的商家可查看其店家與優惠的統計總數，例如各國籍有多少人瀏覽店家或使用折扣碼。同一國籍至少 5 人才會列出該國籍，且統計資料不包含姓名。部分方案的商家也可看到瀏覽其店家的登入使用者中，各性別（依個人檔案填寫）的人數；性別統計的人數可能很少。",
           "使用者驗證由 Supabase 提供，包括透過 Google、Apple 與 LINE 登入。",
           "我們另使用 RevenueCat 管理訂閱（其會取得你的帳號 ID 與購買狀態）、Resend 寄送電子郵件、Google reCAPTCHA 防止濫用、Google Gemini 產生 AI 成分說明，以及 Vercel Analytics 與 Speed Insights 衡量使用情形與效能。",
           "我們使用 Discord 作為內部團隊通知工具，用於操作監控；帳號的電子郵件與顯示名稱可能包含於此類內部通知中。此工具僅用於內部營運，不用於行銷目的。",
@@ -474,11 +474,11 @@
       {
         "title": "第 4 條 - Halal Formosa Pro 會員",
         "list": [
-          "Halal Formosa 提供可選擇的付費月訂閱方案 <strong>Halal Formosa Pro</strong>。",
+          "Halal Formosa 提供可選擇的付費訂閱方案 <strong>Halal Formosa Pro</strong>。",
           "Halal Formosa Pro 可使用免費版以外的進階功能。",
           "目前 Halal Formosa Pro 付款僅能於應用程式內透過授權內購平台處理。",
           "價格與功能說明可於 <strong>halalformosa.com</strong> 查看，並可能不定期調整。",
-          "訂閱為每月自動續訂，除非於對應平台取消。",
+          "訂閱依你選擇的方案按週、按月或按年收費並自動續訂，除非於對應平台取消。",
           "可隨時取消；Pro 權限將持續至當期結束。",
           "除法令或平台政策另有規定外，訂閱費不退款。"
         ]

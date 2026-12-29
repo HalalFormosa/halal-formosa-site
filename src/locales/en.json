@@ -377,7 +377,7 @@
         "list": [
           "Halal Formosa does not sell or share personal data with third parties for marketing purposes.",
           "Marketplace sellers receive the details of orders placed with their store, including the buyer's name and phone number (see Article 2A).",
-          "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names.",
+          "Business owners on Halal Formosa can see totals about their own place and offers, such as how many people of each nationality viewed the place or used a discount code. A nationality is named only when at least 5 people share it, and these totals contain no names. On some plans, owners also see how many signed-in viewers of their place are of each gender listed in profiles; these gender totals can be very small.",
           "User authentication is provided by Supabase, including sign-in through Google, Apple, and LINE.",
           "We also use RevenueCat to manage subscriptions (it receives your account ID and purchase status), Resend to send emails, Google reCAPTCHA to protect against abuse, Google Gemini for AI ingredient explanations, and Vercel Analytics and Speed Insights to measure usage and performance.",
           "We use Discord as an internal team notification tool for operational monitoring; account email and display name may be included in these internal notifications. This tool is used solely for internal operations and is not used for marketing.",
@@ -474,11 +474,11 @@
       {
         "title": "Article 4 - Halal Formosa Pro Membership",
         "list": [
-          "Halal Formosa offers an optional paid monthly subscription known as <strong>Halal Formosa Pro</strong>.",
+          "Halal Formosa offers an optional paid subscription known as <strong>Halal Formosa Pro</strong>.",
           "Halal Formosa Pro provides access to additional features not available in the free version.",
           "Payment for Halal Formosa Pro is currently available only through the Halal Formosa application and processed via authorized in-app payment platforms.",
           "Pricing details and descriptions of unlocked features are available on <strong>halalformosa.com</strong> and may be updated from time to time.",
-          "Subscriptions are billed monthly and automatically renew unless canceled through the applicable platform.",
+          "Subscriptions are billed weekly, monthly or yearly, depending on the plan you choose, and renew automatically unless canceled through the applicable platform.",
           "Users may cancel at any time; Pro access remains until the end of the billing period.",
           "Subscription fees are non-refundable except where required by applicable law or platform policy."
         ]
