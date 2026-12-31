@@ -4,6 +4,8 @@
 export interface DocSection { id: string; title: string; text?: string[]; list?: string[]; code?: string }
 
 export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSection[] {
+  // The public project key travels in the address, so a partner only has their own key to send.
+  const address = `${url}?apikey=${publicKey}`
   const example = {
     barcode: '4710000000000',
     name: 'Example Oat Biscuit',
@@ -29,17 +31,17 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
       id: 'key',
       title: 'Your API key',
       text: [
-        'Every request needs two headers. apikey is our public project key, the same for everyone. x-api-key is your own key, which we give you.',
+        'You have one key: yours, which we give you. Send it in the x-api-key header. The apikey at the end of the address is our public project key, the same for everyone. Leave it as it is.',
         'Keep your own key on your server. Do not put it in a web page, a mobile app or a public code repository, where anyone could copy it. Your page or app should ask your server, and your server asks us.',
         'If your key may have leaked, tell us. We switch it off and give you a new one.',
       ],
-      code: `apikey: ${publicKey}\nx-api-key: YOUR_API_KEY`,
+      code: 'x-api-key: YOUR_API_KEY',
     },
     {
       id: 'request',
       title: 'Look up a product',
       text: ['One request, one product. Use POST and send the barcode as JSON.'],
-      code: `POST ${url}\n\n{ "barcode": "4710000000000" }`,
+      code: `POST ${address}\n\n{ "barcode": "4710000000000" }`,
       list: [
         'barcode (required): 8 to 14 digits, as printed under the bars. No spaces or dashes. Send it as text, so leading zeros are kept.',
       ],
@@ -47,17 +49,16 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
     {
       id: 'curl',
       title: 'Example: command line',
-      code: `curl -X POST "${url}" \\\n  -H "apikey: ${publicKey}" \\\n  -H "x-api-key: YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"barcode":"4710000000000"}'`,
+      code: `curl -X POST "${address}" \\\n  -H "x-api-key: YOUR_API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '{"barcode":"4710000000000"}'`,
     },
     {
       id: 'javascript',
       title: 'Example: JavaScript on your server',
       code: [
         'async function lookup(barcode) {',
-        `  const res = await fetch('${url}', {`,
+        `  const res = await fetch('${address}', {`,
         "    method: 'POST',",
         '    headers: {',
-        `      apikey: '${publicKey}',`,
         "      'x-api-key': process.env.HALAL_FORMOSA_KEY,",
         "      'Content-Type': 'application/json',",
         '    },',
@@ -158,9 +159,8 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
         'First look at our code and follow its language, style and how it keeps secrets.',
         '',
         'API (server side only):',
-        `  POST ${url}`,
+        `  POST ${address}`,
         '  Headers: Content-Type: application/json',
-        `           apikey: ${publicKey}`,
         '           x-api-key: read from the server setting HALAL_FORMOSA_KEY',
         '  Body:    { "barcode": "<8 to 14 digits, sent as text>" }',
         '  200:     { barcode, name, status, description, ingredients, updated_at,',
