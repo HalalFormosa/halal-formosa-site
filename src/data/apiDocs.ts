@@ -136,18 +136,17 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
     {
       id: 'terms',
       title: 'Terms of use',
-      text: [`Our partnerships are a fair collaboration: we share data with each other, credit each other, and do not pass it on.`],
+      text: ['These terms apply to everyone with an API key.'],
       list: [
         'Show "Data curated and verified by Halal Formosa" wherever you show this data.',
         'Show the note from the answer beneath it.',
         'Use the data on your own website and app only. Do not resell it or pass it or your key to anyone else.',
         'Ask again instead of storing answers for more than 24 hours, so corrections reach your users.',
         'Show the photos only together with their product and our credit.',
-        'Do not build your own copy of the database, and delete stored answers if the partnership ends.',
+        'Do not build your own copy of the database, and delete stored answers if your access ends.',
         `The limit is ${dailyLimit} lookups a day. We can change or switch off a key at any time.`,
-        'In return, we credit you wherever we show content you share with us.',
-        'We use what you share only in Halal Formosa, and do not resell it or pass it on.',
-        'We remove what you shared if you ask us to, or if the partnership ends.',
+        'If you also share content with us, we credit you wherever we show it, use it only in Halal Formosa, and do not resell it or pass it on.',
+        'We remove content you shared if you ask us to, or if your access ends.',
       ],
     },
     {
