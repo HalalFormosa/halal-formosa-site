@@ -1225,5 +1225,11 @@
       }
     },
     "how": "運作方式與額度"
+  },
+  "developersPage": {
+    "title": "合作夥伴 API",
+    "subtitle": "用條碼查詢商品。文件公開，查詢需使用 API 金鑰。",
+    "noKey": "如需申請 API 金鑰，請來信：",
+    "contact": "support@halalformosa.com"
   }
 }

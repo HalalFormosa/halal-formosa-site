@@ -19,6 +19,7 @@ import NewsListing from "@/pages/NewsListing.vue";
 import NewsArticle from "@/pages/NewsArticle.vue";
 import ProductAnalytics from "@/pages/ProductAnalytics.vue";
 import LocationAnalytics from "@/pages/LocationAnalytics.vue";
+const Developers = () => import("@/pages/Developers.vue");
 
 const SITE_URL = "https://halalformosa.com";
 const DEFAULT_TITLE_KEY = "seo.defaults.title";
@@ -99,6 +100,16 @@ const router = createRouter({
           meta: {
             titleKey: "seo.terms.title",
             descriptionKey: "seo.terms.description",
+          },
+        },
+        {
+          path: "developers",
+          name: "Developers",
+          component: Developers,
+          meta: {
+            titleKey: "developersPage.title",
+            descriptionKey: "developersPage.subtitle",
+            noindex: true,
           },
         },
         {
@@ -277,7 +288,7 @@ const applyDocumentMeta = (to: RouteLocationNormalizedLoaded) => {
   ensureMetaByName("description").setAttribute("content", description);
   ensureMetaByName("robots").setAttribute(
     "content",
-    "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
+    to.meta?.noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"
   );
 
   ensureMetaByProperty("og:title").setAttribute("content", title);

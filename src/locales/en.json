@@ -1225,5 +1225,11 @@
       }
     },
     "how": "How it works and limits"
+  },
+  "developersPage": {
+    "title": "Partner API",
+    "subtitle": "Look up a product by its barcode. Reading is open to everyone; lookups need an API key.",
+    "noKey": "To request an API key, please contact us at",
+    "contact": "support@halalformosa.com"
   }
 }
