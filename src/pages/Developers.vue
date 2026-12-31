@@ -3,11 +3,19 @@ import { onBeforeUnmount, onMounted, ref } from "vue";
 import { Check, Copy } from "lucide-vue-next";
 import { t } from "@/i18n";
 import { apiDocs } from "@/data/apiDocs";
+import ApiPlayground from "@/components/ApiPlayground.vue";
 
 const sections = apiDocs(
   `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/partner_lookup`,
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
 );
+
+// The demo is on the web page only, so it is not part of the shared documentation.
+sections.splice(sections.findIndex((s) => s.id === "answer"), 0, {
+  id: "try",
+  title: "Try it (demo)",
+  text: ["A demo with one example product. Nothing is sent to our API, and you need no key."],
+});
 
 // One example per status, with the meaning taken from the "Status values" section.
 const results = (sections.find((s) => s.id === "status")?.list ?? []).map((line) => {
@@ -45,7 +53,7 @@ async function copy(id: string, text: string) {
 // The side menu. Groups follow the order of the sections, so the highlight only moves downwards.
 const groups = [
   { title: "Getting started", ids: ["overview", "key"] },
-  { title: "Making a request", ids: ["request", "curl", "javascript"] },
+  { title: "Making a request", ids: ["request", "curl", "javascript", "try"] },
   { title: "The response", ids: ["answer", "status", "errors", "limits"] },
   { title: "Using the data", ids: ["show", "terms"] },
   { title: "More help", ids: ["ai", "help"] },
@@ -100,7 +108,8 @@ onBeforeUnmount(() => window.removeEventListener("scroll", follow));
         <section v-for="s in sections" :key="s.id" :id="s.id">
           <h2>{{ s.title }}</h2>
           <p v-for="line in s.text" :key="line">{{ line }}</p>
-          <div v-if="s.id === 'show'" class="results">
+          <ApiPlayground v-if="s.id === 'try'" />
+          <div v-else-if="s.id === 'show'" class="results">
             <div v-for="r in results" :key="r.status" class="result">
               <span class="chip" :class="r.key">{{ r.status }}</span>
               <p class="meaning">{{ products[r.status]?.[2] }}</p>
