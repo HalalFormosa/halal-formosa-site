@@ -145,6 +145,9 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
         'Show the photos only together with their product and our credit.',
         'Do not build your own copy of the database, and delete stored answers if the partnership ends.',
         `The limit is ${dailyLimit} lookups a day. We can change or switch off a key at any time.`,
+        'In return, we credit you wherever we show content you share with us.',
+        'We use what you share only in Halal Formosa, and do not resell it or pass it on.',
+        'We remove what you shared if you ask us to, or if the partnership ends.',
       ],
     },
     {
