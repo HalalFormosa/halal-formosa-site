@@ -306,7 +306,8 @@
           "Community applications and event reports: when you apply to manage a community, you may upload proof documents, which are stored privately and accessible only to you and Halal Formosa administrators. When you report an event, we store the report with your account.",
           "If you use a feature such as scanning without signing in, we create a temporary guest account to apply usage limits. Guest accounts with no recent scans are removed after about 30 days.",
           "If you send photos or messages to our LINE account, we process them to check ingredients and reply to you.",
-          "AI ingredient explanations: the ingredient text and our ingredient status results are sent to Google's Gemini service to write the explanation."
+          "AI ingredient explanations: the ingredient text and our ingredient status results are sent to Google's Gemini service to write the explanation.",
+          "We record each lookup made to our Partner API (time, barcode, whether it was found, and the IP address of the requesting server). If a request to our Partner API uses a wrong or switched-off key, or goes over its limit, we store the IP address it came from, what happened, the number of tries and when, to block guessing and abuse. Our team gets a short alert, without the IP address, in our operational messaging tool."
         ]
       },
       {
@@ -369,7 +370,8 @@
           "Anonymized or aggregated datasets and research outputs derived from Service data may be retained indefinitely for research and scholarly purposes. Opt-out and deletion requests are applied to data not yet anonymized or included in published results; results already published cannot be withdrawn, but they contain no identifiable personal information.",
           "Historical donation records from the now-discontinued voluntary support feature may remain anonymized and retained for accounting and transparency purposes.",
           "Names shared for an event stop being visible to organizers and other attendees 30 days after the event. Totals are kept.",
-          "Attendance records tied to your account follow the account rules above and are deleted when your account is deleted."
+          "Attendance records tied to your account follow the account rules above and are deleted when your account is deleted.",
+          "For the Partner API, the list used to block addresses is cleared after about one day, the record of failed or over-limit requests is deleted after about 30 days, and the record of lookups after about 90 days."
         ]
       },
       {
