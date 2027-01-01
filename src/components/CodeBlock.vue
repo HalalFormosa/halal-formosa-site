@@ -40,7 +40,9 @@ async function copy() {
   background: var(--card);
 }
 pre {
-  overflow-x: auto;
+  /* Long addresses wrap instead of scrolling sideways. Copy still gives the original text. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   /* The first line stays clear of the Copy button. */
   padding: 48px 20px 16px;
   border: 2px solid var(--line);

@@ -1,4 +1,19 @@
 {
+  "routes": [
+    {
+      "src": "/api/v1/lookup",
+      "dest": "https://svmlwnzmheiishkdwafk.supabase.co/rest/v1/rpc/partner_lookup?apikey=sb_publishable_THrZl9hSdrGaw0Ihgar0YA_3aNIzuYS",
+      "transforms": [
+        {
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "x-proxy-secret" },
+          "args": "$PARTNER_PROXY_SECRET",
+          "env": ["PARTNER_PROXY_SECRET"]
+        }
+      ]
+    }
+  ],
   "redirects": [
     { "source": "/news/bit.ly/:path*", "destination": "https://bit.ly/:path*", "permanent": true },
     { "source": "/news/the-ultimate-guide-to-halal-food-in-taiwan-navigating-with-confidence-in-2026", "destination": "/news/taiwan-halal-food-the-ultimate-guide-to-muslim-friendly-living-in-2026", "permanent": true }
