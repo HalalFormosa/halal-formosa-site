@@ -19,7 +19,7 @@ const product = {
 };
 
 const request = [
-  `POST ${props.url}?apikey=sb_publishable_dummy_q7Lm2XvT9aKd`,
+  `POST ${props.url}`,
   // Made-up keys: a copy of this request is refused.
   "x-api-key: hfk_dummy_8c1f4a7e2b9d5036",
   "Content-Type: application/json",

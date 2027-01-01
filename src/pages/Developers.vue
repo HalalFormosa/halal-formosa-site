@@ -5,9 +5,8 @@ import { apiDocs } from "@/data/apiDocs";
 import ApiPlayground from "@/components/ApiPlayground.vue";
 import CodeBlock from "@/components/CodeBlock.vue";
 
-const url = `${import.meta.env.VITE_SUPABASE_URL}/rest/v1/rpc/partner_lookup`;
-const publicKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
-const sections = apiDocs(url, publicKey);
+const url = 'https://halalformosa.com/api/v1/lookup';
+const sections = apiDocs(url);
 
 // The worked example is on the web page only, so it is not part of the shared documentation.
 sections.splice(sections.findIndex((s) => s.id === "answer"), 0, {

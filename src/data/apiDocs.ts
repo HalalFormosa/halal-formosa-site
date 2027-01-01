@@ -3,9 +3,8 @@
 
 export interface DocSection { id: string; title: string; text?: string[]; list?: string[]; code?: string }
 
-export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSection[] {
-  // The public project key travels in the address, so a partner only has their own key to send.
-  const address = `${url}?apikey=${publicKey}`
+export function apiDocs(url: string, dailyLimit = 500): DocSection[] {
+  const address = url
   const example = {
     barcode: '4710000000000',
     name: 'Example Oat Biscuit',
@@ -31,7 +30,7 @@ export function apiDocs(url: string, publicKey: string, dailyLimit = 500): DocSe
       id: 'key',
       title: 'Your API key',
       text: [
-        'You have one key: yours, which we give you. Send it in the x-api-key header. The apikey at the end of the address is our public project key, the same for everyone. Leave it as it is.',
+        'You have one key: yours, which we give you. Send it in the x-api-key header.',
         'Keep your own key on your server. Do not put it in a web page, a mobile app or a public code repository, where anyone could copy it. Your page or app should ask your server, and your server asks us.',
         'If your key may have leaked, tell us. We switch it off and give you a new one.',
       ],
